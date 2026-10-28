@@ -1,0 +1,5 @@
+repos:
+  - name: mes-repo
+    path: 'C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES'
+    exclude: []
+  

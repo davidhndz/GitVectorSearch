@@ -1,0 +1,76 @@
+# Retrieval Eval Plan
+
+A fixed set of questions with known answers, scored automatically, so every change to chunking,
+FTS, ranking or embeddings gets a before/after number instead of a guess.
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `evals/questions.yaml` | The question set (draft for `mes-repo`; review it). |
+| `src/codesearch/evaluate.py` | Loader, scorer, report. |
+| `codesearch eval` | CLI entry point. |
+| `tests/test_evaluate.py` | Unit tests for the scorer (no Ollama needed). |
+
+## Question format
+
+```yaml
+- id: q001
+  question: "how does the app get an access token for ProManage?"
+  type: natural          # natural | identifier | config | vague
+  holdout: false         # true = never look at these while tuning
+  repo: mes-repo         # optional filter
+  expected:              # a hit on ANY entry counts
+    - symbol: "ProManageAuthClient.GetAccessTokenAsync"
+    - path: "MES Post/Clients/ProManageAuthClient.cs"
+```
+
+- `path` is repo-relative with forward slashes, matched case-insensitively.
+- `symbol` is exact, as the chunker emits it: `Class.Method` (namespaces are not included).
+- An entry with both `path` and `symbol` requires both.
+- Do not use line numbers; they drift.
+
+## Running
+
+Index first, with the real embedder (Ollama running):
+
+```bash
+codesearch index mes-repo
+```
+
+Baseline, before changing anything:
+
+```bash
+codesearch eval --json evals/results/baseline.json --label baseline
+```
+
+Useful options: `--limit 20`, `--type identifier`, `--no-misses`, `--file other.yaml`.
+
+Output is recall@k (share of questions with a correct result in the top k), MRR (mean of
+1/rank of the first correct result), per question type, and tuning vs holdout. Misses are listed
+with what came back instead.
+
+## Rules
+
+1. Write questions and expected answers before tuning. Do not edit them to make numbers look better.
+2. Keep at least 10 questions as `holdout`. Compare tuning vs holdout: a gap means overfitting.
+3. Mix types. Identifier lookups mostly exercise keyword search, natural and vague questions
+   exercise vectors, and config questions exercise the non-C# fallback chunking.
+4. Always use the real embedder. The unit-test fake embedder says nothing about quality.
+5. Change one thing per run and save each run's JSON with a `--label`.
+6. A miss is not always a search failure: first check the expected file was actually indexed
+   (`codesearch repos`, file filters in `config.py`).
+
+## Growing the set
+
+Target 30-50 questions, and add one whenever someone asks "where is X?" or an agent gets a bad
+answer. Good sources: support tickets, chat threads, onboarding questions. Replace the drafted
+questions with real ones as they come in.
+
+## Next experiments (measure each)
+
+1. FTS over `symbol` + `path` + `code` instead of `embed_text`.
+2. Identifier splitting (camelCase / snake_case) in the FTS text.
+3. Unique chunk ids; full-chunk results instead of 15-line snippets.
+4. Cross-encoder reranker on the top 30-50 candidates.
+5. LLM-generated per-symbol summaries embedded with the code.

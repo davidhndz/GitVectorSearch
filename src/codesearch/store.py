@@ -1,0 +1,217 @@
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import lancedb
+import pyarrow as pa
+from lancedb.index import FTS
+
+from codesearch import config
+
+
+class ModelMismatchError(RuntimeError):
+    pass
+
+
+# ---------- helpers ----------
+
+def _q(s: str) -> str:
+    """Escape a string for use inside a single-quoted SQL literal."""
+    return "'" + s.replace("'", "''") + "'"
+
+
+def _where(repo: str | None = None, language: str | None = None, extra: str | None = None):
+    parts = []
+    if repo:
+        parts.append(f"repo = {_q(repo)}")
+    if language:
+        parts.append(f"language = {_q(language)}")
+    if extra:
+        parts.append(extra)
+    return " AND ".join(parts) if parts else None
+
+
+def _schema(dim: int) -> pa.Schema:
+    return pa.schema([
+        pa.field("id", pa.string()),
+        pa.field("repo", pa.string()),
+        pa.field("path", pa.string()),
+        pa.field("language", pa.string()),
+        pa.field("symbol", pa.string()),
+        pa.field("kind", pa.string()),
+        pa.field("start_line", pa.int32()),
+        pa.field("end_line", pa.int32()),
+        pa.field("code", pa.string()),
+        pa.field("embed_text", pa.string()),
+        pa.field("file_hash", pa.string()),
+        pa.field("commit_sha", pa.string()),
+        pa.field("vector", pa.list_(pa.float32(), dim)),
+    ])
+
+
+def make_row(chunk, embed_text: str, vector: list[float], file_hash: str, commit_sha: str) -> dict:
+    return {
+        "id": f"{chunk.repo}:{chunk.path}:{chunk.start_line}",
+        "repo": chunk.repo,
+        "path": chunk.path,
+        "language": chunk.language,
+        "symbol": chunk.symbol,
+        "kind": chunk.kind,
+        "start_line": chunk.start_line,
+        "end_line": chunk.end_line,
+        "code": chunk.code,
+        "embed_text": embed_text,
+        "file_hash": file_hash,
+        "commit_sha": commit_sha,
+        "vector": vector,
+    }
+
+
+# ---------- metadata (small JSON files, no extra tables) ----------
+
+def _meta_dir() -> Path:
+    d = Path(config.DATA_DIR) / "meta"
+    (d / "repos").mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def write_global_meta(model: str, dim: int) -> None:
+    (_meta_dir() / "global.json").write_text(
+        json.dumps({"embedding_model": model, "embedding_dim": dim}, indent=2)
+    )
+
+
+def read_global_meta() -> dict | None:
+    f = _meta_dir() / "global.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def write_repo_meta(repo: str, path: str, commit_sha: str, file_count: int, chunk_count: int) -> None:
+    meta = {
+        "repo": repo,
+        "path": path,
+        "commit_sha": commit_sha,
+        "indexed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "file_count": file_count,
+        "chunk_count": chunk_count,
+    }
+    (_meta_dir() / "repos" / f"{repo}.json").write_text(json.dumps(meta, indent=2))
+
+
+def read_repo_meta(repo: str) -> dict | None:
+    f = _meta_dir() / "repos" / f"{repo}.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def list_repos_meta() -> list[dict]:
+    return [json.loads(f.read_text()) for f in sorted((_meta_dir() / "repos").glob("*.json"))]
+
+
+# ---------- table ----------
+
+def _db():
+    Path(config.LANCEDB_DIR).mkdir(parents=True, exist_ok=True)
+    return lancedb.connect(str(config.LANCEDB_DIR))
+
+
+def open_table(model: str | None = None, dim: int | None = None):
+    """Open (or create) the chunks table.
+
+    Pass model and dim when indexing. The first call records them; later calls
+    refuse to continue if the model or dimension differs from what is stored.
+    Searching can call open_table() with no arguments.
+    """
+    meta = read_global_meta()
+    if model is not None:
+        if meta is None:
+            if dim is None:
+                raise ValueError("dim is required the first time the store is created")
+            write_global_meta(model, dim)
+            meta = read_global_meta()
+        elif meta["embedding_model"] != model or (dim is not None and meta["embedding_dim"] != dim):
+            raise ModelMismatchError(
+                f"Index was built with {meta['embedding_model']} (dim {meta['embedding_dim']}) "
+                f"but config says {model} (dim {dim}). Delete the data/ folder and re-index every repo."
+            )
+    if meta is None:
+        raise RuntimeError("Nothing indexed yet. Run: codesearch index <repo>")
+
+    db = _db()
+    try:
+        return db.open_table(config.TABLE_NAME)
+    except ValueError:   # table does not exist yet
+        return db.create_table(config.TABLE_NAME, schema=_schema(meta["embedding_dim"]))
+
+
+# ---------- writes (all take a repo) ----------
+
+def upsert_chunks(table, rows: list[dict]) -> None:
+    if not rows:
+        return
+    unique = {r["id"]: r for r in rows}   # last one wins if ids repeat
+    (
+        table.merge_insert("id")
+        .when_matched_update_all()
+        .when_not_matched_insert_all()
+        .execute(list(unique.values()))
+    )
+
+
+def delete_by_path(table, repo: str, paths: list[str]) -> None:
+    if not paths:
+        return
+    in_list = ", ".join(_q(p) for p in paths)
+    table.delete(f"repo = {_q(repo)} AND path IN ({in_list})")
+
+
+def build_fts_index(table) -> None:
+    """Keyword index over embed_text (repo/path/symbol/language header + code).
+
+    Native FTS indexes one column only, so we index embed_text rather than
+    code + symbol separately. Stemming and stop words are off: they mangle code.
+    """
+    table.create_index(
+        "embed_text",
+        config=FTS(base_tokenizer="simple", lower_case=True, stem=False, remove_stop_words=False),
+        replace=True,
+    )
+
+
+# ---------- reads (all take a repo, or an optional repo filter) ----------
+
+def get_file_hashes(table, repo: str) -> dict[str, str]:
+    n = table.count_rows(f"repo = {_q(repo)}")
+    if n == 0:
+        return {}
+    rows = (
+        table.search()
+        .where(f"repo = {_q(repo)}")
+        .select(["path", "file_hash"])
+        .limit(n)
+        .to_list()
+    )
+    return {r["path"]: r["file_hash"] for r in rows}
+
+
+def count_chunks(table, repo: str | None = None) -> int:
+    return table.count_rows(_where(repo=repo))
+
+
+_RESULT_COLS = ["id", "repo", "path", "language", "symbol", "kind", "start_line", "end_line", "code"]
+
+
+def vector_search(table, vector: list[float], limit: int, repo=None, language=None) -> list[dict]:
+    q = table.search(vector).metric("cosine")
+    w = _where(repo, language)
+    if w:
+        q = q.where(w, prefilter=True)
+    # "_distance" is requested explicitly so LanceDB doesn't print a deprecation warning
+    return q.select(_RESULT_COLS + ["_distance"]).limit(limit).to_list()
+
+
+def keyword_search(table, text: str, limit: int, repo=None, language=None) -> list[dict]:
+    q = table.search(text, query_type="fts")
+    w = _where(repo, language)
+    if w:
+        q = q.where(w, prefilter=True)
+    return q.select(_RESULT_COLS + ["_score"]).limit(limit).to_list()

@@ -1,0 +1,246 @@
+# Retrieval eval set for mes-repo (InteGr8_MES / "MES Post").
+#
+# DRAFT: written by reading the code, not by asking users. Review every entry, replace or add
+# questions in the words your colleagues and agents really use, and fix any expected answer that
+# is wrong. See docs/eval-plan.md.
+#
+# Fields
+#   id        unique
+#   question  the text sent to search
+#   expected  list; a hit on ANY entry counts. Each entry has `path` and/or `symbol`
+#             (both given = both must match). Paths are repo-relative with forward slashes.
+#             Symbols look like "Class.Method" (namespaces are not included).
+#   type      natural | identifier | config | vague
+#   holdout   true = do not look at these results while tuning
+#   repo / language   optional search filters
+
+# ---- natural-language behavior ----
+- id: q001
+  question: "how does the app get an access token for ProManage?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "ProManageAuthClient.GetAccessTokenAsync"
+
+- id: q002
+  question: "how can I trigger a bulk upsert manually over HTTP?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "BulkUpsertOnDemand.BulkUpsertHttp"
+
+- id: q003
+  question: "what runs the bulk upsert on a schedule?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "BulkUpsertScheduled.BulkUpsertTimer"
+
+- id: q004
+  question: "how are queued bulk upsert messages processed?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "BulkUpsertOnDemand.BulkUpsertQueue"
+
+- id: q005
+  question: "how do we only pull items that changed since the last sync from Syteline?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "SytelineRepository.GetItemsAsync"
+    - symbol: "SytelineRepository.GetLastUpdateTimestamp"
+
+- id: q006
+  question: "how are job operations loaded from Syteline?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "SytelineRepository.GetOperationsAsync"
+
+- id: q007
+  question: "where do we write the run status back to the Azure SQL database?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "AzureRepository.UpdateMesStatusAsync"
+
+- id: q008
+  question: "where are pipeline log entries inserted into the database?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "AzureRepository.InsertLogAsync"
+
+- id: q009
+  question: "how do we find the jobs that are still being processed?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "AzureRepository.GetActiveJobsAsync"
+
+- id: q010
+  question: "how do we check the status of a submitted job in ProManage?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "ProManageIntegrationClient.GetStatusAsync"
+    - symbol: "StatusCheck.ProcessStatusChecks"
+
+- id: q011
+  question: "how is the ProManage health check done?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "ProManageIntegrationClient.CheckHealthAsync"
+
+- id: q012
+  question: "how are Syteline items converted into the JSON sent to ProManage?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - path: "MES Post/JsonMapper/ItemJsonBuilder.cs"
+
+- id: q013
+  question: "where do jobs get mapped into the JobDto payload?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - path: "MES Post/JsonMapper/JobJsonBuilder.cs"
+
+- id: q014
+  question: "what are the steps of the sync pipeline, in order?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - path: "README.md"
+    - path: "MES Post/Service/BulkUpsertPipelineService.cs"
+
+- id: q015
+  question: "how does the status check timer run?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "StatusCheck.Run"
+
+- id: q016
+  question: "which HTTP endpoint lets me manually check job status?"
+  type: natural
+  repo: mes-repo
+  expected:
+    - symbol: "StatusCheck.StatusCheckHttp"
+
+# ---- exact identifiers ----
+- id: q017
+  question: "BulkUpsertPipelineService.ProcessItems"
+  type: identifier
+  repo: mes-repo
+  expected:
+    - symbol: "BulkUpsertPipelineService.ProcessItems"
+
+- id: q018
+  question: "GetStationsAsync"
+  type: identifier
+  repo: mes-repo
+  expected:
+    - symbol: "AzureRepository.GetStationsAsync"
+
+- id: q019
+  question: "SendRequestAsync"
+  type: identifier
+  repo: mes-repo
+  expected:
+    - symbol: "SytelineRepository.SendRequestAsync"
+
+- id: q020
+  question: "AddApimHeaders"
+  type: identifier
+  repo: mes-repo
+  expected:
+    - symbol: "SytelineRepository.AddApimHeaders"
+
+- id: q021
+  question: "MESJobStation"
+  type: identifier
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Domain/MESJobStation.cs"
+
+- id: q022
+  question: "ProManageApiException"
+  type: identifier
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Domain/ProManageApiException.cs"
+
+# ---- config and non-code ----
+- id: q023
+  question: "which setting controls how often the bulk upsert timer runs?"
+  type: config
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Functions/BulkUpsertScheduled.cs"
+
+- id: q024
+  question: "which ProManage options are validated at startup?"
+  type: config
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Settings/ProManageOptionsValidator.cs"
+    - path: "MES Post/Settings/ProManageOptions.cs"
+
+- id: q025
+  question: "what SQL connection options does the app need?"
+  type: config
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Settings/SqlOptions.cs"
+
+- id: q026
+  question: "what Syteline connection settings are configured?"
+  type: config
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Settings/SytelineOptions.cs"
+
+- id: q027
+  question: "how is the function app deployed to the dev environment?"
+  type: config
+  repo: mes-repo
+  expected:
+    - path: ".github/workflows/dev-deploy_integr8-mes-post-v1.yml"
+
+# ---- vague / business-level (holdout: do not tune against these) ----
+- id: q028
+  question: "where is dependency injection set up?"
+  type: vague
+  holdout: true
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Program.cs"
+
+- id: q029
+  question: "what happens when a ProManage API call fails?"
+  type: vague
+  holdout: true
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Domain/ProManageApiException.cs"
+    - path: "MES Post/Clients/ProManageIntegrationClient.cs"
+
+- id: q030
+  question: "how can I preview the job JSON without sending it anywhere?"
+  type: vague
+  holdout: true
+  repo: mes-repo
+  expected:
+    - path: "MES Post/Functions/TestFunctions/TestJobJsonBuilder.cs"
+
+- id: q031
+  question: "how are the stations for a job loaded?"
+  type: vague
+  holdout: true
+  repo: mes-repo
+  expected:
+    - symbol: "AzureRepository.GetStationsAsync"
+    - path: "MES Post/Domain/MESJobStation.cs"
