@@ -7,6 +7,7 @@ import pyarrow as pa
 from lancedb.index import FTS
 
 from codesearch import config
+from codesearch.tokens import build_fts_text
 
 
 class ModelMismatchError(RuntimeError):
@@ -43,6 +44,7 @@ def _schema(dim: int) -> pa.Schema:
         pa.field("end_line", pa.int32()),
         pa.field("code", pa.string()),
         pa.field("embed_text", pa.string()),
+        pa.field("fts_text", pa.string()),
         pa.field("file_hash", pa.string()),
         pa.field("commit_sha", pa.string()),
         pa.field("vector", pa.list_(pa.float32(), dim)),
@@ -61,6 +63,7 @@ def make_row(chunk, embed_text: str, vector: list[float], file_hash: str, commit
         "end_line": chunk.end_line,
         "code": chunk.code,
         "embed_text": embed_text,
+        "fts_text": build_fts_text(chunk.symbol, chunk.path, chunk.code),
         "file_hash": file_hash,
         "commit_sha": commit_sha,
         "vector": vector,
@@ -138,9 +141,29 @@ def open_table(model: str | None = None, dim: int | None = None):
 
     db = _db()
     try:
-        return db.open_table(config.TABLE_NAME)
+        table = db.open_table(config.TABLE_NAME)
     except ValueError:   # table does not exist yet
         return db.create_table(config.TABLE_NAME, schema=_schema(meta["embedding_dim"]))
+    if model is not None:
+        _ensure_fts_text(table)
+    return table
+
+
+def _ensure_fts_text(table, batch: int = 500) -> None:
+    """Older tables have no fts_text column. Add it and fill it from the stored
+    symbol/path/code. Vectors are untouched, so nothing is re-embedded."""
+    if "fts_text" in table.schema.names:
+        return
+    table.add_columns({"fts_text": "cast('' as string)"})
+    rows = table.search().select(["id", "symbol", "path", "code"]).limit(table.count_rows()).to_list()
+    for i in range(0, len(rows), batch):
+        part = [
+            {"id": r["id"], "fts_text": build_fts_text(r["symbol"], r["path"], r["code"])}
+            for r in rows[i : i + batch]
+        ]
+        table.merge_insert("id").when_matched_update_all().execute(part)
+    if rows:
+        build_fts_index(table)
 
 
 # ---------- writes (all take a repo) ----------
@@ -165,13 +188,13 @@ def delete_by_path(table, repo: str, paths: list[str]) -> None:
 
 
 def build_fts_index(table) -> None:
-    """Keyword index over embed_text (repo/path/symbol/language header + code).
+    """Keyword index over fts_text (symbol + path + code + split identifier words).
 
-    Native FTS indexes one column only, so we index embed_text rather than
-    code + symbol separately. Stemming and stop words are off: they mangle code.
+    Native FTS indexes one column only, so everything searchable is packed into
+    fts_text. Stemming and stop words are off: they mangle code.
     """
     table.create_index(
-        "embed_text",
+        "fts_text",
         config=FTS(base_tokenizer="simple", lower_case=True, stem=False, remove_stop_words=False),
         replace=True,
     )

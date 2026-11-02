@@ -61,6 +61,26 @@ with what came back instead.
 6. A miss is not always a search failure: first check the expected file was actually indexed
    (`codesearch repos`, file filters in `config.py`).
 
+## Collecting questions from colleagues
+
+1. Send them `evals/template/question_template.csv` and `evals/template/HOW_TO_CONTRIBUTE.md`.
+2. Check what comes back (writes nothing): `codesearch eval-import their.csv`
+3. Fix or ask about rows marked ERROR (name not found, too vague, unknown repo), then
+   `codesearch eval-import their.csv --write`. Usable rows go to `evals/contributed.yaml`
+   (ids `c001`, ...), skipping questions already present, so re-importing is safe.
+4. About 1 in 5 imported questions is marked `holdout` by a hash of the text, so the choice is
+   not made by whoever is tuning.
+
+`codesearch eval` loads `questions.yaml` and `contributed.yaml` together.
+
+## Multi-repo evaluation
+
+- Per-repo rows appear in the report once questions cover more than one repo.
+- `codesearch eval --no-repo-filter` searches all repos for every question but still requires
+  the answer to come from the expected repo. Compare it with the filtered run: the gap is the
+  cost of searching across repos.
+- Leave `repo` blank in the CSV when the contributor does not know which repo holds the answer.
+
 ## Growing the set
 
 Target 30-50 questions, and add one whenever someone asks "where is X?" or an agent gets a bad

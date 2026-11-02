@@ -14,6 +14,7 @@ LANCEDB_DIR = DATA_DIR / "lancedb"
 TABLE_NAME = "chunks"
 REGISTRY_PATH = PROJECT_ROOT / "repos.yaml"
 EVAL_QUESTIONS_PATH = PROJECT_ROOT / "evals" / "questions.yaml"
+EVAL_CONTRIBUTED_PATH = PROJECT_ROOT / "evals" / "contributed.yaml"
 
 # File collection
 MAX_FILE_BYTES = 1_000_000

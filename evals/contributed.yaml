@@ -1,0 +1,148 @@
+- id: c001
+  question: where do we send information to promanage and how is it tracked?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: ProManageIntegrationClient.SendAndTrack
+  notes: How we track sent info using less techincal language
+- id: c002
+  question: how do we get the status of a sync from promanage
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: ProManageIntegrationClient.GetStatusAsync
+  notes: no question mark just a statement which is a question
+- id: c003
+  question: where do have to contract for how to interact with the azure repo?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    path: MES Post/Contracts/IAzureRepository.cs
+- id: c004
+  question: how are items formated before we send them to Promanage?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    path: MES Post/JsonMapper/ItemJsonBuilder.cs
+- id: c005
+  question: how are jobs manipulated before we send them from csi to promanage?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: JobJsonBuilder.BuildJobs
+- id: c006
+  question: how do we insert logs into azure sql?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: AzureRepository.InsertLogAsync
+- id: c007
+  question: how are the logs in the azure sql table updated?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: AzureRepository.UpdateMesStatusAsync
+- id: c008
+  question: how do we retreive the station mappings?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: AzureRepository.GetStationsAsync
+- id: c009
+  question: how do we get the operations for a job from csi?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: SytelineRepository.GetOperationsAsync
+- id: c010
+  question: where do we process items?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertPipelineService.ProcessItems
+- id: c011
+  question: where do we process jobs in the pipeline?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: david
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertPipelineService.ProcessJobs
+- id: c012
+  question: Do account and part tasks run parallel?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: Matilda
+  expected:
+  - repo: qms-repo
+    symbol: BulkUpsertPipelineService.RunAsync
+- id: c013
+  question: How does QMS determine how far back to retrieve updated records from CSI?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: Matilda
+  expected:
+  - repo: qms-repo
+    symbol: SytelineRepository.GetLastUpdateTimestamp
+- id: c014
+  question: Where does QMS track the status and results of bulk upsert jobs?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: Matilda
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkJobMonitor.WaitForCompletionAsync
+  - repo: qms-repo
+    symbol: AzureRepository.InsertLogAsync
+- id: c015
+  question: How does QMS trigger a bulk upsert manually instead of waiting for the timer?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: Matilda
+  expected:
+  - repo: qms-repo
+    symbol: BulkUpsertOnDemand.BulkUpsertHttp
+- id: c016
+  question: How does QMS prevent duplicate Part Families from being sent to CQ?
+  type: natural
+  holdout: true
+  repo: qms-repo
+  contributor: Matilda
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs

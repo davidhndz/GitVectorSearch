@@ -2,4 +2,6 @@ repos:
   - name: mes-repo
     path: 'C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES'
     exclude: []
-  
+  - name: qms-repo
+    path: 'C:\Users\david.hernandez\source\repos\InteGr8_QMS'
+    exclude: []

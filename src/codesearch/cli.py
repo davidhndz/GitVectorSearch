@@ -8,7 +8,7 @@ from typing import Optional
 import typer
 import yaml
 
-from codesearch import config, evaluate, indexer, store
+from codesearch import config, eval_import, evaluate, indexer, store
 from codesearch import search as search_mod
 from codesearch.registry import UnknownRepoError, get_repo, load_registry
 
@@ -120,7 +120,8 @@ def search_cmd(
 
 @app.command("eval")
 def eval_cmd(
-    file: Path = typer.Option(config.EVAL_QUESTIONS_PATH, "--file", "-f", help="Questions YAML."),
+    file: Optional[Path] = typer.Option(None, "--file", "-f", help="One questions YAML. Default: questions.yaml + contributed.yaml."),
+    no_repo_filter: bool = typer.Option(False, "--no-repo-filter", help="Search ALL repos for every question (still scored against the expected repo)."),
     limit: int = typer.Option(config.DEFAULT_LIMIT, "--limit", "-n", min=1, max=100, help="Results per question."),
     type_: Optional[str] = typer.Option(None, "--type", help="Only questions of this type."),
     json_out: Optional[Path] = typer.Option(None, "--json", help="Also write results to this JSON file."),
@@ -139,7 +140,8 @@ def eval_cmd(
 
     try:
         report = evaluate.run_eval(questions, limit, search_fn=search_mod.search,
-                                   progress=lambda s: typer.echo(s, err=True))
+                                   progress=lambda s: typer.echo(s, err=True),
+                                   use_repo_filter=not no_repo_filter)
     except (UnknownRepoError, RuntimeError, OSError) as e:
         _fail(str(e))
 
@@ -147,6 +149,27 @@ def eval_cmd(
     if json_out:
         evaluate.save_report(report, json_out, label)
         typer.echo(f"\nSaved {json_out}")
+
+
+@app.command("eval-import")
+def eval_import_cmd(
+    csv_file: Path = typer.Argument(..., help="Filled-in question_template.csv."),
+    write: bool = typer.Option(False, "--write", help="Append usable rows to evals/contributed.yaml. Without it, only checks."),
+):
+    """Check a colleague's question CSV against the index and (with --write) add it to the eval set."""
+    try:
+        registry = load_registry(config.REGISTRY_PATH)
+        rows = eval_import.read_csv(csv_file)
+        results = eval_import.process_rows(rows, eval_import.index_rows(), set(registry))
+    except (ValueError, OSError, RuntimeError, yaml.YAMLError) as e:
+        _fail(str(e))
+
+    typer.echo(eval_import.format_results(results))
+    if write:
+        added = eval_import.append_entries(results)
+        typer.echo(f"\nAdded {added} question(s) to {config.EVAL_CONTRIBUTED_PATH}")
+    elif any(r.entry for r in results):
+        typer.echo("\nNothing written. Re-run with --write to add the usable rows.")
 
 
 if __name__ == "__main__":

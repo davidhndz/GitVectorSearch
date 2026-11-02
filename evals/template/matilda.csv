@@ -1,0 +1,6 @@
+﻿contributor,repo,question,answer,notes
+Matilda,qms-repo,Do account and part tasks run parallel?,BulkUpsertPipelineService.RunAsync,
+Matilda,qms-repo,How does QMS determine how far back to retrieve updated records from CSI?,SytelineRepository.GetLastUpdateTimestamp,
+Matilda,qms-repo,How does QMS prevent duplicate Part Families from being sent to CQ?,PartFamilyCsvBuilder.cs,
+Matilda,qms-repo,Where does QMS track the status and results of bulk upsert jobs?,SalesforceBulkJobMonitor.WaitForCompletionAsync; AzureRepository.InsertLogAsync,
+Matilda,qms-repo,How does QMS trigger a bulk upsert manually instead of waiting for the timer?,BulkUpsertOnDemand.BulkUpsertHttp,

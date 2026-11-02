@@ -1,0 +1,12 @@
+contributor,repo,question,answer,notes
+david,mes-repo,where do we send information to promanage and how is it tracked?,ProManageIntegrationClient.SendAndTrack,How we track sent info using less techincal language
+david,mes-repo,how do we get the status of a sync from promanage,ProManageIntegrationClient.GetStatusAsync,no question mark just a statement which is a question
+david ,mes-repo,where do have to contract for how to interact with the azure repo?,IAzureRepository.cs,
+david,mes-repo,how are items formated before we send them to Promanage? ,ItemJsonBuilder.BuildItems,
+david,mes-repo,how are jobs manipulated before we send them from csi to promanage?,JobJsonBuilder.BuildJobs,
+david,mes-repo,how do we insert logs into azure sql?,AzureRepository.InsertLogAsync,
+david,mes-repo,how are the logs in the azure sql table updated?,AzureRepository.UpdateMesStatusAsync,
+david,mes-repo,how do we retreive the station mappings?,AzureRepository.GetStationsAsync,
+david,mes-repo,how do we get the operations for a job from csi?,SytelineRepository.GetOperationsAsync,
+david,mes-repo,where do we process items?,BulkUpsertPipelineService.ProcessItems,
+david,mes-repo,where do we process jobs in the pipeline?,BulkUpsertPipelineService.ProcessJobs,
