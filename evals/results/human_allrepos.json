@@ -1,0 +1,358 @@
+{
+  "created_at": "2026-11-02T18:59:33+00:00",
+  "label": "human_allrepos",
+  "limit": 10,
+  "repo_filter": false,
+  "metrics": {
+    "ALL": {
+      "n": 16,
+      "mrr": 0.44434523809523807,
+      "recall": {
+        "1": 0.375,
+        "3": 0.4375,
+        "5": 0.5,
+        "10": 0.75
+      }
+    },
+    "type=natural": {
+      "n": 16,
+      "mrr": 0.44434523809523807,
+      "recall": {
+        "1": 0.375,
+        "3": 0.4375,
+        "5": 0.5,
+        "10": 0.75
+      }
+    },
+    "repo=mes-repo": {
+      "n": 11,
+      "mrr": 0.4424242424242424,
+      "recall": {
+        "1": 0.36363636363636365,
+        "3": 0.45454545454545453,
+        "5": 0.5454545454545454,
+        "10": 0.7272727272727273
+      }
+    },
+    "repo=qms-repo": {
+      "n": 5,
+      "mrr": 0.44857142857142857,
+      "recall": {
+        "1": 0.4,
+        "3": 0.4,
+        "5": 0.4,
+        "10": 0.8
+      }
+    },
+    "tuning set": {
+      "n": 15,
+      "mrr": 0.4073015873015873,
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.4,
+        "5": 0.4666666666666667,
+        "10": 0.7333333333333333
+      }
+    },
+    "holdout set": {
+      "n": 1,
+      "mrr": 1.0,
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "c001",
+      "type": "natural",
+      "holdout": false,
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient",
+        "mes-repo:MES Post/Contracts/IProManageIntegrationClient.cs :: IProManageIntegrationClient",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Functions/TestFunctions/HistoricalItemUploadTest.cs :: HistoricalItemUploadTest.Run",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse",
+        "mes-repo:MES Post/Functions/TestFunctions/TestItemJsonBuilder.cs :: TestProManageItemJsonOutputFunction.Run"
+      ]
+    },
+    {
+      "id": "c002",
+      "type": "natural",
+      "holdout": false,
+      "rank": 3,
+      "top": [
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Contracts/IProManageIntegrationClient.cs :: IProManageIntegrationClient",
+        "mes-repo:MES Post/Domain/Models.cs :: Item",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheckHttp"
+      ]
+    },
+    {
+      "id": "c003",
+      "type": "natural",
+      "holdout": false,
+      "rank": null,
+      "top": [
+        "qms-repo:qms-api-functions/Properties/ServiceDependencies/integr8-api-qms-v2 - Zip Deploy/storage1.arm.json :: (file)",
+        "qms-repo:qms-api-functions/Properties/ServiceDependencies/qms-api-v3 - Zip Deploy/storage1.arm.json :: (file)",
+        "qms-repo:.github/workflows/master_integr8-api-qms-prod.yml :: (file)",
+        "qms-repo:qms-api-functions/Properties/ServiceDependencies/qms-api-v3 - Zip Deploy/profile.arm.json :: (file)",
+        "qms-repo:.github/workflows/dev-deploy_qms-api-v3.yml :: (file)",
+        "qms-repo:qms-api-functions/Properties/ServiceDependencies/integr8-api-qms-v2 - Zip Deploy/profile.arm.json :: (file)",
+        "mes-repo:.github/workflows/dev-deploy_integr8-mes-post-v1.yml :: (file)",
+        "qms-repo:qms-api-functions/qms-api-functions.csproj :: (file)",
+        "qms-repo:qms-api-functions/Properties/serviceDependencies.integr8-api-qms-v2 - Zip Deploy.json :: (file)",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck"
+      ]
+    },
+    {
+      "id": "c004",
+      "type": "natural",
+      "holdout": false,
+      "rank": 5,
+      "top": [
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Functions/TestFunctions/TestItemJsonBuilder.cs :: TestProManageItemJsonOutputFunction.Run",
+        "mes-repo:MES Post/Functions/TestFunctions/HistoricalItemUploadTest.cs :: HistoricalItemUploadTest.Run",
+        "mes-repo:MES Post/Functions/TestFunctions/TestItemJsonBuilder.cs :: TestProManageItemJsonOutputFunction",
+        "mes-repo:MES Post/JsonMapper/ItemJsonBuilder.cs :: ItemJsonBuilder",
+        "mes-repo:MES Post/Contracts/IProManageIntegrationClient.cs :: IProManageIntegrationClient",
+        "qms-repo:qms-api-functions/CsvMapper/PartCsvBuilder.cs :: PartCsvBuilder",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "qms-repo:qms-api-functions/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync"
+      ]
+    },
+    {
+      "id": "c005",
+      "type": "natural",
+      "holdout": false,
+      "rank": null,
+      "top": [
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Functions/TestFunctions/TestSytelineJobOpsFunction.cs :: TestSytelineJobOpsFunction.Run",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Contracts/ISytelineRepository.cs :: ISytelineRepository",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Functions/TestFunctions/TestJobJsonBuilder.cs :: TestJobJsonBuilder.Run",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems"
+      ]
+    },
+    {
+      "id": "c006",
+      "type": "natural",
+      "holdout": false,
+      "rank": 6,
+      "top": [
+        "qms-repo:qms-api-functions/Repository/AzureRepository.cs :: AzureRepository",
+        "qms-repo:qms-api-functions/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository",
+        "mes-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Contracts/IAzureRepository.cs :: IAzureRepository",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "qms-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Services/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.LogSkippedAsync",
+        "mes-repo:MES Post/Contracts/IAzureRepository.cs :: IAzureRepository",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.AzureRepository"
+      ]
+    },
+    {
+      "id": "c007",
+      "type": "natural",
+      "holdout": false,
+      "rank": null,
+      "top": [
+        "qms-repo:qms-api-functions/Repository/AzureRepository.cs :: AzureRepository",
+        "mes-repo:MES Post/Contracts/IAzureRepository.cs :: IAzureRepository",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.AzureRepository",
+        "qms-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Services/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.LogSkippedAsync",
+        "qms-repo:qms-api-functions/Contracts/IAzureRepository.cs :: IAzureRepository",
+        "qms-repo:qms-api-functions/Services/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService"
+      ]
+    },
+    {
+      "id": "c008",
+      "type": "natural",
+      "holdout": false,
+      "rank": 6,
+      "top": [
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder",
+        "mes-repo:MES Post/Functions/TestFunctions/TestJobJsonBuilder.cs :: TestJobJsonBuilder",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder.BuildJobs",
+        "mes-repo:MES Post/Domain/MESJobStation.cs :: MESJobStation",
+        "mes-repo:MES Post/Functions/TestFunctions/TestJobJsonBuilder.cs :: TestJobJsonBuilder.TestJobJsonBuilder",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Functions/TestFunctions/TestJobJsonBuilder.cs :: TestJobJsonBuilder.Run",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.BulkUpsertPipelineService",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync"
+      ]
+    },
+    {
+      "id": "c009",
+      "type": "natural",
+      "holdout": false,
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Functions/TestFunctions/TestSytelineJobOpsFunction.cs :: TestSytelineJobOpsFunction.Run",
+        "mes-repo:MES Post/Functions/TestFunctions/TestSytelineJobOpsFunction.cs :: TestSytelineJobOpsFunction",
+        "mes-repo:MES Post/Contracts/ISytelineRepository.cs :: ISytelineRepository",
+        "mes-repo:MES Post/Functions/TestFunctions/TestJobJsonBuilder.cs :: TestJobJsonBuilder.Run",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder.BuildJobs",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs"
+      ]
+    },
+    {
+      "id": "c010",
+      "type": "natural",
+      "holdout": false,
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/JsonMapper/ItemJsonBuilder.cs :: ItemJsonBuilder",
+        "qms-repo:qms-api-functions/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Functions/TestFunctions/HistoricalItemUploadTest.cs :: HistoricalItemUploadTest.Run",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Functions/TestFunctions/TestItemJsonBuilder.cs :: TestProManageItemJsonOutputFunction.Run",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService",
+        "mes-repo:MES Post/Contracts/ISytelineRepository.cs :: ISytelineRepository",
+        "qms-repo:qms-api-functions/CsvMapper/PartCsvBuilder.cs :: PartCsvBuilder"
+      ]
+    },
+    {
+      "id": "c011",
+      "type": "natural",
+      "holdout": false,
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder",
+        "mes-repo:MES Post/Functions/TestFunctions/TestJobJsonBuilder.cs :: TestJobJsonBuilder",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder.BuildJobs",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Functions/TestFunctions/TestSytelineJobOpsFunction.cs :: TestSytelineJobOpsFunction.Run",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Functions/TestFunctions/TestJobJsonBuilder.cs :: TestJobJsonBuilder.Run"
+      ]
+    },
+    {
+      "id": "c012",
+      "type": "natural",
+      "holdout": false,
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/Services/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "qms-repo:qms-api-functions/Functions/TestFunctions/TestCsvOutput.cs :: TestCsvOutputFunction.Run",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "qms-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Functions/TestFunctions/TestCsvUpload.cs :: (file)",
+        "qms-repo:qms-api-functions/Functions/TestFunctions/TestCsvUpload.cs :: (file)",
+        "mes-repo:MES Post/Contracts/IProManageIntegrationClient.cs :: IProManageIntegrationClient",
+        "mes-repo:MES Post/Functions/TestFunctions/HistoricalItemUploadTest.cs :: HistoricalItemUploadTest.Run",
+        "qms-repo:qms-api-functions/Functions/TestFunctions/TestCsvOutput.cs :: TestCsvOutputFunction",
+        "qms-repo:qms-api-functions/CsvMapper/PartCsvBuilder.cs :: PartCsvBuilder"
+      ]
+    },
+    {
+      "id": "c013",
+      "type": "natural",
+      "holdout": false,
+      "rank": 10,
+      "top": [
+        "qms-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Repository/SytelineRepository.cs :: SytelineRepository",
+        "qms-repo:qms-api-functions/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Contracts/ISytelineRepository.cs :: ISytelineRepository",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "qms-repo:qms-api-functions/Repository/SytelineRepository.cs :: SytelineRepository.BuildCsiUri",
+        "qms-repo:qms-api-functions/Repository/SytelineRepository.cs :: SytelineRepository.GetVendorsAsync",
+        "mes-repo:MES Post/Contracts/IAzureRepository.cs :: IAzureRepository",
+        "mes-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Repository/SytelineRepository.cs :: SytelineRepository.GetLastUpdateTimestamp"
+      ]
+    },
+    {
+      "id": "c014",
+      "type": "natural",
+      "holdout": false,
+      "rank": null,
+      "top": [
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkService.cs :: SalesforceBulkUpsertService.SalesforceBulkUpsertService",
+        "qms-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkService.cs :: SalesforceBulkUpsertService",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: SalesforceBulkJob",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.RunQueue",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkService.cs :: SalesforceBulkUpsertService.RunUpsertAsync"
+      ]
+    },
+    {
+      "id": "c015",
+      "type": "natural",
+      "holdout": false,
+      "rank": 7,
+      "top": [
+        "qms-repo:qms-api-functions/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.RunAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.RunQueue",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand",
+        "qms-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp"
+      ]
+    },
+    {
+      "id": "c016",
+      "type": "natural",
+      "holdout": true,
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs :: PartFamilyCsvBuilder",
+        "qms-repo:qms-api-functions/Functions/TestFunctions/TestCsvUpload.cs :: (file)",
+        "qms-repo:qms-api-functions/CsvMapper/PartCsvBuilder.cs :: PartCsvBuilder",
+        "qms-repo:README.md :: (file)",
+        "qms-repo:qms-api-functions/Functions/TestFunctions/TestCsvUpload.cs :: (file)",
+        "qms-repo:qms-api-functions/Functions/TestFunctions/TestCsvOutput.cs :: TestCsvOutputFunction",
+        "qms-repo:qms-api-functions/Functions/TestFunctions/TestCsvOutput.cs :: TestCsvOutputFunction.Run",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: Item",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Domain/Models.cs :: JobDto"
+      ]
+    }
+  ]
+}

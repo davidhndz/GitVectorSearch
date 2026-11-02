@@ -1,18 +1,64 @@
+import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # Embeddings (only embed.py will talk to Ollama)
-EMBEDDING_MODEL = "qwen3-embedding:0.6b"
 EMBED_BATCH_SIZE = 16
 EMBED_MAX_RETRIES = 3
 QUERY_INSTRUCTION = "Given a natural language question about a codebase, retrieve relevant code"
 
-# Storage
-DATA_DIR = PROJECT_ROOT / "data"
+# Each profile = one embedding model with its own prompt format and its own index folder, so
+# models can be compared side by side. Pick one with the CODESEARCH_PROFILE environment variable.
+# Prefixes are model-specific: check the model card before adding a profile.
+PROFILES = {
+    "qwen3": {
+        "model": "qwen3-embedding:0.6b",
+        "backend": "ollama",
+        "query_prefix": f"Instruct: {QUERY_INSTRUCTION}\nQuery:",
+        "doc_prefix": "",
+        "data_dir": "data",
+    },
+    # License is CC BY-NC 4.0 (non-commercial): fine for evaluation, check before production use.
+    # Ollama cannot serve this GGUF as an embedding model (no pooling metadata, it only
+    # reports "completion"), so it runs on llama.cpp's llama-server with --pooling last.
+    "jina-code": {
+        "model": "jinaai/jina-code-embeddings-0.5b-GGUF:Q8_0",
+        "backend": "llama-server",
+        "query_prefix": "Find the most relevant code snippet given the following query:\n",
+        "doc_prefix": "Candidate code snippet:\n",
+        "data_dir": "data-jina-code",
+    },
+    # Apache-2.0, 161M params, 768 dims, trained on code incl. C#. Symmetric model: no prefixes
+    # (the model card shows raw text for queries and documents). It is a community upload on
+    # Ollama, not Jina's own. Trained at 512 tokens, 8192 supported, so very long chunks may
+    # embed less well. Jina has since deprecated it in favor of newer models.
+    "jina-v2-code": {
+        "model": "ordis/jina-embeddings-v2-base-code",
+        "backend": "ollama",
+        "query_prefix": "",
+        "doc_prefix": "",
+        "data_dir": "data-jina-v2-code",
+    },
+}
+PROFILE = os.environ.get("CODESEARCH_PROFILE", "qwen3")
+if PROFILE not in PROFILES:
+    raise ValueError(f"Unknown CODESEARCH_PROFILE {PROFILE!r}. Choose one of: {', '.join(PROFILES)}")
+_P = PROFILES[PROFILE]
+EMBEDDING_MODEL = _P["model"]
+EMBED_BACKEND = _P["backend"]                      # "ollama" or "llama-server"
+EMBED_SERVER_URL = os.environ.get("CODESEARCH_EMBED_URL", "http://127.0.0.1:8080")
+QUERY_PREFIX = _P["query_prefix"]
+DOC_PREFIX = _P["doc_prefix"]
+
+# Storage. CODESEARCH_DATA_DIR / CODESEARCH_REGISTRY point an experiment (or a stress index with
+# extra "distractor" repos) at its own folder and repo list without touching the live index.
+DATA_DIR = PROJECT_ROOT / os.environ.get("CODESEARCH_DATA_DIR", _P["data_dir"])
 LANCEDB_DIR = DATA_DIR / "lancedb"
 TABLE_NAME = "chunks"
-REGISTRY_PATH = PROJECT_ROOT / "repos.yaml"
+REGISTRY_PATH = PROJECT_ROOT / os.environ.get("CODESEARCH_REGISTRY", "repos.yaml")
+EMBED_CACHE_PATH = DATA_DIR / "embed_cache.sqlite"   # text-hash -> vector, survives re-chunking
+RUNS_DIR = PROJECT_ROOT / "evals" / "results" / "runs"   # every eval run is saved here
 EVAL_QUESTIONS_PATH = PROJECT_ROOT / "evals" / "questions.yaml"
 EVAL_CONTRIBUTED_PATH = PROJECT_ROOT / "evals" / "contributed.yaml"
 
@@ -37,5 +83,12 @@ DEFAULT_LIMIT = 10
 CANDIDATE_MULTIPLIER = 3
 RRF_K = 60
 SNIPPET_LINES = 15
+# Class summaries (header + member signatures) and interfaces list every member name, so they
+# match broadly but are rarely the answer to a "how/where" question. When these are True they
+# are not returned as results (unless the query names them); a method hit carries its class
+# summary as `context` instead.
+CONTEXT_ONLY_SUMMARIES = True
+CONTEXT_ONLY_INTERFACES = True
+SUMMARY_KIND_SUFFIX = "_summary"   # chunker marks summary chunks as e.g. "class_summary"
 
 EMBED_NUM_CTX = 8192   # context window; low defaults can silently cut long chunks

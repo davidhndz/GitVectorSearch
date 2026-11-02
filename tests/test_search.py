@@ -119,3 +119,49 @@ def test_result_has_location_and_snippet(registry):
     r = search("RetryHandler", registry=registry)[0]
     assert r.path == "RetryHandler.cs" and r.start_line == 1 and r.end_line >= 1
     assert "class RetryHandler" in r.snippet
+
+# ---- class summaries and interfaces are context, not results ----
+
+def _big_class(name: str) -> str:
+    fields = "\n".join(f"    private int f{i};" for i in range(60))
+    return (
+        f"public class {name}\n{{\n{fields}\n\n"
+        f"    public void Create() {{ /* build order */ }}\n\n"
+        f"    public void Cancel() {{ /* cancel order */ }}\n}}\n"
+    )
+
+
+@pytest.fixture
+def ctx_registry(tmp_path):
+    d = make_repo(tmp_path, "repoC", {
+        "OrderService.cs": _big_class("OrderService"),
+        "IOrderStore.cs": "public interface IOrderStore { void Save(); }\n",
+    })
+    reg = {"C": RepoConfig("C", d)}
+    indexer.index_repo("C", reg, progress=lambda s: None)
+    return reg
+
+
+def test_summaries_and_interfaces_are_not_results_by_default(ctx_registry):
+    res = search("order", limit=20, registry=ctx_registry)
+    assert res
+    assert not any(r.kind.endswith("_summary") or r.kind == "interface" for r in res)
+
+
+def test_method_hit_carries_its_class_summary(ctx_registry):
+    res = search("order", limit=20, registry=ctx_registry)
+    create = next(r for r in res if r.symbol == "OrderService.Create")
+    assert "class OrderService" in create.context and "{ ... }" in create.context
+
+
+def test_naming_the_class_or_interface_still_returns_it(ctx_registry):
+    assert any(r.symbol == "OrderService" for r in search("OrderService", limit=20, registry=ctx_registry))
+    assert any(r.symbol == "IOrderStore" for r in search("IOrderStore", limit=20, registry=ctx_registry))
+
+
+def test_flags_restore_old_behavior(ctx_registry, monkeypatch):
+    monkeypatch.setattr(config, "CONTEXT_ONLY_SUMMARIES", False)
+    monkeypatch.setattr(config, "CONTEXT_ONLY_INTERFACES", False)
+    res = search("order", limit=20, registry=ctx_registry)
+    kinds = {r.kind for r in res}
+    assert "class_summary" in kinds and "interface" in kinds

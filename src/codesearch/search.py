@@ -2,7 +2,7 @@ import logging
 import re
 from dataclasses import dataclass
 
-from codesearch import store
+from codesearch import config, store
 from codesearch.config import CANDIDATE_MULTIPLIER, DEFAULT_LIMIT, RRF_K, SNIPPET_LINES
 from codesearch.embed import embed_query
 from codesearch.registry import get_repo
@@ -28,6 +28,7 @@ class Result:
     end_line: int
     score: float
     snippet: str
+    context: str = ""     # the enclosing class summary, for method hits
 
 
 def _keyword_query(query: str) -> str:
@@ -48,6 +49,20 @@ def rrf_merge(rank_lists: list[list[dict]], k: int = RRF_K) -> list[tuple[dict, 
             rows.setdefault(row["id"], row)
     ordered = sorted(scores, key=lambda i: scores[i], reverse=True)
     return [(rows[i], scores[i]) for i in ordered]
+
+
+def _is_context(row: dict) -> bool:
+    """Class summaries and interfaces: useful background, rarely the answer."""
+    if row["kind"].endswith(config.SUMMARY_KIND_SUFFIX):
+        return config.CONTEXT_ONLY_SUMMARIES
+    return row["kind"] == "interface" and config.CONTEXT_ONLY_INTERFACES
+
+
+def _named_in_query(row: dict, query: str) -> bool:
+    """Asking for a class or interface by name still returns it."""
+    words = {w.lower() for w in re.findall(r"[A-Za-z0-9_]+", query)}
+    name = row["symbol"].rsplit(".", 1)[-1].lower()
+    return len(name) > 2 and name in words
 
 
 def search(
@@ -76,7 +91,16 @@ def search(
         except Exception as e:            # keep working on vectors alone
             log.warning("keyword search failed (%s); using vector results only", e)
 
-    merged = rrf_merge([vector_hits, keyword_hits])[:limit]
+    merged = [
+        (r, sc) for r, sc in rrf_merge([vector_hits, keyword_hits])
+        if not _is_context(r) or _named_in_query(r, query)
+    ][:limit]
+
+    summaries: dict[tuple[str, str], dict[str, str]] = {}
+    for r, _ in merged:
+        if not _is_context(r) and "." in r["symbol"] and (r["repo"], r["path"]) not in summaries:
+            summaries[(r["repo"], r["path"])] = store.get_summaries(table, r["repo"], r["path"])
+
     return [
         Result(
             repo=r["repo"],
@@ -88,6 +112,7 @@ def search(
             end_line=r["end_line"],
             score=score,
             snippet="\n".join(r["code"].split("\n")[:SNIPPET_LINES]),
+            context=summaries.get((r["repo"], r["path"]), {}).get(r["symbol"].rsplit(".", 1)[0], ""),
         )
         for r, score in merged
     ]

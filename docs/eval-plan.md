@@ -81,6 +81,51 @@ with what came back instead.
   cost of searching across repos.
 - Leave `repo` blank in the CSV when the contributor does not know which repo holds the answer.
 
+## Question sets and how to read a run
+
+| File | What it is | Use it for |
+|------|------------|------------|
+| `evals/contributed.yaml` | Human questions (the truth, currently 16) | The number you quote. Confirm every change here. |
+| `evals/synthetic.yaml` | 84 paraphrase-adversarial questions written by Claude, ~25% holdout | Telling apart changes that the 16 cannot (one question = ~1 point instead of 6). Not human truth: never mix its numbers into the human headline. |
+| `evals/questions.yaml` | 31 drafts that reuse the code's vocabulary | Smoke test only; it overstates quality (MRR ~0.77 vs ~0.55 for humans). |
+
+Every `codesearch eval` run is now saved automatically to `evals/results/runs/` (use `--no-save`
+for a throwaway run) with the git sha, every ranking setting and a hash of the question files, so
+a number in a hand-off can be traced to a file. Reports show:
+
+- **MRR 95% interval** (bootstrap over questions). On 16 questions it is about +-0.2: a gap
+  smaller than that is not evidence. Qwen3 vs Jina v2 (0.54 vs 0.60) was inside it.
+- **UNREACHABLE LABELS**: questions whose expected answer is only in chunks search never returns
+  (context-only summaries/interfaces, or nothing indexed). c003 is one. A "reachable only" row
+  shows the score without them.
+- **R@20** (use `--limit 20`): for an agent that reads the list, this matters more than R@1.
+
+Compare two runs question by question, with a paired interval, instead of eyeballing aggregates:
+
+```bash
+codesearch eval-diff evals/results/runs/<before>.json evals/results/runs/<after>.json
+```
+
+Check a question set before trusting it (answer names leaked into questions, duplicates, labels
+no search can hit, average reuse of the answer's vocabulary; synthetic is ~10%):
+
+```bash
+codesearch eval-lint --file evals/synthetic.yaml --verbose
+```
+
+## Fast experiments
+
+Embedding dominates every rebuild and this machine is CPU-only (i7-10510U, ~60 tokens/s, one
+Ollama slot, so batching does not help): ~22 min for 219 chunks is the hardware, not a bug.
+
+- `embed_cache.sqlite` (next to each index, git-ignored) stores vectors by hash of
+  model + exact text. A forced rebuild after a chunker change only embeds chunks whose text
+  changed, and re-running an eval costs no query embeddings.
+- `CODESEARCH_DATA_DIR=<folder>` builds an experiment in its own index; `CODESEARCH_REGISTRY=<file>`
+  swaps the repo list. `repos.stress.yaml` adds unrelated distractor repos to test ranking at a
+  more realistic size (`--no-repo-filter` then measures cross-repo confusion). Nothing in it is
+  indexed until you run `codesearch index --all` with those variables set.
+
 ## Growing the set
 
 Target 30-50 questions, and add one whenever someone asks "where is X?" or an agent gets a bad

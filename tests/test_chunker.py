@@ -44,7 +44,7 @@ def test_big_class_is_split_into_methods():
     assert "/// <summary>Creates.</summary>" in methods["Big.Create"].code
     assert methods["Big.Create"].language == "csharp"
 
-    summary = [c for c in chunks if c.kind == "class"]
+    summary = [c for c in chunks if c.kind == "class_summary"]
     assert len(summary) == 1
     assert "{ ... }" in summary[0].code and "f59" in summary[0].code
 

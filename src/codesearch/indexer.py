@@ -51,7 +51,9 @@ def _commit_sha(repo_path) -> str:
         return "unknown"
 
 
-def index_repo(repo_name: str, registry=None, progress=print) -> IndexSummary:
+def index_repo(repo_name: str, registry=None, progress=print, force: bool = False) -> IndexSummary:
+    """force=True re-chunks and re-embeds every file even if its hash is unchanged
+    (needed after a chunker change)."""
     t0 = time.time()
     repo = get_repo(repo_name, registry)
     summary = IndexSummary(repo.name)
@@ -75,7 +77,7 @@ def index_repo(repo_name: str, registry=None, progress=print) -> IndexSummary:
     # 3. what changed? (this repo only)
     old = store.get_file_hashes(table, repo.name)
     deleted = sorted(set(old) - set(hashes))
-    changed = sorted(p for p in hashes if p in old and old[p] != hashes[p])
+    changed = sorted(p for p in hashes if p in old and (force or old[p] != hashes[p]))
     new = sorted(p for p in hashes if p not in old)
     todo = new + changed
     summary.files_deleted = len(deleted)

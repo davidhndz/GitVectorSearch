@@ -11,6 +11,7 @@ from codesearch.config import (
     FALLBACK_OVERLAP_LINES,
     MAX_CHUNK_LINES,
     SMALL_CONTAINER_LINES,
+    SUMMARY_KIND_SUFFIX,
     SPLIT_OVERLAP_LINES,
 )
 from codesearch.languages import LanguageConfig, config_for, language_for
@@ -24,7 +25,7 @@ class Chunk:
     path: str          # relative, forward slashes
     language: str
     symbol: str        # e.g. "OrderService.Create"; empty for non-code
-    kind: str          # method, constructor, class, interface, enum, file ...
+    kind: str          # method, constructor, class, class_summary, interface, enum, file ...
     start_line: int    # 1-based, inclusive
     end_line: int
     code: str
@@ -142,7 +143,7 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
             else:
                 parts.append("    " + src[k.start_byte : k.end_byte].decode("utf-8", "replace"))
         parts.append("}")
-        out.append(Chunk(repo, path, cfg.name, symbol, kind,
+        out.append(Chunk(repo, path, cfg.name, symbol, kind + SUMMARY_KIND_SUFFIX,
                          node.start_point[0] + 1, node.end_point[0] + 1, "\n".join(parts)))
 
     def container(node, stack):

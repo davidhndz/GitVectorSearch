@@ -1,0 +1,29 @@
+# Stress registry: the real repos plus unrelated-but-similar "distractor" repos, so ranking is
+# tested against more than two near-sibling repos. Use it with its own index folder, leaving the
+# live index alone:
+#
+#   $env:CODESEARCH_REGISTRY = "repos.stress.yaml"; $env:CODESEARCH_DATA_DIR = "data-stress"
+#   codesearch index --all                       # slow on a CPU-only laptop (~10 chunks/min); run it overnight
+#   codesearch eval --file evals/synthetic.yaml --no-repo-filter --limit 20 --label stress_qwen3
+#
+# The questions only expect answers from mes-repo / qms-repo, so any distractor result that
+# outranks them costs recall. The embedding cache is per data dir, so a second profile or a
+# chunker experiment on this index is cheap after the first build.
+repos:
+  - name: mes-repo
+    path: 'C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES'
+    exclude: []
+  - name: qms-repo
+    path: 'C:\Users\david.hernandez\source\repos\InteGr8_QMS'
+    exclude: []
+  # Same ERP (CSI/Syteline) vocabulary, different job: the nastiest distractor for ERP questions.
+  - name: csi-dataprovider
+    path: 'C:\Users\david.hernandez\source\repos\InteGr8_CSI_DataProvider'
+    exclude: []
+  - name: zendesk-shipments
+    path: 'C:\Users\david.hernandez\source\repos\Zendesk_COShipments'
+    exclude: []
+  # Large and unrelated (~150 C# files): good for scale, expect hours to embed on CPU.
+  # - name: drawing-renderer
+  #   path: 'C:\Users\david.hernandez\source\repos\DrawingRenderer'
+  #   exclude: []

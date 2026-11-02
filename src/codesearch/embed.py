@@ -1,14 +1,19 @@
 import time
 
+import httpx
 import ollama
 
+from codesearch import embedcache
 from codesearch.chunker import Chunk
 from codesearch.config import (
+    EMBED_BACKEND,
     EMBED_BATCH_SIZE,
     EMBED_MAX_RETRIES,
+    EMBED_SERVER_URL,
     EMBED_NUM_CTX,
     EMBEDDING_MODEL,
-    QUERY_INSTRUCTION,
+    DOC_PREFIX,
+    QUERY_PREFIX,
 )
 
 
@@ -27,16 +32,27 @@ def build_embed_text(chunk: Chunk) -> str:
     )
 
 
+def _request(texts: list[str]) -> list[list[float]]:
+    if EMBED_BACKEND == "llama-server":
+        # llama.cpp server, started with --embedding --pooling last (see config.py)
+        r = httpx.post(f"{EMBED_SERVER_URL}/v1/embeddings",
+                       json={"model": EMBEDDING_MODEL, "input": texts}, timeout=300)
+        r.raise_for_status()
+        data = sorted(r.json()["data"], key=lambda d: d["index"])
+        return [d["embedding"] for d in data]
+    resp = ollama.embed(
+        model=EMBEDDING_MODEL,
+        input=texts,
+        options={"num_ctx": EMBED_NUM_CTX},
+    )
+    return resp["embeddings"]
+
+
 def _embed(texts: list[str]) -> list[list[float]]:
     last_err = None
     for attempt in range(EMBED_MAX_RETRIES):
         try:
-            resp = ollama.embed(
-                model=EMBEDDING_MODEL,
-                input=texts,
-                options={"num_ctx": EMBED_NUM_CTX},
-            )
-            vectors = resp["embeddings"]
+            vectors = _request(texts)
             if len(vectors) != len(texts):
                 raise EmbeddingError(
                     f"Asked for {len(texts)} embeddings, got {len(vectors)}"
@@ -50,18 +66,30 @@ def _embed(texts: list[str]) -> list[list[float]]:
     )
 
 
+def _embed_cached(texts: list[str]) -> list[list[float]]:
+    """_embed, but only for texts the cache has not seen (see embedcache.py)."""
+    vectors = embedcache.get_many(texts)
+    missing = [i for i, v in enumerate(vectors) if v is None]
+    if missing:
+        fresh = _embed([texts[i] for i in missing])
+        embedcache.put_many([texts[i] for i in missing], fresh)
+        for i, v in zip(missing, fresh):
+            vectors[i] = v
+    return vectors  # type: ignore[return-value]
+
+
 def embed_documents(texts: list[str]) -> list[list[float]]:
-    """Embed in batches. Documents get NO instruction prefix."""
+    """Embed in batches. The profile's document prefix (empty for Qwen3) is added here, so
+    the stored embed_text stays the plain chunk text."""
     out: list[list[float]] = []
     for i in range(0, len(texts), EMBED_BATCH_SIZE):
-        out.extend(_embed(texts[i : i + EMBED_BATCH_SIZE]))
+        out.extend(_embed_cached([DOC_PREFIX + t for t in texts[i : i + EMBED_BATCH_SIZE]]))
     return out
 
 
 def embed_query(query: str) -> list[float]:
-    """Queries get the instruction prefix. Check the exact format on the model card."""
-    wrapped = f"Instruct: {QUERY_INSTRUCTION}\nQuery:{query}"
-    return _embed([wrapped])[0]
+    """Queries get the profile's query prefix. Check the exact format on the model card."""
+    return _embed_cached([f"{QUERY_PREFIX}{query}"])[0]
 
 
 def embedding_dim() -> int:

@@ -67,6 +67,7 @@ def repos_cmd():
 def index_cmd(
     name: Optional[str] = typer.Argument(None, help="Repo name from repos.yaml."),
     all_: bool = typer.Option(False, "--all", help="Index every registered repo."),
+    force: bool = typer.Option(False, "--force", help="Re-chunk and re-embed every file, even unchanged ones."),
 ):
     """Index (or update) one repo, or every repo with --all."""
     if bool(name) == all_:
@@ -88,7 +89,7 @@ def index_cmd(
     for n in names:
         typer.echo(f"Indexing {n} ...")
         try:
-            typer.echo(indexer.index_repo(n, registry))
+            typer.echo(indexer.index_repo(n, registry, force=force))
         except (store.ModelMismatchError, RuntimeError, OSError, subprocess.CalledProcessError) as e:
             typer.echo(f"Error indexing {n}: {e}", err=True)
             failed = True
@@ -102,6 +103,7 @@ def search_cmd(
     repo: Optional[str] = typer.Option(None, "--repo", "-r", help="Only search this repo."),
     language: Optional[str] = typer.Option(None, "--language", "-l", help="Only this language, e.g. csharp."),
     limit: int = typer.Option(config.DEFAULT_LIMIT, "--limit", "-n", min=1, max=100, help="Number of results."),
+    context: bool = typer.Option(False, "--context", help="Also show the enclosing class summary."),
 ):
     """Search indexed code by meaning and by exact words."""
     registry = _registry()
@@ -116,6 +118,8 @@ def search_cmd(
     for r in results:
         typer.echo(f"\n{r.repo}:{r.path}:{r.start_line}-{r.end_line}  {r.symbol or '(file)'}  ({r.score:.4f})")
         typer.echo(textwrap.indent(r.snippet, "    "))
+        if context and r.context:
+            typer.echo(textwrap.indent("[class context]\n" + r.context, "    | "))
 
 
 @app.command("eval")
@@ -124,11 +128,12 @@ def eval_cmd(
     no_repo_filter: bool = typer.Option(False, "--no-repo-filter", help="Search ALL repos for every question (still scored against the expected repo)."),
     limit: int = typer.Option(config.DEFAULT_LIMIT, "--limit", "-n", min=1, max=100, help="Results per question."),
     type_: Optional[str] = typer.Option(None, "--type", help="Only questions of this type."),
-    json_out: Optional[Path] = typer.Option(None, "--json", help="Also write results to this JSON file."),
-    label: str = typer.Option("", "--label", help="Note stored in the JSON, e.g. 'baseline'."),
+    json_out: Optional[Path] = typer.Option(None, "--json", help="Write results here instead of evals/results/runs/."),
+    label: str = typer.Option("", "--label", help="Note stored in the JSON and the file name, e.g. 'baseline'."),
     misses: bool = typer.Option(True, "--misses/--no-misses", help="List questions that were not answered."),
+    save: bool = typer.Option(True, "--save/--no-save", help="Save the run (default: yes, so every number is traceable)."),
 ):
-    """Score retrieval against a question set (recall@k and MRR)."""
+    """Score retrieval against a question set (recall@k, MRR with 95% intervals)."""
     try:
         questions = evaluate.load_questions(file)
     except (evaluate.EvalFileError, OSError, yaml.YAMLError) as e:
@@ -139,16 +144,63 @@ def eval_cmd(
         _fail("No questions to run.")
 
     try:
+        keys = store.chunk_keys(store.open_table())
         report = evaluate.run_eval(questions, limit, search_fn=search_mod.search,
                                    progress=lambda s: typer.echo(s, err=True),
-                                   use_repo_filter=not no_repo_filter)
+                                   use_repo_filter=not no_repo_filter, chunk_keys=keys)
     except (UnknownRepoError, RuntimeError, OSError) as e:
         _fail(str(e))
 
     typer.echo(evaluate.format_report(report, show_misses=misses))
-    if json_out:
-        evaluate.save_report(report, json_out, label)
-        typer.echo(f"\nSaved {json_out}")
+    if json_out or save:
+        out = json_out or evaluate.default_run_path(label)
+        files = [file] if file else evaluate.default_question_files()
+        evaluate.save_report(report, out, label, files)
+        typer.echo(f"\nSaved {out}")
+
+
+@app.command("eval-lint")
+def eval_lint_cmd(
+    file: Optional[Path] = typer.Option(None, "--file", "-f", help="One questions YAML. Default: questions.yaml + contributed.yaml."),
+    verbose: bool = typer.Option(False, "--verbose", "-V", help="Also show how much answer vocabulary each question reuses."),
+):
+    """Check a question set: answer names leaked into questions, duplicates, labels no search can hit."""
+    try:
+        questions = evaluate.load_questions(file)
+        keys = store.chunk_keys(store.open_table())
+    except (evaluate.EvalFileError, OSError, RuntimeError, yaml.YAMLError) as e:
+        _fail(str(e))
+
+    leaks = [(q, evaluate.leak_of(q.question, q.expected)) for q in questions]
+    mean = sum(l.ratio for _, l in leaks) / len(leaks)
+    typer.echo(f"{len(questions)} questions; answer-vocabulary reuse averages {mean:.0%} "
+               f"(0% = fully paraphrased, 100% = copied the names)")
+    if verbose:
+        for q, l in sorted(leaks, key=lambda t: -t[1].ratio):
+            typer.echo(f"  {q.id:<6}{l.ratio:>5.0%}  {', '.join(l.shared_words) or '-':<40} {q.question[:60]}")
+    problems = evaluate.lint_questions(questions, keys)
+    for p in problems:
+        typer.echo(f"  PROBLEM {p}")
+    typer.echo("No problems found." if not problems else f"\n{len(problems)} problem(s).")
+    if problems:
+        raise typer.Exit(1)
+
+
+@app.command("eval-diff")
+def eval_diff_cmd(
+    a: Path = typer.Argument(..., help="Earlier run JSON (the reference)."),
+    b: Path = typer.Argument(..., help="Later run JSON."),
+):
+    """Compare two saved runs question by question, with a paired confidence interval."""
+    try:
+        run_a, run_b = evaluate.load_run(a), evaluate.load_run(b)
+    except (OSError, ValueError) as e:
+        _fail(str(e))
+    try:
+        texts = {q.id: q.question for q in evaluate.load_questions()}
+    except (evaluate.EvalFileError, OSError, yaml.YAMLError):
+        texts = {}
+    typer.echo(evaluate.compare_runs(run_a, run_b, texts))
 
 
 @app.command("eval-import")

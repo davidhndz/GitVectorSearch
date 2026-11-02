@@ -1,0 +1,779 @@
+# Synthetic, paraphrase-adversarial questions (NOT human truth).
+#
+# Written by Claude from the chunk inventory and doc comments, in business wording and without the
+# identifiers of the answer (check with: codesearch eval-lint --file evals/synthetic.yaml).
+# Use it to see whether a change helps vocabulary-mismatch questions at a size where one question
+# is ~1 point of recall, then confirm on the human set (evals/contributed.yaml), which stays the
+# source of truth. Do not mix these numbers into the human-set headline.
+#
+# ~25% are holdout (chosen by a hash of the text): do not look at their misses while tuning.
+- id: s001
+  question: how do we log in to ProManage's identity service so we are allowed to call its API?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: ProManageAuthClient.GetAccessTokenAsync
+- id: s002
+  question: what builds the ProManage request address from the firm name and posts the JSON body with the bearer header?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: ProManageIntegrationClient.SendAndTrack
+- id: s003
+  question: how do we ask ProManage how far along a submission is?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: ProManageIntegrationClient.GetStatusAsync
+- id: s004
+  question: is there a way to find out whether ProManage is up without creating any data?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: ProManageIntegrationClient.CheckHealthAsync
+- id: s005
+  question: which runs are we still waiting on ProManage to finish?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: AzureRepository.GetActiveJobsAsync
+- id: s006
+  question: where does a run's outcome and count of processed records get saved after we check on it?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: AzureRepository.UpdateMesStatusAsync
+- id: s007
+  question: where do we write an audit row for each integration step in SQL?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: AzureRepository.InsertLogAsync
+- id: s008
+  question: which database query returns the work-center translation used to enrich operations?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: AzureRepository.GetStationsAsync
+- id: s009
+  question: how do we pull only recently modified part records from the ERP?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: SytelineRepository.GetItemsAsync
+- id: s010
+  question: how are production orders fetched from the ERP?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: SytelineRepository.GetJobsAsync
+- id: s011
+  question: how do we get the routing steps for an order from the ERP?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: SytelineRepository.GetOperationsAsync
+- id: s012
+  question: what is the shared routine that sends a GET to the ERP gateway and deals with timeouts and bad responses?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: SytelineRepository.SendRequestAsync
+- id: s013
+  question: how is the cutoff for what counts as recently changed calculated for MES?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: SytelineRepository.GetLastUpdateTimestamp
+- id: s014
+  question: where is the API management subscription key attached to outgoing ERP calls in MES?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: SytelineRepository.AddApimHeaders
+- id: s015
+  question: what turns a base address and a relative path into the full ERP request URL in MES?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: SytelineRepository.BuildCsiUri
+- id: s016
+  question: what is the top-level sequence of a full MES sync from authentication to completion?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertPipelineService.RunAsync
+- id: s017
+  question: what decides to skip sending parts when nothing has changed in the ERP?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertPipelineService.ProcessItems
+- id: s018
+  question: what happens when none of the orders can be matched to a valid machine?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertPipelineService.ProcessJobs
+- id: s019
+  question: what endpoint starts a sync by hand and hands me back an id immediately?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertOnDemand.BulkUpsertHttp
+- id: s020
+  question: if a manually requested sync blows up, does the message get retried?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertOnDemand.BulkUpsertQueue
+- id: s021
+  question: what runs the sync automatically and where does its schedule come from?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertScheduled.BulkUpsertTimer
+- id: s022
+  question: if the automatic sync fails does the host record the invocation as failed?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertScheduled.BulkUpsertTimer
+- id: s023
+  question: can I trigger the progress check over HTTP and wait for it to finish?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: StatusCheck.StatusCheckHttp
+- id: s024
+  question: what fires the periodic progress check on a timer?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: StatusCheck.Run
+- id: s025
+  question: when one run's lookup fails, do the remaining runs still get checked?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: StatusCheck.ProcessStatusChecks
+- id: s026
+  question: what reshapes a part record into the body that ProManage expects?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/JsonMapper/ItemJsonBuilder.cs
+- id: s027
+  question: how are orders joined with their routing steps and machine assignments into the outgoing payload?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: JobJsonBuilder.BuildJobs
+- id: s028
+  question: what happens to orders that have no routing steps?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: JobJsonBuilder.BuildJobs
+- id: s029
+  question: what error is raised when ProManage rejects an upsert with a non-success status?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Domain/ProManageApiException.cs
+- id: s030
+  question: what is thrown when ProManage cannot be reached at all?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Domain/ProManageApiException.cs
+- id: s031
+  question: what record represents a run that is waiting for its processing check?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: MesRunRecord
+- id: s032
+  question: which model describes the reply from the processing-status API for a queued submission?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: DorukStatusResponse
+- id: s033
+  question: where are record-level problems reported back by ProManage represented?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: ErrorDetail
+- id: s034
+  question: which type defines the shape of the order data that gets sent out?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: JobDto
+- id: s035
+  question: which model holds the work-center translation data for an operation?
+  type: natural
+  holdout: true
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Domain/MESJobStation.cs
+- id: s036
+  question: why does the on-demand function fail right at startup when storage is not configured?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: BulkUpsertOnDemand.BulkUpsertOnDemand
+- id: s037
+  question: why do we fail fast when the SQL connection string is missing in MES?
+  type: natural
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: AzureRepository.AzureRepository
+- id: s038
+  question: what checks that the ProManage settings are filled in when the app boots?
+  type: config
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: ProManageOptionsValidator.Validate
+- id: s039
+  question: what rule limits how many hours back the change window can reach?
+  type: config
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    symbol: SytelineOptionsValidator.ValidateUpdateWindowHours
+- id: s040
+  question: which settings class holds the database connection information in MES?
+  type: config
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Settings/SqlOptions.cs
+- id: s041
+  question: where are the ERP connection settings defined in MES?
+  type: config
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Settings/SytelineOptions.cs
+- id: s042
+  question: where do the HTTP clients and settings get registered when the MES app starts?
+  type: vague
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Program.cs
+- id: s043
+  question: what talks to the ERP in MES?
+  type: vague
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Repository/SytelineRepository.cs
+- id: s044
+  question: what stores things in the Azure database for MES?
+  type: vague
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Repository/AzureRepository.cs
+- id: s045
+  question: what class owns the whole nightly synchronisation in MES?
+  type: vague
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/Service/BulkUpsertPipelineService.cs
+- id: s046
+  question: where does MES decide what to tell the outside system about a part?
+  type: vague
+  holdout: false
+  repo: mes-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: mes-repo
+    path: MES Post/JsonMapper/ItemJsonBuilder.cs
+- id: s047
+  question: how do we authenticate to Salesforce when no user is present?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceAuthClient.GetAccessTokenAsync
+- id: s048
+  question: how is a new upsert batch opened in Salesforce for a given object?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkClient.CreateJobAsync
+  - repo: qms-repo
+    symbol: ISalesforceBulkClient.CreateJobAsync
+- id: s049
+  question: where do the CSV rows get pushed up to Salesforce for a batch?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkClient.UploadCsvAsync
+  - repo: qms-repo
+    symbol: ISalesforceBulkClient.UploadCsvAsync
+- id: s050
+  question: what tells Salesforce the upload is finished so it can begin processing?
+  type: natural
+  holdout: true
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkClient.StartJobAsync
+  - repo: qms-repo
+    symbol: ISalesforceBulkClient.StartJobAsync
+- id: s051
+  question: how do we check on a Salesforce batch's progress?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkClient.GetJobAsync
+  - repo: qms-repo
+    symbol: ISalesforceBulkClient.GetJobAsync
+- id: s052
+  question: how do we find out which rows Salesforce rejected and why?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkClient.GetFailedResultsAsync
+  - repo: qms-repo
+    symbol: ISalesforceBulkClient.GetFailedResultsAsync
+- id: s053
+  question: what keeps polling until Salesforce is done and then reports whether it worked?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkJobMonitor.WaitForCompletionAsync
+- id: s054
+  question: how do temporary errors while checking a batch get retried with a back-off?
+  type: natural
+  holdout: true
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkJobMonitor.GetJobWithRetryAsync
+- id: s055
+  question: where is the wait between status checks determined, and what is the longest wait?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkJobMonitor.GetDelay
+- id: s056
+  question: what looks at a finished batch and pulls out the failure details?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkJobMonitor.EvaluateCompletionAsync
+- id: s057
+  question: which routine drives the whole open, upload, start, watch sequence for one file?
+  type: natural
+  holdout: true
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkUpsertService.RunUpsertAsync
+- id: s058
+  question: what coordinates fetching, file building, uploading and logging for every record type in QMS?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: BulkUpsertPipelineService.RunAsync
+- id: s059
+  question: what records the fact that there was nothing to send for a record type?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: BulkUpsertPipelineService.LogSkippedAsync
+- id: s060
+  question: which timezone is the QMS change window anchored to?
+  type: natural
+  holdout: true
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SytelineRepository.GetLastUpdateTimestamp
+- id: s061
+  question: how are changed products pulled from the ERP in QMS, including their family descriptions?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SytelineRepository.GetItemsAsync
+- id: s062
+  question: how do we fetch suppliers that were modified recently?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SytelineRepository.GetVendorsAsync
+- id: s063
+  question: where is the gateway subscription key added to requests in QMS?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SytelineRepository.AddApimHeaders
+- id: s064
+  question: how do we combine the base address with an endpoint path for the ERP in QMS?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SytelineRepository.BuildCsiUri
+- id: s065
+  question: what generates the upload file for Salesforce customer accounts?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/CsvMapper/AccountCsvBuilder.cs
+- id: s066
+  question: which class links each part to its family when producing the upload file?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/CsvMapper/PartCsvBuilder.cs
+- id: s067
+  question: what builds the upload file for product families?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs
+- id: s068
+  question: is there a shared helper that quotes and escapes values for the upload files?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/CsvMapper/CsvUtils.cs
+- id: s069
+  question: which web call queues an ad-hoc sync in QMS and returns an identifier in a header?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: BulkUpsertOnDemand.BulkUpsertHttp
+- id: s070
+  question: what picks a request up off the storage queue and runs the QMS sync?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: BulkUpsertOnDemand.RunQueue
+- id: s071
+  question: what starts the QMS sync on its schedule?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: BulkUpsertScheduled.RunAsync
+- id: s072
+  question: which stored procedure keeps the execution history for QMS?
+  type: natural
+  holdout: true
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: AzureRepository.InsertLogAsync
+- id: s073
+  question: what type represents the reply when we ask Salesforce about a batch?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkJob
+- id: s074
+  question: what object summarises how a batch finished?
+  type: natural
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: BulkJobResult
+- id: s075
+  question: what rejects a Salesforce login address that is not a full URL?
+  type: config
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceOptionsValidator.ValidateAbsoluteUrl
+- id: s076
+  question: what makes sure the endpoint paths are relative rather than absolute?
+  type: config
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceOptionsValidator.ValidateRelativeUri
+- id: s077
+  question: where are the polling limits and retry counts for the QMS sync configured?
+  type: config
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Options/BulkUpsertOptions.cs
+- id: s078
+  question: which settings hold the gateway address and its key in QMS?
+  type: config
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Options/ApimOptions.cs
+- id: s079
+  question: where are the storage and SQL connection strings declared in QMS?
+  type: config
+  holdout: true
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Options/AzureOptions.cs
+- id: s080
+  question: where do the HTTP clients and settings get registered when the QMS app starts?
+  type: vague
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Program.cs
+- id: s081
+  question: what talks to Salesforce in QMS?
+  type: vague
+  holdout: true
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Clients/SalesforceBulkClient.cs
+- id: s082
+  question: what pulls data out of the ERP in QMS?
+  type: vague
+  holdout: true
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Repository/SytelineRepository.cs
+- id: s083
+  question: where does QMS decide how long to wait on Salesforce?
+  type: vague
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Services/SalesforceBulkJobMonitor.cs
+- id: s084
+  question: what does QMS do when a Salesforce batch fails?
+  type: vague
+  holdout: false
+  repo: qms-repo
+  contributor: claude-synthetic
+  expected:
+  - repo: qms-repo
+    symbol: SalesforceBulkJobMonitor.EvaluateCompletionAsync
+  - repo: qms-repo
+    symbol: SalesforceBulkJobMonitor.WaitForCompletionAsync
+  - repo: qms-repo
+    symbol: SalesforceBulkClient.GetFailedResultsAsync

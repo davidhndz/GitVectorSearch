@@ -1,6 +1,6 @@
 import pytest
 
-from codesearch import evaluate
+from codesearch import config, evaluate
 from codesearch.evaluate import EvalFileError, Expected, Question, load_questions, run_eval
 from codesearch.search import Result
 
@@ -106,3 +106,117 @@ def test_save_report_writes_json(tmp_path):
     out = tmp_path / "sub" / "r.json"
     evaluate.save_report(report, out, "baseline")
     assert '"label": "baseline"' in out.read_text(encoding="utf-8")
+
+
+# ---- reachability, intervals, saved runs, comparison ----
+
+def key(repo, path, symbol, kind="method"):
+    return {"repo": repo, "path": path, "symbol": symbol, "kind": kind}
+
+
+def test_label_on_a_hidden_interface_is_unreachable():
+    keys = [key("r", "Contracts/IRepo.cs", "IRepo", "interface"), key("r", "Repo.cs", "Repo.Run")]
+    qs = [
+        Question("c003", "where is the contract for the repo?", [Expected(path="Contracts/IRepo.cs")], repo="r"),
+        Question("ok", "run it", [Expected(symbol="Repo.Run")], repo="r"),
+        Question("gone", "nope", [Expected(symbol="Missing.Thing")], repo="r"),
+    ]
+    out = evaluate.unreachable_labels(qs, keys)
+    assert set(out) == {"c003", "gone"}
+    assert "context-only" in out["c003"] and "no indexed chunk" in out["gone"]
+
+
+def test_naming_the_interface_makes_it_reachable():
+    keys = [key("r", "Contracts/IRepo.cs", "IRepo", "interface")]
+    qs = [Question("a", "show me IRepo", [Expected(path="Contracts/IRepo.cs")], repo="r")]
+    assert evaluate.unreachable_labels(qs, keys) == {}
+
+
+def test_report_flags_unreachable_and_adds_reachable_group():
+    qs = [q("1", [Expected(symbol="A")]), q("2", [Expected(symbol="B")])]
+    report = run_eval(qs, limit=3, search_fn=fake_search({"text": [res("x", "A")]}),
+                      chunk_keys=[key("r", "x", "A")])
+    text = evaluate.format_report(report)
+    assert "UNREACHABLE LABELS (1)" in text and "reachable only" in text
+
+
+def test_bootstrap_interval_is_wide_for_few_questions_and_tight_when_all_equal():
+    lo, hi = evaluate.bootstrap_ci([1.0, 0.0, 1.0, 0.0])
+    assert lo < 0.5 < hi and hi - lo > 0.4
+    assert evaluate.bootstrap_ci([0.5] * 10) == (0.5, 0.5)
+
+
+def test_metrics_include_interval_and_r20():
+    report = run_eval([q("1", [Expected(symbol="A")])], limit=20,
+                      search_fn=fake_search({"text": [res("x", "A")]}))
+    m = evaluate.metrics(report.outcomes, 20)
+    assert 20 in m["recall"] and len(m["mrr_ci"]) == 2
+
+
+def test_saved_run_records_question_text_and_run_metadata(tmp_path):
+    report = run_eval([q("1", [Expected(symbol="A")])], limit=3,
+                      search_fn=fake_search({"text": [res("x", "A")]}))
+    qfile = tmp_path / "qs.yaml"
+    qfile.write_text("- id: x\n", encoding="utf-8")
+    out = tmp_path / "r.json"
+    evaluate.save_report(report, out, "lbl", [qfile])
+    doc = evaluate.load_run(out)
+    assert doc["questions"][0]["question"] == "text"
+    assert doc["questions"][0]["expected"] == [{"symbol": "A"}]
+    assert "qs.yaml" in doc["run"]["question_files"]
+    assert "context_only_summaries" in doc["run"]["settings"]
+
+
+def test_default_run_path_is_under_runs_dir_and_sanitised():
+    p = evaluate.default_run_path("my label/1")
+    assert p.parent == config.RUNS_DIR and p.name.endswith("_my-label-1.json")
+
+
+def _run(label, ranks):
+    return {"label": label, "profile": "p", "repo_filter": True,
+            "questions": [{"id": f"q{i}", "question": f"question {i}", "rank": r} for i, r in enumerate(ranks)]}
+
+
+def test_compare_runs_reports_moves_and_noise():
+    text = evaluate.compare_runs(_run("a", [1, None, 5, 2]), _run("b", [1, 3, 2, None]))
+    assert "better on 2, worse on 1, unchanged on 1" in text
+    assert "q3" in text and "WORSE" in text
+    assert "indistinguishable from zero" in text      # 4 questions can never be significant here
+
+
+def test_compare_runs_without_common_questions():
+    a, b = _run("a", [1]), _run("b", [1])
+    b["questions"][0]["id"] = "other"
+    assert "No question ids in common" in evaluate.compare_runs(a, b)
+
+
+# ---- lint ----
+
+def test_leak_detects_the_answers_own_name_even_when_spaced_out():
+    exp = [Expected(symbol="AzureRepository.GetStationsAsync")]
+    assert evaluate.leak_of("how does GetStationsAsync work", exp).identifiers == ["GetStationsAsync"]
+    assert evaluate.leak_of("what is get stations async", exp).identifiers == ["GetStationsAsync"]
+    assert evaluate.leak_of("which query returns the work-center translation", exp).identifiers == []
+
+
+def test_leak_ratio_measures_shared_vocabulary():
+    exp = [Expected(symbol="Repo.InsertLogAsync")]
+    copied = evaluate.leak_of("where do we insert a log row", exp)
+    paraphrased = evaluate.leak_of("where do we write an audit trail entry", exp)
+    assert "insert" in copied.shared_words and copied.ratio > 0
+    assert paraphrased.ratio == 0.0
+
+
+def test_lint_flags_duplicates_leaks_and_unreachable():
+    qs = [
+        Question("a", "How do we run it?", [Expected(symbol="Repo.Run")], repo="r"),
+        Question("b", "how do we run it", [Expected(symbol="Repo.Run")], repo="r"),
+        Question("c", "explain ProcessEverything", [Expected(symbol="Repo.ProcessEverything")], repo="r"),
+        Question("d", "where is the contract", [Expected(path="IRepo.cs")], repo="r"),
+    ]
+    keys = [key("r", "Repo.cs", "Repo.Run"), key("r", "Repo.cs", "Repo.ProcessEverything"),
+            key("r", "IRepo.cs", "IRepo", "interface")]
+    text = "\n".join(evaluate.lint_questions(qs, keys))
+    assert "b: duplicate of a" in text
+    assert "c: question contains" in text
+    assert "d: unreachable" in text

@@ -216,6 +216,27 @@ def get_file_hashes(table, repo: str) -> dict[str, str]:
     return {r["path"]: r["file_hash"] for r in rows}
 
 
+def get_summaries(table, repo: str, path: str) -> dict[str, str]:
+    """Class-summary chunks of one file as {symbol: code} (used as context for method hits)."""
+    rows = (
+        table.search()
+        .where(f"repo = {_q(repo)} AND path = {_q(path)} AND kind LIKE '%{config.SUMMARY_KIND_SUFFIX}'")
+        .select(["symbol", "code"])
+        .limit(200)
+        .to_list()
+    )
+    return {r["symbol"]: r["code"] for r in rows}
+
+
+def chunk_keys(table) -> list[dict]:
+    """repo/path/symbol/kind of every chunk (no code, no vectors): enough to ask what search
+    could ever return."""
+    return (
+        table.search().select(["repo", "path", "symbol", "kind"])
+        .limit(table.count_rows()).to_list()
+    )
+
+
 def count_chunks(table, repo: str | None = None) -> int:
     return table.count_rows(_where(repo=repo))
 
