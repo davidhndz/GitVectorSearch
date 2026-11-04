@@ -1,0 +1,25 @@
+{"id": "c004", "question": "how are items formated before we send them to Promanage?"}
+{"id": "c008", "question": "how do we retreive the station mappings?"}
+{"id": "c012", "question": "Do account and part tasks run parallel?"}
+{"id": "c016", "question": "How does QMS prevent duplicate Part Families from being sent to CQ?"}
+{"id": "s004", "question": "is there a way to find out whether ProManage is up without creating any data?"}
+{"id": "s008", "question": "which database query returns the work-center translation used to enrich operations?"}
+{"id": "s012", "question": "what is the shared routine that sends a GET to the ERP gateway and deals with timeouts and bad responses?"}
+{"id": "s016", "question": "what is the top-level sequence of a full MES sync from authentication to completion?"}
+{"id": "s020", "question": "if a manually requested sync blows up, does the message get retried?"}
+{"id": "s024", "question": "what fires the periodic progress check on a timer?"}
+{"id": "s028", "question": "what happens to orders that have no routing steps?"}
+{"id": "s032", "question": "which model describes the reply from the processing-status API for a queued submission?"}
+{"id": "s036", "question": "why does the on-demand function fail right at startup when storage is not configured?"}
+{"id": "s040", "question": "which settings class holds the database connection information in MES?"}
+{"id": "s044", "question": "what stores things in the Azure database for MES?"}
+{"id": "s048", "question": "how is a new upsert batch opened in Salesforce for a given object?"}
+{"id": "s052", "question": "how do we find out which rows Salesforce rejected and why?"}
+{"id": "s056", "question": "what looks at a finished batch and pulls out the failure details?"}
+{"id": "s060", "question": "which timezone is the QMS change window anchored to?"}
+{"id": "s064", "question": "how do we combine the base address with an endpoint path for the ERP in QMS?"}
+{"id": "s068", "question": "is there a shared helper that quotes and escapes values for the upload files?"}
+{"id": "s072", "question": "which stored procedure keeps the execution history for QMS?"}
+{"id": "s076", "question": "what makes sure the endpoint paths are relative rather than absolute?"}
+{"id": "s080", "question": "where do the HTTP clients and settings get registered when the QMS app starts?"}
+{"id": "s084", "question": "what does QMS do when a Salesforce batch fails?"}

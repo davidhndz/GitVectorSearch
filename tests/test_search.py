@@ -165,3 +165,119 @@ def test_flags_restore_old_behavior(ctx_registry, monkeypatch):
     res = search("order", limit=20, registry=ctx_registry)
     kinds = {r.kind for r in res}
     assert "class_summary" in kinds and "interface" in kinds
+
+
+# ---- weighted fusion ----
+
+def test_rrf_weights_scale_lists_and_zero_ignores_them():
+    a, b, c = {"id": "a"}, {"id": "b"}, {"id": "c"}
+    assert [r["id"] for r, _ in rrf_merge([[a, b], [c]], weights=[1, 5])][0] == "c"
+    assert [r["id"] for r, _ in rrf_merge([[a, b], [c]], weights=[1, 0])] == ["a", "b"]
+    assert rrf_merge([[a], [b]]) == rrf_merge([[a], [b]], weights=[1, 1])
+
+
+def test_default_ranking_changes_nothing(registry):
+    from codesearch.search import Ranking
+    assert search("retry", registry=registry) == search("retry", ranking=Ranking(), registry=registry)
+
+
+def test_adopted_defaults_and_legacy_ranking():
+    from dataclasses import asdict
+    from codesearch.search import Ranking
+    d = Ranking()
+    assert (d.keyword_weight, d.test_weight, d.vector_weight, d.symbol_weight) == (0.5, 0.5, 1.0, 0.0)
+    assert d.category_weight("summary") == 0.0 and d.category_weight("interface") == 0.0   # still hidden
+    assert asdict(Ranking(keyword_weight=1.0, test_weight=1.0))["keyword_weight"] == 1.0
+
+
+def test_run_metadata_records_ranking_defaults():
+    from codesearch import evaluate
+    assert evaluate.run_metadata()["settings"]["ranking_defaults"]["keyword_weight"] == 0.5
+
+
+def test_summary_weight_shows_summaries_and_zero_hides_them(ctx_registry):
+    from codesearch.search import Ranking
+    shown = search("order", limit=20, ranking=Ranking(summary_weight=1.0), registry=ctx_registry)
+    assert "class_summary" in {r.kind for r in shown}
+    hidden = search("order", limit=20, ranking=Ranking(summary_weight=0.0), registry=ctx_registry)
+    assert "class_summary" not in {r.kind for r in hidden}
+    assert any(r.symbol == "OrderService" for r in search(          # naming still wins
+        "OrderService", limit=20, ranking=Ranking(summary_weight=0.0), registry=ctx_registry))
+
+
+def test_lower_summary_weight_moves_summary_down(ctx_registry):
+    from codesearch.search import Ranking
+    def pos(w):
+        res = search("order", limit=20, ranking=Ranking(summary_weight=w), registry=ctx_registry)
+        return [r.kind for r in res].index("class_summary")
+    assert pos(0.05) >= pos(1.0)
+
+
+# ---- test-path and file weights ----
+
+@pytest.mark.parametrize("path,expected", [
+    ("MES Post/Functions/TestFunctions/X.cs", True),
+    ("tests/foo.cs", True),
+    ("src/UserTests.cs", True),
+    ("src/TestItemBuilder.cs", True),
+    ("src/Latest.cs", False),
+    ("src/Contest.cs", False),
+    ("src/Attestation.cs", False),
+    ("src/Orders/OrderService.cs", False),
+])
+def test_test_path_detection(path, expected):
+    assert search_mod._is_test_path(path) is expected
+
+
+def test_category_of():
+    row = lambda kind, path="a/B.cs": {"kind": kind, "path": path}
+    assert search_mod.category_of(row("class_summary")) == "summary"
+    assert search_mod.category_of(row("interface")) == "interface"
+    assert search_mod.category_of(row("method", "x/TestFunctions/T.cs")) == "test"
+    assert search_mod.category_of(row("file", "settings.json")) == "file"
+    assert search_mod.category_of(row("method")) == "code"
+
+
+def test_file_weight_zero_hides_unstructured_chunks(registry):
+    from codesearch.search import Ranking
+    assert any(r.kind == "file" for r in search("retry", limit=20, registry=registry))
+    res = search("retry", limit=20, ranking=Ranking(file_weight=0.0), registry=registry)
+    assert res and not any(r.kind == "file" for r in res)
+
+
+# ---- symbol match list ----
+
+def test_symbol_ranked_orders_by_shared_words():
+    pool = [
+        {"id": "1", "symbol": "BillingService.Charge", "path": "Billing.cs"},
+        {"id": "2", "symbol": "RetryHandler.ExecuteAsync", "path": "RetryHandler.cs"},
+        {"id": "3", "symbol": "InvoiceFormatter.Format", "path": "Invoice.cs"},
+    ]
+    ranked = search_mod._symbol_ranked(pool, ["how do we retry handlers?"])
+    assert [r["id"] for r in ranked] == ["2"]          # plural "handlers" matches "Handler"
+    assert search_mod._symbol_ranked(pool, ["the and of"]) == []
+
+
+# ---- multi-query ----
+
+def test_identifiers_pull_a_row_up_and_add_no_new_rows(registry):
+    from codesearch.search import Ranking
+    base = search("zzzz", limit=20, registry=registry)
+    boosted = search("zzzz", limit=20, identifiers=["RetryHandler"],
+                     ranking=Ranking(rewrite_weight=20), registry=registry)
+    assert boosted[0].symbol == "RetryHandler"
+    assert {(r.path, r.symbol) for r in boosted} == {(r.path, r.symbol) for r in base}
+
+
+def test_extras_are_capped(registry, monkeypatch):
+    calls = []
+    monkeypatch.setattr(search_mod, "embed_query", lambda t: calls.append(t) or _fake_embed_one(t))
+    search("retry", alternatives=[f"alt {i}" for i in range(20)], hypothetical_code="x" * 5000,
+           registry=registry)
+    assert len(calls) == 1 + config.MAX_ALTERNATIVES + 1
+    assert max(len(c) for c in calls) <= config.MAX_HYPOTHETICAL_CHARS
+
+
+def test_blank_alternatives_and_identifiers_are_ignored(registry):
+    assert search("retry", alternatives=["", "  "], identifiers=[""], registry=registry) == \
+        search("retry", registry=registry)

@@ -1,0 +1,25 @@
+{"id": "c001", "question": "where do we send information to promanage and how is it tracked?"}
+{"id": "c005", "question": "how are jobs manipulated before we send them from csi to promanage?"}
+{"id": "c009", "question": "how do we get the operations for a job from csi?"}
+{"id": "c013", "question": "How does QMS determine how far back to retrieve updated records from CSI?"}
+{"id": "s001", "question": "how do we log in to ProManage's identity service so we are allowed to call its API?"}
+{"id": "s005", "question": "which runs are we still waiting on ProManage to finish?"}
+{"id": "s009", "question": "how do we pull only recently modified part records from the ERP?"}
+{"id": "s013", "question": "how is the cutoff for what counts as recently changed calculated for MES?"}
+{"id": "s017", "question": "what decides to skip sending parts when nothing has changed in the ERP?"}
+{"id": "s021", "question": "what runs the sync automatically and where does its schedule come from?"}
+{"id": "s025", "question": "when one run's lookup fails, do the remaining runs still get checked?"}
+{"id": "s029", "question": "what error is raised when ProManage rejects an upsert with a non-success status?"}
+{"id": "s033", "question": "where are record-level problems reported back by ProManage represented?"}
+{"id": "s037", "question": "why do we fail fast when the SQL connection string is missing in MES?"}
+{"id": "s041", "question": "where are the ERP connection settings defined in MES?"}
+{"id": "s045", "question": "what class owns the whole nightly synchronisation in MES?"}
+{"id": "s049", "question": "where do the CSV rows get pushed up to Salesforce for a batch?"}
+{"id": "s053", "question": "what keeps polling until Salesforce is done and then reports whether it worked?"}
+{"id": "s057", "question": "which routine drives the whole open, upload, start, watch sequence for one file?"}
+{"id": "s061", "question": "how are changed products pulled from the ERP in QMS, including their family descriptions?"}
+{"id": "s065", "question": "what generates the upload file for Salesforce customer accounts?"}
+{"id": "s069", "question": "which web call queues an ad-hoc sync in QMS and returns an identifier in a header?"}
+{"id": "s073", "question": "what type represents the reply when we ask Salesforce about a batch?"}
+{"id": "s077", "question": "where are the polling limits and retry counts for the QMS sync configured?"}
+{"id": "s081", "question": "what talks to Salesforce in QMS?"}

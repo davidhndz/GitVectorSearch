@@ -18,6 +18,12 @@ def split_identifiers(text: str) -> str:
     return " ".join(seen)
 
 
+def identifier_words(text: str) -> list[str]:
+    """Lowercase words of every identifier in the text, camelCase and snake_case split.
+    Unlike split_identifiers, single-word identifiers are included and duplicates are kept."""
+    return [p.lower() for ident in _IDENT.findall(text) for p in _PARTS.findall(ident)]
+
+
 def build_fts_text(symbol: str, path: str, code: str) -> str:
     """What the keyword index sees: symbol, path and code (no repo/language header, which
     would match every chunk), followed by the split words of every identifier in them."""

@@ -126,6 +126,30 @@ Ollama slot, so batching does not help): ~22 min for 219 chunks is the hardware,
   more realistic size (`--no-repo-filter` then measures cross-repo confusion). Nothing in it is
   indexed until you run `codesearch index --all` with those variables set.
 
+## Search defaults and the weight sweep (2026-11-04)
+
+`search.search` takes `alternatives`, `identifiers` and `hypothetical_code` (what an agent writes
+when it rewrites a question) and a `Ranking` of weights. Defaults changed from the unweighted
+search to **keyword lists at 0.5 and test-folder chunks at 0.5**. Runs saved before this date
+used the unweighted search; compare across the change only with `Ranking(keyword_weight=1.0,
+test_weight=1.0)`. Every run now records `ranking_defaults` in its metadata.
+
+| Setup | Human MRR | Synthetic MRR |
+|-------|-----------|---------------|
+| Unweighted search (old runs) | 0.551 | 0.607 |
+| New defaults, no rewrites | 0.643 | 0.648 |
+| Unweighted + blind rewrites (R3) | 0.732 | 0.745 |
+| New defaults + rewrites + symbol boost 0.5 (experiment, not default) | 0.769 | 0.806 |
+
+Findings from `scripts/boost_eval.py` (table in `evals/results/boost_sweep.csv`): summaries and
+interfaces stay hidden (full weight costs 0.05-0.09 MRR; at 0.5 or less they never reach the top
+20); raising keyword weight to 2-4 costs the human set 0.08-0.17; the symbol-match list helps only
+when identifier guesses are supplied and badly hurts without them; unstructured files and the
+rewrite weight showed no consistent effect. The human gains are within the +-0.2 interval at
+n=16; the synthetic gains are significant. Blind rewrites and the rerank ceiling: `scripts/rewrite_eval.py`,
+`scripts/rerank_eval.py` (prompts in `evals/rewrites/`; rerank candidates contain source code and
+live in git-ignored `data-rerank/`).
+
 ## Growing the set
 
 Target 30-50 questions, and add one whenever someone asks "where is X?" or an agent gets a bad

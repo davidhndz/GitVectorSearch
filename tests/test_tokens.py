@@ -3,9 +3,15 @@ import pyarrow as pa
 import pytest
 
 from codesearch import config, store
-from codesearch.tokens import build_fts_text, split_identifiers
+from codesearch.tokens import build_fts_text, identifier_words, split_identifiers
 
 DIM = 8
+
+
+def test_identifier_words_split_and_keep_single_words():
+    assert identifier_words("OrderService.GetAccessTokenAsync dbo.Update_Status") == [
+        "order", "service", "get", "access", "token", "async", "dbo", "update", "status"]
+    assert identifier_words("") == []
 
 
 def test_splits_pascal_camel_and_snake():

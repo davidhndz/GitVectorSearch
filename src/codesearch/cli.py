@@ -104,11 +104,15 @@ def search_cmd(
     language: Optional[str] = typer.Option(None, "--language", "-l", help="Only this language, e.g. csharp."),
     limit: int = typer.Option(config.DEFAULT_LIMIT, "--limit", "-n", min=1, max=100, help="Number of results."),
     context: bool = typer.Option(False, "--context", help="Also show the enclosing class summary."),
+    also: list[str] = typer.Option([], "--also", help="A rewording of the question in code words (repeatable)."),
+    ident: list[str] = typer.Option([], "--ident", help="A guessed method, class or table name (repeatable)."),
+    hyde: str = typer.Option("", "--hyde", help="A short invented snippet of what the answer might look like."),
 ):
     """Search indexed code by meaning and by exact words."""
     registry = _registry()
     try:
-        results = search_mod.search(query, repo, language, limit, registry=registry)
+        results = search_mod.search(query, repo, language, limit, alternatives=also,
+                                    identifiers=ident, hypothetical_code=hyde, registry=registry)
     except (UnknownRepoError, RuntimeError, OSError) as e:
         _fail(str(e))
 

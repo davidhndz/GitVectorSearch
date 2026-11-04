@@ -3,7 +3,7 @@ import json
 import random
 import subprocess
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -12,7 +12,7 @@ from typing import Callable
 import yaml
 
 from codesearch import config
-from codesearch.search import Result, _is_context, _named_in_query, search
+from codesearch.search import Ranking, Result, _is_context, _named_in_query, search
 
 KS = (1, 3, 5, 10, 20)
 BOOTSTRAP_RESAMPLES = 1000
@@ -336,6 +336,7 @@ def run_metadata(question_files: list[Path] | tuple[Path, ...] = ()) -> dict:
         "settings": {
             "context_only_summaries": config.CONTEXT_ONLY_SUMMARIES,
             "context_only_interfaces": config.CONTEXT_ONLY_INTERFACES,
+            "ranking_defaults": asdict(Ranking()),
             "rrf_k": config.RRF_K,
             "candidate_multiplier": config.CANDIDATE_MULTIPLIER,
             "snippet_lines": config.SNIPPET_LINES,

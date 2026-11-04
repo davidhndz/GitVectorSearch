@@ -1,0 +1,25 @@
+{"id": "c002", "question": "how do we get the status of a sync from promanage"}
+{"id": "c006", "question": "how do we insert logs into azure sql?"}
+{"id": "c010", "question": "where do we process items?"}
+{"id": "c014", "question": "Where does QMS track the status and results of bulk upsert jobs?"}
+{"id": "s002", "question": "what builds the ProManage request address from the firm name and posts the JSON body with the bearer header?"}
+{"id": "s006", "question": "where does a run's outcome and count of processed records get saved after we check on it?"}
+{"id": "s010", "question": "how are production orders fetched from the ERP?"}
+{"id": "s014", "question": "where is the API management subscription key attached to outgoing ERP calls in MES?"}
+{"id": "s018", "question": "what happens when none of the orders can be matched to a valid machine?"}
+{"id": "s022", "question": "if the automatic sync fails does the host record the invocation as failed?"}
+{"id": "s026", "question": "what reshapes a part record into the body that ProManage expects?"}
+{"id": "s030", "question": "what is thrown when ProManage cannot be reached at all?"}
+{"id": "s034", "question": "which type defines the shape of the order data that gets sent out?"}
+{"id": "s038", "question": "what checks that the ProManage settings are filled in when the app boots?"}
+{"id": "s042", "question": "where do the HTTP clients and settings get registered when the MES app starts?"}
+{"id": "s046", "question": "where does MES decide what to tell the outside system about a part?"}
+{"id": "s050", "question": "what tells Salesforce the upload is finished so it can begin processing?"}
+{"id": "s054", "question": "how do temporary errors while checking a batch get retried with a back-off?"}
+{"id": "s058", "question": "what coordinates fetching, file building, uploading and logging for every record type in QMS?"}
+{"id": "s062", "question": "how do we fetch suppliers that were modified recently?"}
+{"id": "s066", "question": "which class links each part to its family when producing the upload file?"}
+{"id": "s070", "question": "what picks a request up off the storage queue and runs the QMS sync?"}
+{"id": "s074", "question": "what object summarises how a batch finished?"}
+{"id": "s078", "question": "which settings hold the gateway address and its key in QMS?"}
+{"id": "s082", "question": "what pulls data out of the ERP in QMS?"}

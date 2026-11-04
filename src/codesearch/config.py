@@ -83,6 +83,11 @@ DEFAULT_LIMIT = 10
 CANDIDATE_MULTIPLIER = 3
 RRF_K = 60
 SNIPPET_LINES = 15
+# Multi-query search: the caller (an agent) may pass rewordings, guessed identifiers and a
+# hypothetical code snippet. Each extra costs an embedding, so they are capped.
+MAX_ALTERNATIVES = 5
+MAX_IDENTIFIERS = 10
+MAX_HYPOTHETICAL_CHARS = 2000
 # Class summaries (header + member signatures) and interfaces list every member name, so they
 # match broadly but are rarely the answer to a "how/where" question. When these are True they
 # are not returned as results (unless the query names them); a method hit carries its class
