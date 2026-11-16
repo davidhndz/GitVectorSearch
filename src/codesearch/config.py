@@ -66,9 +66,11 @@ EVAL_CONTRIBUTED_PATH = PROJECT_ROOT / "evals" / "contributed.yaml"
 MAX_FILE_BYTES = 1_000_000
 ALWAYS_INCLUDE_EXTENSIONS = {".md", ".json", ".yaml", ".yml", ".csproj"}
 EXCLUDE_DIRS = {"bin", "obj", "Migrations", "node_modules", "dist",
-                "build", "target", "vendor", ".venv", "__pycache__"}
+                "build", "target", "vendor", ".venv", "__pycache__",
+                "migrations", "site-packages", "venv", ".tox", ".mypy_cache", ".pytest_cache"}   # Django migrations, virtualenvs, tool caches
 EXCLUDE_FILE_GLOBS = ["*.g.cs", "*.Designer.cs", "*.min.js",
-                      "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "*.lock"]
+                      "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "*.lock",
+                      "*_pb2.py", "*_pb2_grpc.py"]       # generated protobuf / gRPC code
 
 
 # Chunking

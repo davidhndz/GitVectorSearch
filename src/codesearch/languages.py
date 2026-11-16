@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import PurePath
 
 @dataclass(frozen=True)
@@ -6,10 +6,18 @@ class LanguageConfig:
     name: str
     extensions: tuple[str, ...]
     grammar_module: str
-    unit_nodes: dict[str, str]
-    container_nodes: dict[str,str]
+    unit_nodes: dict[str, str]          # node type -> chunk kind (a "function" inside a class becomes "method")
+    container_nodes: dict[str, str]
     passthrough_nodes: frozenset[str]
-    doc_comment_prefix: str
+    doc_comment_prefix: str             # comment lines directly above a definition stay with it
+    grammar_func: str = "language"      # some packages expose several grammars (typescript / tsx)
+    wrapper_nodes: dict[str, str] = field(default_factory=dict)   # wrapper node type -> field holding the definition (decorators)
+    block_open: str = "{"               # how a class summary opens and closes its member list
+    block_close: str = "}"
+    signature_suffix: str = " { ... }"  # appended to a member signature in a class summary
+    module_chunks: bool = False         # also chunk top-level code that sits outside any definition
+    trivia_nodes: frozenset[str] = frozenset()   # top-level nodes that alone do not justify a module chunk
+    window_signature_context: bool = False        # windows after the first of a long function get its signature in the embedded text
 
 LANGUAGES: dict[str, LanguageConfig] = {
     "csharp" : LanguageConfig(
@@ -39,7 +47,26 @@ LANGUAGES: dict[str, LanguageConfig] = {
             "preproc_region",
         }),
         doc_comment_prefix="///",
-    )}
+    ),
+    "python": LanguageConfig(
+        name="python",
+        extensions=(".py",),
+        grammar_module="tree_sitter_python",
+        unit_nodes={"function_definition": "function"},     # async def is the same node type
+        container_nodes={"class_definition": "class"},
+        passthrough_nodes=frozenset({"if_statement", "try_statement", "with_statement", "elif_clause",
+                                     "else_clause", "except_clause", "finally_clause", "block"}),
+        doc_comment_prefix="#",
+        wrapper_nodes={"decorated_definition": "definition"},
+        block_open="",                                       # indentation, not braces
+        block_close="",
+        signature_suffix=" ...",
+        module_chunks=True,
+        trivia_nodes=frozenset({"import_statement", "import_from_statement",
+                                "future_import_statement", "comment"}),
+        window_signature_context=True,
+    ),
+}
 
 TEXT_LANGUAGES = {
     ".md": "markdown",

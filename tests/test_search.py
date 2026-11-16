@@ -224,6 +224,12 @@ def test_lower_summary_weight_moves_summary_down(ctx_registry):
     ("src/Contest.cs", False),
     ("src/Attestation.cs", False),
     ("src/Orders/OrderService.cs", False),
+    ("tests/test_search.py", True),
+    ("pkg/test_utils.py", True),
+    ("pkg/utils_test.py", True),
+    ("pkg/conftest.py", True),
+    ("pkg/latest_utils.py", False),
+    ("pkg/contest.py", False),
 ])
 def test_test_path_detection(path, expected):
     assert search_mod._is_test_path(path) is expected

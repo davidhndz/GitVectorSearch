@@ -23,11 +23,13 @@ class EmbeddingError(RuntimeError):
 
 def build_embed_text(chunk: Chunk) -> str:
     """What actually gets embedded: short header + code. No query prefix here."""
+    context = f"context: {chunk.context}\n" if chunk.context else ""   # empty for every language that has not opted in
     return (
         f"repo: {chunk.repo}\n"
         f"path: {chunk.path}\n"
         f"symbol: {chunk.symbol}\n"
-        f"language: {chunk.language}\n\n"
+        f"language: {chunk.language}\n"
+        f"{context}\n"
         f"{chunk.code}"
     )
 

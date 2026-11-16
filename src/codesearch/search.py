@@ -111,9 +111,9 @@ def _named_in_query(row: dict, query: str) -> bool:
     return len(name) > 2 and name in words
 
 
-_TEST_DIR = re.compile(r"(?i)tests?|testfunctions?|__tests__|specs?")
-_TEST_PREFIX = re.compile(r"Test[A-Z]")
-_TEST_SUFFIX = re.compile(r"Tests?$")
+_TEST_DIR = re.compile(r"(?i)tests?|testfunctions?|__tests__|specs?|conftest")
+_TEST_PREFIX = re.compile(r"Test[A-Z]|test_")          # TestFoo.cs, test_foo.py
+_TEST_SUFFIX = re.compile(r"Tests?$|_tests?$")         # FooTests.cs, foo_test.py
 
 
 def _is_test_path(path: str) -> bool:

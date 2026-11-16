@@ -150,6 +150,21 @@ n=16; the synthetic gains are significant. Blind rewrites and the rerank ceiling
 `scripts/rerank_eval.py` (prompts in `evals/rewrites/`; rerank candidates contain source code and
 live in git-ignored `data-rerank/`).
 
+## Languages
+
+| Language | Chunking | Measured on questions? |
+|----------|----------|------------------------|
+| C# | structural (tree-sitter): one chunk per method/constructor, class summaries for big classes | yes, the scores above |
+| Python | structural: functions, methods (decorators and the comment above stay attached), class summaries for classes over 60 lines, plus `module` chunks for top-level code (docstring, constants, routes, `__main__` block). Import-only files use the line fallback | **not yet**: needs a Python repo and questions |
+| everything else | 60-line windows | no |
+
+A language is "supported" only once it has a measured score. To add one: a `LanguageConfig` in
+`languages.py` (node types, wrapper nodes such as decorators, block style, whether top-level code
+gets chunks), a pip-pinned grammar package in `pyproject.toml`, fixture tests in
+`tests/test_chunker.py`, and a before/after snapshot of the existing chunks to prove nothing else
+moved (chunk every registered repo, hash each chunk, diff). Python came with the C# chunks
+byte-identical (220 of 220).
+
 ## Growing the set
 
 Target 30-50 questions, and add one whenever someone asks "where is X?" or an agent gets a bad
