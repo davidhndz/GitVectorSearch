@@ -19,6 +19,7 @@ class RepoConfig:
     path: Path
     exclude: list[str] = field(default_factory=list)
     include_extensions: list[str] | None = None
+    description: str = ""     # one line for people and agents: what this repo is (shown by list_repos)
 
 
 def load_registry(registry_path: Path = REGISTRY_PATH) -> dict[str, RepoConfig]:
@@ -43,6 +44,7 @@ def load_registry(registry_path: Path = REGISTRY_PATH) -> dict[str, RepoConfig]:
             path=path,
             exclude=entry.get("exclude") or [],
             include_extensions=entry.get("include_extensions"),
+            description=str(entry.get("description") or "").strip(),
         )
     return repos
 

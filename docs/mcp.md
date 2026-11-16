@@ -1,0 +1,55 @@
+# code-search as an MCP server (Claude Desktop and other MCP clients)
+
+Local, stdio, no authentication: each person runs it against their own index. The chat model rewrites
+the question (alternative wordings, guessed identifiers, a hypothetical snippet) and reads the code it
+finds, so the server contains no LLM.
+
+## Tools
+
+| Tool | Use |
+|------|-----|
+| `list_repos` | Repo names, descriptions, last indexed commit, languages. The repos are already in the server instructions, so the model only calls this when the repo it needs is not listed. |
+| `search_code` | Hybrid search. Takes `query`, `alternatives`, `identifiers`, `hypothetical_code`, `repo`, `language`, `limit`, `include_tests`. Returns plain text: `N. repo/path:start-end symbol` per hit (default 7). The first real code hit comes with its full code (numbered, capped at 60 lines); the others with a ~300-character preview. |
+| `read_code` | Numbered lines of an indexed file (default window 80 lines), or exactly one function/class with `symbol=`, as it was when indexed (`exact: false` plus a warning if it changed since). Only indexed files; no `..` or absolute paths. |
+| `get_outline` | Every function/method/class of a file with line ranges, plus signature summaries of large classes. |
+
+## Set it up
+
+1. Ollama running with `qwen3-embedding:0.6b`, and your repos indexed (`codesearch repos`).
+2. Install the extra once: `.venv\Scripts\python.exe -m pip install -e ".[mcp]"`
+3. Check it from a terminal: `.venv\Scripts\python.exe -m codesearch.mcp_server --check`
+4. Claude Desktop: Settings > Developer > Edit Config, add the block below, restart Desktop.
+
+```json
+{
+  "mcpServers": {
+    "code-search": {
+      "command": "C:\\Users\\david.hernandez\\source\\repos\\SemanticRepoSearch\\code-search\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "codesearch.mcp_server"]
+    }
+  }
+}
+```
+
+To point it at the Python experiment index instead, add
+`"env": {"CODESEARCH_DATA_DIR": "data-python", "CODESEARCH_REGISTRY": "repos.python.yaml"}`.
+
+To exercise the same stdio path without Desktop: `python scripts/mcp_smoke.py "your question"`.
+
+## Try these
+
+- where do we send information to promanage and how is it tracked?
+- how do we get the status of a sync from promanage
+- how do we insert logs into azure sql?
+- how do we retreive the station mappings?
+- where do we process jobs in the pipeline?
+
+## Good to know
+
+- Give each repo a one-line `description:` in `repos.yaml`. It goes into the server instructions (built when the server starts, so restart Desktop after adding a repo) and the model uses it to choose `repo`.
+- Why this shape: in measured agent runs about three quarters of the tokens were the fixed prompt re-read on every request, so the changes aim at fewer requests (repos in the instructions, the top hit's code in the search reply, `read_code` by symbol) before smaller replies.
+- Results come from the index, which records the commit it was built from. Re-run `codesearch index` after pulls.
+- Searching all repos is less accurate than naming one (MRR 0.62 vs 0.57 on the Python set), so the tool
+  description asks the model to pass `repo` when it knows it.
+- Logs go to stderr only; stdout is the protocol channel.
+- Not built yet: shared hosting with per-repo access control, JavaScript/TypeScript/HTML/CSS, an agent trial.

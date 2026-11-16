@@ -38,6 +38,7 @@ class Result:
     score: float
     snippet: str
     context: str = ""     # the enclosing class summary, for method hits
+    code: str = ""        # the whole chunk (snippet is only its first lines); the MCP server shows it for the top hit
 
 
 @dataclass(frozen=True)
@@ -256,6 +257,7 @@ def search(
             score=score,
             snippet="\n".join(r["code"].split("\n")[:config.SNIPPET_LINES]),
             context=summaries.get((r["repo"], r["path"]), {}).get(r["symbol"].rsplit(".", 1)[0], ""),
+            code=r["code"],
         )
         for r, score in merged
     ]

@@ -20,8 +20,12 @@ dependencies = [
     "httpx>=0.25.0",
 ]
 
+[project.optional-dependencies]
+mcp = ["mcp>=2.2.0"]
+
 [project.scripts]
 codesearch = "codesearch.cli:app"
+codesearch-mcp = "codesearch.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

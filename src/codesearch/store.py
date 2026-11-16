@@ -228,6 +228,36 @@ def get_summaries(table, repo: str, path: str) -> dict[str, str]:
     return {r["symbol"]: r["code"] for r in rows}
 
 
+def file_hash_of(table, repo: str, path: str) -> str | None:
+    """Hash the indexer recorded for one file, or None if the file is not in the index."""
+    rows = (
+        table.search().where(f"repo = {_q(repo)} AND path = {_q(path)}")
+        .select(["file_hash"]).limit(1).to_list()
+    )
+    return rows[0]["file_hash"] if rows else None
+
+
+def file_outline(table, repo: str, path: str) -> list[dict]:
+    """Every chunk of one file as {symbol, kind, start_line, end_line}, in file order."""
+    rows = (
+        table.search().where(f"repo = {_q(repo)} AND path = {_q(path)}")
+        .select(["symbol", "kind", "start_line", "end_line"]).limit(5000).to_list()
+    )
+    return sorted(rows, key=lambda r: (r["start_line"], r["end_line"]))
+
+
+def language_counts(table, repo: str) -> dict[str, int]:
+    """Chunks per language for one repo (what a language filter can match)."""
+    n = table.count_rows(f"repo = {_q(repo)}")
+    if n == 0:
+        return {}
+    rows = table.search().where(f"repo = {_q(repo)}").select(["language"]).limit(n).to_list()
+    counts: dict[str, int] = {}
+    for r in rows:
+        counts[r["language"]] = counts.get(r["language"], 0) + 1
+    return dict(sorted(counts.items(), key=lambda kv: -kv[1]))
+
+
 def chunk_keys(table) -> list[dict]:
     """repo/path/symbol/kind of every chunk (no code, no vectors): enough to ask what search
     could ever return."""

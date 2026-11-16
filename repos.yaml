@@ -1,8 +1,9 @@
 repos:
   - name: mes-repo
     path: 'C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES'
+    description: "C# integration service connecting the MES (manufacturing execution system) to the ERP (CSI/Syteline): ProManage REST clients, SQL Server stored procedures, Azure SQL logging, background jobs."
     exclude: []
   - name: qms-repo
     path: 'C:\Users\david.hernandez\source\repos\InteGr8_QMS'
+    description: "C# Azure Functions service syncing Syteline (CSI) data to the QMS (ComplianceQuest on Salesforce) with bulk upserts, logging runs to Azure SQL."
     exclude: []
-  
