@@ -1,0 +1,1286 @@
+{
+  "created_at": "2026-11-16T17:34:20+00:00",
+  "label": "c3_sqlite-utils",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": true,
+  "run": {
+    "git_sha": "1c8b111c3c27eff57b776030ec3c6d5f93534e32",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-python"
+    },
+    "question_files": {
+      "python_sqlite-utils.yaml": "b5958b4c5881"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 30,
+      "mrr": 0.5934768009768009,
+      "mrr_ci": [
+        0.46413614163614164,
+        0.717579365079365
+      ],
+      "recall": {
+        "1": 0.43333333333333335,
+        "3": 0.6666666666666666,
+        "5": 0.8333333333333334,
+        "10": 0.9666666666666667,
+        "20": 1.0
+      }
+    },
+    "type=config": {
+      "n": 3,
+      "mrr": 0.22008547008547008,
+      "mrr_ci": [
+        0.07692307692307693,
+        0.3333333333333333
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.3333333333333333,
+        "5": 0.6666666666666666,
+        "10": 0.6666666666666666,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 3,
+      "mrr": 0.3444444444444444,
+      "mrr_ci": [
+        0.24444444444444446,
+        0.5
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 8,
+      "mrr": 0.6324404761904762,
+      "mrr_ci": [
+        0.37202380952380953,
+        0.8928571428571429
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.625,
+        "5": 0.75,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 7,
+      "mrr": 0.8061224489795918,
+      "mrr_ci": [
+        0.5408163265306122,
+        1.0
+      ],
+      "recall": {
+        "1": 0.7142857142857143,
+        "3": 0.8571428571428571,
+        "5": 0.8571428571428571,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=test_bait": {
+      "n": 4,
+      "mrr": 0.5083333333333333,
+      "mrr_ci": [
+        0.26666666666666666,
+        0.8333333333333334
+      ],
+      "recall": {
+        "1": 0.25,
+        "3": 0.75,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 5,
+      "mrr": 0.675,
+      "mrr_ci": [
+        0.325,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6,
+        "3": 0.6,
+        "5": 0.8,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 22,
+      "mrr": 0.6213536463536463,
+      "mrr_ci": [
+        0.4806193806193806,
+        0.7781385281385282
+      ],
+      "recall": {
+        "1": 0.45454545454545453,
+        "3": 0.7272727272727273,
+        "5": 0.9090909090909091,
+        "10": 0.9545454545454546,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 8,
+      "mrr": 0.5168154761904762,
+      "mrr_ci": [
+        0.2556547619047619,
+        0.8
+      ],
+      "recall": {
+        "1": 0.375,
+        "3": 0.5,
+        "5": 0.625,
+        "10": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "ps001",
+      "question": "When a query returns several columns with the same label, how do we make each label different by tacking on a running number?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/utils.py",
+          "symbol": "dedupe_keys",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/utils.py :: dedupe_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Table.pks",
+        "sqlite-utils:sqlite_utils/db.py :: Table._convert_multi",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Unique",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: UniqueColumn",
+        "sqlite-utils:sqlite_utils/db.py :: Table.analyze_column",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _column_uniques",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _unique_columns",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.columns_dict",
+        "sqlite-utils:sqlite_utils/utils.py :: TypeTracker",
+        "sqlite-utils:sqlite_utils/cli.py :: _render_common",
+        "sqlite-utils:sqlite_utils/db.py :: _unique_constraint_sql",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.columns",
+        "sqlite-utils:sqlite_utils/db.py :: Database._resolve_foreign_key_casing",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid",
+        "sqlite-utils:tests/test_cli.py :: test_query_json_duplicate_columns_are_deduped",
+        "sqlite-utils:sqlite_utils/db.py :: Table.column_checks",
+        "sqlite-utils:tests/test_cli.py :: test_query_csv_duplicate_columns_are_preserved",
+        "sqlite-utils:tests/test_fts.py :: test_search_duplicate_columns_are_deduped"
+      ]
+    },
+    {
+      "id": "ps002",
+      "question": "How do we turn a dictionary of values into a stable fingerprint string, optionally using only some of its fields?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/utils.py",
+          "symbol": "hash_record",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 7,
+      "top": [
+        "sqlite-utils:sqlite_utils/utils.py :: flatten",
+        "sqlite-utils:sqlite_utils/db.py :: Table.default_values",
+        "sqlite-utils:sqlite_utils/db.py :: BadMultiValues",
+        "sqlite-utils:sqlite_utils/db.py :: Table.lookup",
+        "sqlite-utils:sqlite_utils/db.py :: ForeignKey",
+        "sqlite-utils:sqlite_utils/db.py :: fold_identifier_case",
+        "sqlite-utils:sqlite_utils/utils.py :: hash_record",
+        "sqlite-utils:sqlite_utils/utils.py :: _flatten",
+        "sqlite-utils:sqlite_utils/db.py :: Table.rebuild_fts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.optimize",
+        "sqlite-utils:sqlite_utils/db.py :: Table.enable_fts",
+        "sqlite-utils:sqlite_utils/cli.py :: _render_common",
+        "sqlite-utils:sqlite_utils/utils.py :: dedupe_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Table.build_insert_queries_and_params",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Database.register_fts4_bm25",
+        "sqlite-utils:sqlite_utils/utils.py :: decode_base64_values",
+        "sqlite-utils:sqlite_utils/db.py :: Table.populate_fts",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _ascii_fold",
+        "sqlite-utils:sqlite_utils/cli.py :: cli"
+      ]
+    },
+    {
+      "id": "ps003",
+      "question": "How is the layout of incoming data worked out automatically by peeking at its first bytes, choosing between JSON and delimited text and sniffing the separator?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/utils.py",
+          "symbol": "rows_from_file",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/utils.py :: rows_from_file",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/cli.py :: json_binary",
+        "sqlite-utils:sqlite_utils/recipes.py :: jsonsplit",
+        "sqlite-utils:sqlite_utils/cli.py :: maybe_json",
+        "sqlite-utils:sqlite_utils/utils.py :: RowsFromFileBadJSON",
+        "sqlite-utils:sqlite_utils/utils.py :: Format",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _literal_value",
+        "sqlite-utils:sqlite_utils/db.py :: jsonify_if_needed",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _unquote",
+        "sqlite-utils:sqlite_utils/utils.py :: decode_base64_values",
+        "sqlite-utils:tests/test_rows_from_file.py :: test_detect_format_closes_reader_on_invalid_json",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _lex",
+        "sqlite-utils:sqlite_utils/db.py :: _decode_default_value",
+        "sqlite-utils:tests/test_rows_from_file.py :: test_detect_format_closes_eager_reader",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _split_spans",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _Token",
+        "sqlite-utils:sqlite_utils/recipes.py :: parsedatetime",
+        "sqlite-utils:sqlite_utils/utils.py :: _extra_key_strategy",
+        "sqlite-utils:tests/test_cli_insert.py :: test_insert_newline_delimited"
+      ]
+    },
+    {
+      "id": "ps004",
+      "question": "How do we compute summary figures for one column, such as how many entries are empty, how many are distinct, and which values occur most and least often?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.analyze_column",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Table.analyze_column",
+        "sqlite-utils:sqlite_utils/cli.py :: _analyze",
+        "sqlite-utils:sqlite_utils/cli.py :: analyze_tables",
+        "sqlite-utils:sqlite_utils/db.py :: Table.default_values",
+        "sqlite-utils:sqlite_utils/utils.py :: types_for_column_types",
+        "sqlite-utils:sqlite_utils/cli.py :: _render_common",
+        "sqlite-utils:sqlite_utils/db.py :: Table.count",
+        "sqlite-utils:sqlite_utils/db.py :: Database.cached_counts",
+        "sqlite-utils:sqlite_utils/utils.py :: suggest_column_types",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.count",
+        "sqlite-utils:sqlite_utils/db.py :: Database.reset_counts",
+        "sqlite-utils:sqlite_utils/utils.py :: TypeTracker",
+        "sqlite-utils:sqlite_utils/cli.py :: reset_counts",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Unique",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.columns_dict",
+        "sqlite-utils:sqlite_utils/db.py :: Database.analyze",
+        "sqlite-utils:tests/test_analyze_tables.py :: test_analyze_column",
+        "sqlite-utils:sqlite_utils/db.py :: Database.enable_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.execute_count"
+      ]
+    },
+    {
+      "id": "ps005",
+      "question": "How do we move the values of some columns into their own separate table and swap them in the original for a reference number pointing at the new rows?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.extract",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.extract",
+        "sqlite-utils:sqlite_utils/db.py :: Table._convert_multi",
+        "sqlite-utils:sqlite_utils/db.py :: Table.transform_sql",
+        "sqlite-utils:sqlite_utils/cli.py :: extract",
+        "sqlite-utils:sqlite_utils/cli.py :: convert",
+        "sqlite-utils:sqlite_utils/db.py :: Table.transform_sql",
+        "sqlite-utils:sqlite_utils/db.py :: Table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.convert",
+        "sqlite-utils:sqlite_utils/db.py :: Table.m2m",
+        "sqlite-utils:sqlite_utils/db.py :: Table.enable_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.duplicate",
+        "sqlite-utils:sqlite_utils/db.py :: Table.transform",
+        "sqlite-utils:sqlite_utils/cli.py :: transform",
+        "sqlite-utils:sqlite_utils/db.py :: Database.rename_table",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Unique",
+        "sqlite-utils:tests/test_transform.py :: test_transform_recreates_renamed_index_from_metadata",
+        "sqlite-utils:sqlite_utils/migrations.py :: Migrations.ensure_migrations_table",
+        "sqlite-utils:tests/test_create.py :: test_insert_row_alter_table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_missing_columns",
+        "sqlite-utils:sqlite_utils/cli.py :: duplicate"
+      ]
+    },
+    {
+      "id": "ps006",
+      "question": "How do we find the first real word of a SQL statement while skipping over comments, stray semicolons and a byte order mark?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "_first_keyword",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: _first_keyword",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _lex",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: parse_column_comments",
+        "sqlite-utils:sqlite_utils/db.py :: _column_definition_with_comments",
+        "sqlite-utils:sqlite_utils/db.py :: _iter_complete_sql_statements",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: parse_autoincrement",
+        "sqlite-utils:sqlite_utils/db.py :: Table.search_sql",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Check",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: sql_ends_in_line_comment",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: create_table_parser",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: ColumnComments",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _Token",
+        "sqlite-utils:sqlite_utils/cli.py :: search",
+        "sqlite-utils:sqlite_utils/db.py :: Table.search",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: parse_checks",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _literal_value",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _unquote",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: create_table_parser",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _is_identifier_token",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _meaningful"
+      ]
+    },
+    {
+      "id": "ps007",
+      "question": "Given a column name, how do we work out which existing table it most probably refers to, by trimming a suffix or adding a plural s?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.guess_foreign_table",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_table",
+        "sqlite-utils:sqlite_utils/db.py :: NoObviousTable",
+        "sqlite-utils:sqlite_utils/db.py :: Table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.extract",
+        "sqlite-utils:sqlite_utils/db.py :: Table.analyze_column",
+        "sqlite-utils:sqlite_utils/db.py :: Table.strict",
+        "sqlite-utils:sqlite_utils/db.py :: Table.transform_sql",
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_column",
+        "sqlite-utils:sqlite_utils/db.py :: Table.virtual_table_using",
+        "sqlite-utils:sqlite_utils/db.py :: Database.create_table",
+        "sqlite-utils:sqlite_utils/db.py :: Database._resolve_foreign_key_casing",
+        "sqlite-utils:sqlite_utils/migrations.py :: _table",
+        "sqlite-utils:sqlite_utils/db.py :: Database.resolve_foreign_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Database.table_names",
+        "sqlite-utils:sqlite_utils/db.py :: Table.__repr__",
+        "sqlite-utils:sqlite_utils/cli.py :: extract",
+        "sqlite-utils:sqlite_utils/db.py :: Table.detect_fts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_missing_columns",
+        "sqlite-utils:sqlite_utils/db.py :: Database.m2m_table_candidates",
+        "sqlite-utils:sqlite_utils/db.py :: Table.exists"
+      ]
+    },
+    {
+      "id": "ps008",
+      "question": "Which method takes just one dictionary and either adds it or overwrites the stored row that has the same primary key?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.upsert",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 7,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.update",
+        "sqlite-utils:sqlite_utils/db.py :: Table.get",
+        "sqlite-utils:sqlite_utils/cli.py :: upsert",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_all",
+        "sqlite-utils:sqlite_utils/utils.py :: _extra_key_strategy",
+        "sqlite-utils:sqlite_utils/db.py :: Table.upsert",
+        "sqlite-utils:sqlite_utils/db.py :: Table.lookup",
+        "sqlite-utils:sqlite_utils/db.py :: Table.upsert_all",
+        "sqlite-utils:sqlite_utils/db.py :: Table.delete",
+        "sqlite-utils:sqlite_utils/db.py :: Table.build_insert_queries_and_params",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid",
+        "sqlite-utils:sqlite_utils/cli.py :: insert",
+        "sqlite-utils:sqlite_utils/cli.py :: insert_upsert_implementation",
+        "sqlite-utils:tests/test_create.py :: test_pk_rowid_alias_on_rowid_table",
+        "sqlite-utils:sqlite_utils/db.py :: Database.supports_on_conflict",
+        "sqlite-utils:sqlite_utils/db.py :: Table.m2m",
+        "sqlite-utils:sqlite_utils/db.py :: Database.add_foreign_keys",
+        "sqlite-utils:tests/test_create.py :: test_upsert_all_uses_pk_from_prior_insert_655",
+        "sqlite-utils:sqlite_utils/cli.py :: insert_upsert_options"
+      ]
+    },
+    {
+      "id": "ps009",
+      "question": "Which helper converts a loosely formatted string representing a day into plain year-month-day, discarding any hours and minutes?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/recipes.py",
+          "symbol": "parsedate",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/recipes.py :: parsedate",
+        "sqlite-utils:sqlite_utils/recipes.py :: parsedatetime",
+        "sqlite-utils:sqlite_utils/recipes.py :: jsonsplit",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _literal_value",
+        "sqlite-utils:sqlite_utils/utils.py :: flatten",
+        "sqlite-utils:sqlite_utils/db.py :: Database.quote_default_value",
+        "sqlite-utils:sqlite_utils/utils.py :: Format",
+        "sqlite-utils:sqlite_utils/db.py :: jsonify_if_needed",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _split_ranges",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _unquote",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _ascii_fold",
+        "sqlite-utils:sqlite_utils/cli.py :: maybe_json",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _parse_options",
+        "sqlite-utils:sqlite_utils/db.py :: _decode_default_value",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _strip_outer_parens",
+        "sqlite-utils:sqlite_utils/cli.py :: _generate_convert_help",
+        "sqlite-utils:sqlite_utils/recipes.py :: recipes",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _meaningful",
+        "sqlite-utils:sqlite_utils/db.py :: resolve_extracts"
+      ]
+    },
+    {
+      "id": "ps010",
+      "question": "Which Python method turns off the logging mode where writers append to a side file, going back to the default, and refuses while a transaction is still open?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Database.disable_wal",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Database.disable_wal",
+        "sqlite-utils:sqlite_utils/db.py :: Database.enable_wal",
+        "sqlite-utils:sqlite_utils/db.py :: Database._ensure_no_open_transaction",
+        "sqlite-utils:sqlite_utils/db.py :: Database.ensure_autocommit_on",
+        "sqlite-utils:sqlite_utils/db.py :: TransactionError",
+        "sqlite-utils:sqlite_utils/db.py :: Database.rollback",
+        "sqlite-utils:sqlite_utils/db.py :: Database.begin",
+        "sqlite-utils:sqlite_utils/db.py :: Database.commit",
+        "sqlite-utils:sqlite_utils/cli.py :: disable_wal",
+        "sqlite-utils:sqlite_utils/cli.py :: enable_wal",
+        "sqlite-utils:sqlite_utils/db.py :: Database.atomic",
+        "sqlite-utils:sqlite_utils/db.py :: Database.__exit__",
+        "sqlite-utils:sqlite_utils/db.py :: Database.journal_mode",
+        "sqlite-utils:sqlite_utils/db.py :: Database.tracer",
+        "sqlite-utils:sqlite_utils/cli.py :: _register_db_for_cleanup",
+        "sqlite-utils:tests/test_wal.py :: test_enable_wal_inside_transaction_raises",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:tests/test_wal.py :: test_disable_wal_inside_transaction_raises",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/cli.py :: _close_databases"
+      ]
+    },
+    {
+      "id": "ps011",
+      "question": "Which Database method saves a named query so it can be read like a table, with switches to skip or overwrite when that name is already taken?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Database.create_view",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Database.analyze",
+        "sqlite-utils:sqlite_utils/db.py :: Database.create_view",
+        "sqlite-utils:sqlite_utils/db.py :: Database.table_names",
+        "sqlite-utils:sqlite_utils/db.py :: Database.query",
+        "sqlite-utils:sqlite_utils/cli.py :: query",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.__init__",
+        "sqlite-utils:sqlite_utils/db.py :: Database.rename_table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.duplicate",
+        "sqlite-utils:sqlite_utils/migrations.py :: _table",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Table.exists",
+        "sqlite-utils:sqlite_utils/db.py :: Table",
+        "sqlite-utils:sqlite_utils/cli.py :: analyze",
+        "sqlite-utils:sqlite_utils/db.py :: Database.table",
+        "sqlite-utils:sqlite_utils/db.py :: Database.__getitem__",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/migrations.py :: Migrations.__call__",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.exists",
+        "sqlite-utils:sqlite_utils/db.py :: NoObviousTable",
+        "sqlite-utils:sqlite_utils/cli.py :: rename_table"
+      ]
+    },
+    {
+      "id": "ps012",
+      "question": "Which method wipes every row when called without any condition, and can optionally refresh planner statistics afterwards?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.delete_where",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 6,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.rows",
+        "sqlite-utils:sqlite_utils/db.py :: Table.count",
+        "sqlite-utils:sqlite_utils/cli.py :: output_rows",
+        "sqlite-utils:sqlite_utils/db.py :: Database.reset_counts",
+        "sqlite-utils:sqlite_utils/cli.py :: reset_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.delete_where",
+        "sqlite-utils:sqlite_utils/db.py :: Table.disable_fts",
+        "sqlite-utils:sqlite_utils/cli.py :: enable_counts",
+        "sqlite-utils:sqlite_utils/cli.py :: _execute_query",
+        "sqlite-utils:sqlite_utils/cli.py :: rows",
+        "sqlite-utils:sqlite_utils/db.py :: Table.enable_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.delete",
+        "sqlite-utils:sqlite_utils/db.py :: Database.vacuum",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.count",
+        "sqlite-utils:sqlite_utils/db.py :: Database.enable_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.execute_count",
+        "sqlite-utils:sqlite_utils/db.py :: Table.has_counts_triggers",
+        "sqlite-utils:sqlite_utils/cli.py :: optimize",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid",
+        "sqlite-utils:sqlite_utils/cli.py :: _analyze"
+      ]
+    },
+    {
+      "id": "ps013",
+      "question": "Which method on one table's object marks a single column as pointing at another table, working out the target table and column itself when they are left out?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.add_foreign_key",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_table",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: ForeignKey",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_foreign_key",
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_column",
+        "sqlite-utils:sqlite_utils/db.py :: Table.foreign_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Database.resolve_foreign_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Table.extract",
+        "sqlite-utils:sqlite_utils/db.py :: Table.column_checks",
+        "sqlite-utils:sqlite_utils/db.py :: Database.add_foreign_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Table.m2m",
+        "sqlite-utils:sqlite_utils/db.py :: Database.m2m_table_candidates",
+        "sqlite-utils:sqlite_utils/db.py :: Database._resolve_foreign_key_casing",
+        "sqlite-utils:sqlite_utils/db.py :: Table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_missing_columns",
+        "sqlite-utils:sqlite_utils/db.py :: NoObviousTable",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Unique",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_column",
+        "sqlite-utils:sqlite_utils/db.py :: Table.virtual_table_using"
+      ]
+    },
+    {
+      "id": "ps014",
+      "question": "Which method keeps a running tally of rows for just this one table by installing insert and delete triggers on it?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.enable_counts",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.enable_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.has_counts_triggers",
+        "sqlite-utils:sqlite_utils/db.py :: Database.reset_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.triggers_dict",
+        "sqlite-utils:sqlite_utils/cli.py :: enable_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.count",
+        "sqlite-utils:sqlite_utils/db.py :: Database.enable_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.disable_fts",
+        "sqlite-utils:sqlite_utils/db.py :: Database._ensure_counts_table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.triggers",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.count",
+        "sqlite-utils:sqlite_utils/db.py :: Database.triggers",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_all",
+        "sqlite-utils:sqlite_utils/db.py :: Table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_chunk",
+        "sqlite-utils:tests/test_enable_counts.py :: test_enable_counts_specific_table",
+        "sqlite-utils:sqlite_utils/cli.py :: triggers",
+        "sqlite-utils:sqlite_utils/cli.py :: reset_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Database.cached_counts",
+        "sqlite-utils:tests/test_introspect.py :: test_triggers_and_triggers_dict"
+      ]
+    },
+    {
+      "id": "ps015",
+      "question": "Which method runs one SQL statement and hands back the raw cursor, automatically committing writes unless a transaction is already open?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Database.execute",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Database.execute",
+        "sqlite-utils:sqlite_utils/db.py :: Database._executescript",
+        "sqlite-utils:sqlite_utils/db.py :: Database.query",
+        "sqlite-utils:sqlite_utils/db.py :: Database.begin",
+        "sqlite-utils:sqlite_utils/db.py :: Database.executescript",
+        "sqlite-utils:sqlite_utils/cli.py :: _execute_query",
+        "sqlite-utils:sqlite_utils/db.py :: Database.rollback",
+        "sqlite-utils:sqlite_utils/db.py :: Database.ensure_autocommit_on",
+        "sqlite-utils:sqlite_utils/db.py :: Database.commit",
+        "sqlite-utils:sqlite_utils/db.py :: Database._ensure_no_open_transaction",
+        "sqlite-utils:sqlite_utils/db.py :: _iter_complete_sql_statements",
+        "sqlite-utils:sqlite_utils/cli.py :: query",
+        "sqlite-utils:sqlite_utils/db.py :: TransactionError",
+        "sqlite-utils:sqlite_utils/db.py :: Database.atomic",
+        "sqlite-utils:sqlite_utils/db.py :: Database.disable_wal",
+        "sqlite-utils:sqlite_utils/db.py :: Database.enable_wal",
+        "sqlite-utils:sqlite_utils/db.py :: Database.__enter__",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.execute_count"
+      ]
+    },
+    {
+      "id": "ps016",
+      "question": "how do I change a few fields on one existing row by its id",
+      "type": "vague",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.update",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.update",
+        "sqlite-utils:sqlite_utils/db.py :: Table.upsert",
+        "sqlite-utils:sqlite_utils/db.py :: Table.upsert_all",
+        "sqlite-utils:sqlite_utils/cli.py :: upsert",
+        "sqlite-utils:tests/test_get.py :: test_get_rowid",
+        "sqlite-utils:sqlite_utils/db.py :: Table._convert_multi",
+        "sqlite-utils:tests/test_transform.py :: test_transform_preserves_rowids",
+        "sqlite-utils:tests/test_cli.py :: test_upsert_pk_inferred_from_existing_table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid",
+        "sqlite-utils:tests/test_create.py :: test_insert_ignore_reports_existing_row",
+        "sqlite-utils:tests/test_create.py :: test_insert_replace_rows_alter_table",
+        "sqlite-utils:tests/test_update.py :: test_update_rowid_table",
+        "sqlite-utils:tests/test_cli_insert.py :: test_insert_convert_row_modifying_in_place",
+        "sqlite-utils:sqlite_utils/db.py :: Table.foreign_keys",
+        "sqlite-utils:tests/test_column_casing.py :: test_upsert_inferred_pk_case_differs_from_record_keys",
+        "sqlite-utils:tests/test_update.py :: test_update_alter",
+        "sqlite-utils:tests/test_update.py :: test_update_pk_table",
+        "sqlite-utils:tests/test_mutator_transactions.py :: update",
+        "sqlite-utils:tests/test_upsert.py :: test_upsert_all",
+        "sqlite-utils:tests/test_create.py :: test_upsert_all_uses_pk_from_prior_insert_655"
+      ]
+    },
+    {
+      "id": "ps017",
+      "question": "how do we decide what kind of data each field holds based on the values in the rows being loaded",
+      "type": "vague",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/utils.py",
+          "symbol": "suggest_column_types",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "sqlite-utils:sqlite_utils/utils.py :: rows_from_file",
+        "sqlite-utils:sqlite_utils/utils.py :: types_for_column_types",
+        "sqlite-utils:sqlite_utils/utils.py :: utils",
+        "sqlite-utils:sqlite_utils/utils.py :: suggest_column_types",
+        "sqlite-utils:sqlite_utils/utils.py :: TypeTracker",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Table.lookup",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/utils.py :: column_affinity",
+        "sqlite-utils:sqlite_utils/utils.py :: _extra_key_strategy",
+        "sqlite-utils:sqlite_utils/utils.py :: Format",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Check",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.columns_dict",
+        "sqlite-utils:sqlite_utils/db.py :: Table.default_values",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _literal_value",
+        "sqlite-utils:sqlite_utils/utils.py :: RowsFromFileBadJSON",
+        "sqlite-utils:sqlite_utils/db.py :: Table.__init__",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid"
+      ]
+    },
+    {
+      "id": "ps018",
+      "question": "how do we tell which tables are the go-between for two others",
+      "type": "vague",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Database.m2m_table_candidates",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Database.m2m_table_candidates",
+        "sqlite-utils:sqlite_utils/db.py :: NoObviousTable",
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_table",
+        "sqlite-utils:sqlite_utils/db.py :: Database.tables",
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_column",
+        "sqlite-utils:sqlite_utils/db.py :: Table.m2m",
+        "sqlite-utils:sqlite_utils/migrations.py :: _table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.virtual_table_using",
+        "sqlite-utils:sqlite_utils/db.py :: Database.table_names",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Table.detect_fts",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Unique",
+        "sqlite-utils:sqlite_utils/db.py :: Database.resolve_foreign_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Table.foreign_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Table.strict",
+        "sqlite-utils:sqlite_utils/db.py :: Table.table_checks",
+        "sqlite-utils:sqlite_utils/db.py :: Table.exists",
+        "sqlite-utils:sqlite_utils/db.py :: Database.table",
+        "sqlite-utils:tests/test_m2m.py :: test_m2m_table_candidates",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid"
+      ]
+    },
+    {
+      "id": "ps019",
+      "question": "how do I get the id for a value, creating the row if it isn't there yet",
+      "type": "vague",
+      "holdout": true,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.lookup",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.lookup",
+        "sqlite-utils:sqlite_utils/db.py :: Table.get",
+        "sqlite-utils:sqlite_utils/utils.py :: _extra_key_strategy",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_all",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid",
+        "sqlite-utils:tests/test_get.py :: test_get_rowid",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:tests/test_lookup.py :: test_lookup_null_value_idempotent",
+        "sqlite-utils:sqlite_utils/db.py :: Table.upsert",
+        "sqlite-utils:tests/test_create.py :: test_insert_ignore_reports_existing_row",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Unique",
+        "sqlite-utils:sqlite_utils/db.py :: Table.default_values",
+        "sqlite-utils:tests/test_transform.py :: test_transform_preserves_rowids",
+        "sqlite-utils:tests/test_create.py :: test_insert_hash_id",
+        "sqlite-utils:sqlite_utils/cli.py :: output_rows",
+        "sqlite-utils:tests/test_create.py :: test_creates_id_column",
+        "sqlite-utils:sqlite_utils/db.py :: Database.quote",
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_table",
+        "sqlite-utils:tests/test_create.py :: test_upsert_all_uses_pk_from_prior_insert_655"
+      ]
+    },
+    {
+      "id": "ps020",
+      "question": "how do we gather the names, versions and extension points of installed add-ons",
+      "type": "vague",
+      "holdout": true,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/plugins.py",
+          "symbol": "get_plugins",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 8,
+      "top": [
+        "sqlite-utils:sqlite_utils/cli.py :: _load_extensions",
+        "sqlite-utils:sqlite_utils/cli.py :: plugins_list",
+        "sqlite-utils:sqlite_utils/cli.py :: load_extension_option",
+        "sqlite-utils:docs/conf.py :: conf",
+        "sqlite-utils:sqlite_utils/db.py :: Database.init_spatialite",
+        "sqlite-utils:sqlite_utils/utils.py :: find_spatialite",
+        "sqlite-utils:sqlite_utils/cli.py :: enable_counts",
+        "sqlite-utils:sqlite_utils/plugins.py :: get_plugins",
+        "sqlite-utils:sqlite_utils/cli.py :: enable_wal",
+        "sqlite-utils:sqlite_utils/db.py :: Database.view_names",
+        "sqlite-utils:sqlite_utils/plugins.py :: plugins",
+        "sqlite-utils:sqlite_utils/cli.py :: views",
+        "sqlite-utils:sqlite_utils/plugins.py :: ensure_plugins_loaded",
+        "sqlite-utils:sqlite_utils/cli.py :: reset_counts",
+        "sqlite-utils:sqlite_utils/db.py :: resolve_extracts",
+        "sqlite-utils:sqlite_utils/cli.py :: _find_variables",
+        "sqlite-utils:docs/conf.py :: conf",
+        "sqlite-utils:sqlite_utils/db.py :: Database.sqlite_version",
+        "sqlite-utils:sqlite_utils/migrations.py :: Migrations.pending",
+        "sqlite-utils:sqlite_utils/__init__.py :: __init__"
+      ]
+    },
+    {
+      "id": "ps021",
+      "question": "What SQLite storage type does each Python type get when a new column is created, including extras for array and dataframe libraries if they are installed?",
+      "type": "module",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "db",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "sqlite-utils:sqlite_utils/utils.py :: column_affinity",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/utils.py :: types_for_column_types",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.columns_dict",
+        "sqlite-utils:sqlite_utils/utils.py :: TypeTracker",
+        "sqlite-utils:sqlite_utils/utils.py :: suggest_column_types",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_column",
+        "sqlite-utils:sqlite_utils/utils.py :: ANY",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_missing_columns",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_geometry_column",
+        "sqlite-utils:sqlite_utils/cli.py :: add_column",
+        "sqlite-utils:sqlite_utils/db.py :: Database.create_table_sql",
+        "sqlite-utils:sqlite_utils/db.py :: Table.create",
+        "sqlite-utils:sqlite_utils/db.py :: Database.create_table",
+        "sqlite-utils:sqlite_utils/cli.py :: add_geometry_column",
+        "sqlite-utils:sqlite_utils/db.py :: Table.transform_sql",
+        "sqlite-utils:sqlite_utils/cli.py :: transform",
+        "sqlite-utils:sqlite_utils/__init__.py :: __init__"
+      ]
+    },
+    {
+      "id": "ps022",
+      "question": "What facts can be recorded about each file when importing files from disk, such as digests, size and timestamps?",
+      "type": "module",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/cli.py",
+          "symbol": "cli",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "sqlite-utils:sqlite_utils/cli.py :: insert_files",
+        "sqlite-utils:sqlite_utils/utils.py :: rows_from_file",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/cli.py :: _load_migration_sets",
+        "sqlite-utils:sqlite_utils/cli.py :: insert",
+        "sqlite-utils:sqlite_utils/cli.py :: _find_migration_files",
+        "sqlite-utils:sqlite_utils/utils.py :: file_progress",
+        "sqlite-utils:sqlite_utils/utils.py :: RowsFromFileBadJSON",
+        "sqlite-utils:sqlite_utils/utils.py :: RowsFromFileError",
+        "sqlite-utils:sqlite_utils/cli.py :: memory",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/cli.py :: insert_upsert_implementation",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/db.py :: DescIndex",
+        "sqlite-utils:sqlite_utils/cli.py :: populate_fts",
+        "sqlite-utils:tests/test_insert_files.py :: test_insert_files",
+        "sqlite-utils:sqlite_utils/utils.py :: Format",
+        "sqlite-utils:sqlite_utils/cli.py :: import_options",
+        "sqlite-utils:sqlite_utils/db.py :: resolve_extracts",
+        "sqlite-utils:sqlite_utils/db.py :: Database.analyze"
+      ]
+    },
+    {
+      "id": "ps023",
+      "question": "What gets run when the whole package is launched straight from the interpreter as a program?",
+      "type": "module",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/__main__.py",
+          "symbol": "__main__",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "sqlite-utils:sqlite_utils/cli.py :: install",
+        "sqlite-utils:sqlite_utils/cli.py :: uninstall",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/plugins.py :: ensure_plugins_loaded",
+        "sqlite-utils:sqlite_utils/__main__.py :: __main__",
+        "sqlite-utils:sqlite_utils/db.py :: Default",
+        "sqlite-utils:docs/conf.py :: conf",
+        "sqlite-utils:sqlite_utils/plugins.py :: get_plugins",
+        "sqlite-utils:docs/conf.py :: conf",
+        "sqlite-utils:docs/conf.py :: linkcode_resolve",
+        "sqlite-utils:docs/conf.py :: conf",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/hookspecs.py :: register_commands",
+        "sqlite-utils:sqlite_utils/cli.py :: load_extension_option",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:docs/conf.py :: _linkcode_git_ref",
+        "sqlite-utils:sqlite_utils/cli.py :: import_options",
+        "sqlite-utils:sqlite_utils/cli.py :: plugins_list",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:sqlite_utils/cli.py :: _load_extensions"
+      ]
+    },
+    {
+      "id": "ps024",
+      "question": "What is the ceiling on how many placeholders or columns one SQL statement may carry before rows have to be split up?",
+      "type": "config",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "db",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 13,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_chunk",
+        "sqlite-utils:sqlite_utils/db.py :: _iter_complete_sql_statements",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _split_ranges",
+        "sqlite-utils:sqlite_utils/db.py :: Table.build_insert_queries_and_params",
+        "sqlite-utils:sqlite_utils/db.py :: Database.query",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.pks_and_rows_where",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: parse_column_comments",
+        "sqlite-utils:sqlite_utils/db.py :: Table.search_sql",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Check",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.rows_where",
+        "sqlite-utils:sqlite_utils/cli.py :: rows",
+        "sqlite-utils:sqlite_utils/db.py :: _column_definition_with_comments",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/utils.py :: maximize_csv_field_size_limit",
+        "sqlite-utils:sqlite_utils/cli.py :: _analyze",
+        "sqlite-utils:sqlite_utils/utils.py :: utils",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: _split_spans",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Unique",
+        "sqlite-utils:sqlite_utils/db.py :: Database.executescript",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.execute_count"
+      ]
+    },
+    {
+      "id": "ps025",
+      "question": "Which hard-coded filesystem locations are probed for the GIS extension library on Linux and macOS?",
+      "type": "config",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/utils.py",
+          "symbol": "utils",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "sqlite-utils:sqlite_utils/utils.py :: find_spatialite",
+        "sqlite-utils:sqlite_utils/cli.py :: _load_extensions",
+        "sqlite-utils:sqlite_utils/utils.py :: utils",
+        "sqlite-utils:sqlite_utils/cli.py :: load_extension_option",
+        "sqlite-utils:sqlite_utils/db.py :: Database.init_spatialite",
+        "sqlite-utils:sqlite_utils/cli.py :: create_spatial_index",
+        "sqlite-utils:sqlite_utils/db.py :: Table.create_spatial_index",
+        "sqlite-utils:sqlite_utils/cli.py :: add_geometry_column",
+        "sqlite-utils:sqlite_utils/cli.py :: create_database",
+        "sqlite-utils:sqlite_utils/cli.py :: enable_wal",
+        "sqlite-utils:docs/conf.py :: _linkcode_git_ref",
+        "sqlite-utils:docs/conf.py :: linkcode_resolve",
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_geometry_column",
+        "sqlite-utils:sqlite_utils/cli.py :: cli",
+        "sqlite-utils:tests/test_gis.py :: test_gis",
+        "sqlite-utils:sqlite_utils/cli.py :: _find_migration_files",
+        "sqlite-utils:sqlite_utils/cli.py :: UnicodeDecodeErrorForPath",
+        "sqlite-utils:tests/test_gis.py :: test_query_load_extension",
+        "sqlite-utils:sqlite_utils/plugins.py :: get_plugins",
+        "sqlite-utils:docs/conf.py :: conf"
+      ]
+    },
+    {
+      "id": "ps026",
+      "question": "Why are third-party extensions not picked up when the library runs under the project's own test suite?",
+      "type": "config",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/plugins.py",
+          "symbol": "ensure_plugins_loaded",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "sqlite-utils:sqlite_utils/cli.py :: _load_extensions",
+        "sqlite-utils:docs/conf.py :: conf",
+        "sqlite-utils:sqlite_utils/plugins.py :: get_plugins",
+        "sqlite-utils:sqlite_utils/plugins.py :: ensure_plugins_loaded",
+        "sqlite-utils:sqlite_utils/cli.py :: load_extension_option",
+        "sqlite-utils:sqlite_utils/db.py :: Database.init_spatialite",
+        "sqlite-utils:sqlite_utils/utils.py :: find_spatialite",
+        "sqlite-utils:docs/conf.py :: linkcode_resolve",
+        "sqlite-utils:sqlite_utils/plugins.py :: plugins",
+        "sqlite-utils:sqlite_utils/utils.py :: ValueTracker",
+        "sqlite-utils:sqlite_utils/db.py :: Default",
+        "sqlite-utils:sqlite_utils/db.py :: resolve_extracts",
+        "sqlite-utils:docs/conf.py :: _linkcode_git_ref",
+        "sqlite-utils:tests/test_cli.py :: test_cli",
+        "sqlite-utils:tests/test_cli.py :: _has_compiled_ext",
+        "sqlite-utils:tests/test_cli.py :: test_load_extension",
+        "sqlite-utils:sqlite_utils/cli.py :: rename_table",
+        "sqlite-utils:tests/test_register_function.py :: test_register_function_deterministic_tries_again_if_exception_raised",
+        "sqlite-utils:tests/test_plugins.py :: test_get_plugins_does_not_load_setuptools_entrypoints_in_tests",
+        "sqlite-utils:docs/conf.py :: conf"
+      ]
+    },
+    {
+      "id": "ps027",
+      "question": "what happens when an inner block fails inside an outer block, is only the inner work undone?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Database.atomic",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Database.ensure_autocommit_on",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Database.atomic",
+        "sqlite-utils:tests/test_atomic.py :: test_execute_failed_write_inside_atomic_preserves_block",
+        "sqlite-utils:tests/test_migrations.py :: test_apply_composes_inside_outer_transaction",
+        "sqlite-utils:tests/test_atomic.py :: test_begin_inside_transaction_errors",
+        "sqlite-utils:tests/test_mutator_transactions.py :: test_mutator_rolls_back_outer_atomic",
+        "sqlite-utils:tests/test_atomic.py :: test_execute_failed_write_preserves_explicit_transaction",
+        "sqlite-utils:tests/test_atomic.py :: test_atomic_inside_manual_transaction_uses_savepoint",
+        "sqlite-utils:tests/test_atomic.py :: test_outer_atomic_rolls_back_released_savepoint",
+        "sqlite-utils:sqlite_utils/db.py :: TransactionError",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: create_table_parser",
+        "sqlite-utils:tests/test_atomic.py :: test_transform_does_not_commit_open_atomic_block",
+        "sqlite-utils:tests/test_mutator_transactions.py :: test_mutator_commits_with_outer_atomic",
+        "sqlite-utils:tests/test_atomic.py :: test_executescript_does_not_commit_open_atomic_block",
+        "sqlite-utils:tests/test_wal.py :: test_enable_wal_inside_transaction_raises",
+        "sqlite-utils:sqlite_utils/db.py :: Database._ensure_no_open_transaction",
+        "sqlite-utils:sqlite_utils/db.py :: Database.rollback",
+        "sqlite-utils:tests/test_wal.py :: test_ensure_autocommit_on_inside_transaction_raises",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_chunk"
+      ]
+    },
+    {
+      "id": "ps028",
+      "question": "what happens if I hand the row-fetching helper a statement that returns no rows, like creating a table, does the change stick?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Database.query",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Database.query",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.rows",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_chunk",
+        "sqlite-utils:sqlite_utils/db.py :: db",
+        "sqlite-utils:sqlite_utils/db.py :: Table.enable_counts",
+        "sqlite-utils:sqlite_utils/db.py :: Table.update",
+        "sqlite-utils:tests/test_query.py :: test_query_rejects_statements_that_return_no_rows",
+        "sqlite-utils:sqlite_utils/db.py :: Table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.upsert_all",
+        "sqlite-utils:sqlite_utils/db.py :: Database.execute",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_all",
+        "sqlite-utils:sqlite_utils/db.py :: Table.use_rowid",
+        "sqlite-utils:tests/test_cli_insert.py :: test_insert_convert_row_modifying_in_place",
+        "sqlite-utils:tests/test_transform.py :: test_transform_preserves_rowids",
+        "sqlite-utils:sqlite_utils/db.py :: Table.count",
+        "sqlite-utils:tests/test_query.py :: test_query_pragma",
+        "sqlite-utils:sqlite_utils/db.py :: Table.upsert",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.execute_count",
+        "sqlite-utils:tests/test_create.py :: test_insert_replace_rows_alter_table",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.count"
+      ]
+    },
+    {
+      "id": "ps029",
+      "question": "what happens if I try an insert-or-update on a brand new table without saying which column is the key?",
+      "type": "test_bait",
+      "holdout": true,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.insert_all",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.add_foreign_key",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert",
+        "sqlite-utils:sqlite_utils/db.py :: Table.lookup",
+        "sqlite-utils:sqlite_utils/db.py :: Database.add_foreign_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Table.insert_all",
+        "sqlite-utils:sqlite_utils/db.py :: Table.upsert",
+        "sqlite-utils:sqlite_utils/db.py :: BadPrimaryKey",
+        "sqlite-utils:sqlite_utils/cli.py :: upsert",
+        "sqlite-utils:tests/test_create.py :: test_insert_all_pk_not_in_records_raises",
+        "sqlite-utils:sqlite_utils/db.py :: PrimaryKeyRequired",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: Unique",
+        "sqlite-utils:tests/test_transform.py :: test_transform_sql_table_with_no_primary_key",
+        "sqlite-utils:tests/test_upsert.py :: test_upsert_error_if_existing_table_has_no_pk",
+        "sqlite-utils:tests/test_create.py :: test_insert_row_alter_table",
+        "sqlite-utils:tests/test_column_casing.py :: test_upsert_inferred_pk_case_differs_from_record_keys",
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_table",
+        "sqlite-utils:tests/test_upsert.py :: test_upsert_error_if_no_pk",
+        "sqlite-utils:sqlite_utils/db.py :: Table._convert_multi",
+        "sqlite-utils:tests/test_create.py :: test_add_foreign_key_error_if_column_does_not_exist",
+        "sqlite-utils:tests/test_column_casing.py :: test_upsert_record_key_case_differs_from_pk"
+      ]
+    },
+    {
+      "id": "ps030",
+      "question": "what happens when I try to copy a table that isn't there?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "sqlite-utils",
+      "expected": [
+        {
+          "path": "sqlite_utils/db.py",
+          "symbol": "Table.duplicate",
+          "repo": "sqlite-utils"
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "sqlite-utils:sqlite_utils/db.py :: Table.guess_foreign_table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.duplicate",
+        "sqlite-utils:sqlite_utils/cli.py :: duplicate",
+        "sqlite-utils:sqlite_utils/db.py :: NoTable",
+        "sqlite-utils:sqlite_utils/db.py :: NoObviousTable",
+        "sqlite-utils:sqlite_utils/migrations.py :: _table",
+        "sqlite-utils:sqlite_utils/db.py :: AlterError",
+        "sqlite-utils:sqlite_utils/db.py :: Database.table",
+        "sqlite-utils:sqlite_utils/db.py :: Table.__repr__",
+        "sqlite-utils:sqlite_utils/db.py :: Table.drop",
+        "sqlite-utils:sqlite_utils/cli.py :: rename_table",
+        "sqlite-utils:sqlite_utils/cli.py :: drop_table",
+        "sqlite-utils:sqlite_utils/cli.py :: extract",
+        "sqlite-utils:sqlite_utils/db.py :: Table",
+        "sqlite-utils:sqlite_utils/db.py :: Database.__getitem__",
+        "sqlite-utils:sqlite_utils/db.py :: Table.extract",
+        "sqlite-utils:sqlite_utils/db.py :: Queryable.exists",
+        "sqlite-utils:sqlite_utils/create_table_parser.py :: create_table_parser",
+        "sqlite-utils:sqlite_utils/db.py :: Table.exists",
+        "sqlite-utils:sqlite_utils/migrations.py :: Migrations.ensure_migrations_table"
+      ]
+    }
+  ]
+}

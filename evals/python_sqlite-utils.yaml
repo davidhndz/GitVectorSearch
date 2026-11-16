@@ -1,0 +1,381 @@
+# Python adversarial questions for sqlite-utils (NOT human truth). Written blind by a subagent from
+# evals/python/prompt_v1.md; labels checked against the index. Holdout = hash of the text,
+# decided before any search was run: never move it, never tune on those misses.
+- id: ps001
+  question: When a query returns several columns with the same label, how do we make each label different
+    by tacking on a running number?
+  type: paraphrase
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/utils.py
+    symbol: dedupe_keys
+  note: Renames repeated column names by appending _2, _3 and skipping suffixes that collide with other
+    names
+- id: ps002
+  question: How do we turn a dictionary of values into a stable fingerprint string, optionally using only
+    some of its fields?
+  type: paraphrase
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/utils.py
+    symbol: hash_record
+  note: Returns a sha1 hex digest of the JSON-serialised record, or of a chosen subset of keys
+- id: ps003
+  question: How is the layout of incoming data worked out automatically by peeking at its first bytes,
+    choosing between JSON and delimited text and sniffing the separator?
+  type: paraphrase
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/utils.py
+    symbol: rows_from_file
+  note: Detects JSON vs CSV/TSV from the first bytes and returns a row iterator plus the detected format
+- id: ps004
+  question: How do we compute summary figures for one column, such as how many entries are empty, how
+    many are distinct, and which values occur most and least often?
+  type: paraphrase
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.analyze_column
+  note: Per-column statistics (null/blank/distinct counts, most and least common values). Not cli._analyze
+    (formats and prints), Table.analyze or Database.analyze (run SQL ANALYZE)
+- id: ps005
+  question: How do we move the values of some columns into their own separate table and swap them in the
+    original for a reference number pointing at the new rows?
+  type: paraphrase
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.extract
+  note: Normalises columns out into a lookup table and replaces them with an integer foreign key. Not
+    Table.lookup or Table.m2m
+- id: ps006
+  question: How do we find the first real word of a SQL statement while skipping over comments, stray
+    semicolons and a byte order mark?
+  type: paraphrase
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: _first_keyword
+  note: Skips whitespace, -- and /* */ comments, bare semicolons and BOM then returns the uppercased leading
+    keyword. Not _iter_complete_sql_statements
+- id: ps007
+  question: Given a column name, how do we work out which existing table it most probably refers to, by
+    trimming a suffix or adding a plural s?
+  type: paraphrase
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.guess_foreign_table
+  note: Tries the name, name without _id, and pluralised variants against existing table names; raises
+    if none. Not Table.guess_foreign_column, which finds the key column
+- id: ps008
+  question: Which method takes just one dictionary and either adds it or overwrites the stored row that
+    has the same primary key?
+  type: near_duplicate
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.upsert
+  note: 'Single-record upsert. Siblings: Table.upsert_all (many records), Table.insert, Table.insert_all
+    (sqlite_utils/db.py), upsert in sqlite_utils/cli.py'
+- id: ps009
+  question: Which helper converts a loosely formatted string representing a day into plain year-month-day,
+    discarding any hours and minutes?
+  type: near_duplicate
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/recipes.py
+    symbol: parsedate
+  note: 'Date-only ISO output. Siblings: parsedatetime (keeps time of day), jsonsplit in sqlite_utils/recipes.py'
+- id: ps010
+  question: Which Python method turns off the logging mode where writers append to a side file, going
+    back to the default, and refuses while a transaction is still open?
+  type: near_duplicate
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.disable_wal
+  note: 'Sets journal_mode back to delete. Siblings: Database.enable_wal, Database._ensure_no_open_transaction
+    (sqlite_utils/db.py), disable_wal and enable_wal CLI commands in sqlite_utils/cli.py'
+- id: ps011
+  question: Which Database method saves a named query so it can be read like a table, with switches to
+    skip or overwrite when that name is already taken?
+  type: near_duplicate
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.create_view
+  note: 'Creates a SQL view with ignore/replace. Siblings: Database.create_table, Table.create (sqlite_utils/db.py),
+    create_view CLI command in sqlite_utils/cli.py'
+- id: ps012
+  question: Which method wipes every row when called without any condition, and can optionally refresh
+    planner statistics afterwards?
+  type: near_duplicate
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.delete_where
+  note: 'Deletes rows matching a where clause or all rows, with optional analyze. Siblings: Table.delete
+    (one row by key), Table.drop, Table.insert_all truncate option'
+- id: ps013
+  question: Which method on one table's object marks a single column as pointing at another table, working
+    out the target table and column itself when they are left out?
+  type: near_duplicate
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.add_foreign_key
+  note: 'Per-table, guesses other_table/other_column. Siblings: Database.add_foreign_keys (batch of explicit
+    4-tuples), Database.index_foreign_keys, Table.add_column, add_foreign_key CLI in sqlite_utils/cli.py'
+- id: ps014
+  question: Which method keeps a running tally of rows for just this one table by installing insert and
+    delete triggers on it?
+  type: near_duplicate
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.enable_counts
+  note: 'Per-table count cache triggers. Siblings: Database.enable_counts (every table), Table.has_counts_triggers,
+    Database.reset_counts (sqlite_utils/db.py), enable_counts CLI in sqlite_utils/cli.py'
+- id: ps015
+  question: Which method runs one SQL statement and hands back the raw cursor, automatically committing
+    writes unless a transaction is already open?
+  type: near_duplicate
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.execute
+  note: 'Returns a sqlite3 cursor with auto-commit handling. Siblings: Database.query (dict rows, rejects
+    non-row statements), Database.executescript, Database._executescript, Database.execute_returning_dicts'
+- id: ps016
+  question: how do I change a few fields on one existing row by its id
+  type: vague
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.update
+  note: Applies a dict of column updates to the row with the given primary key, optionally adding missing
+    columns. Not Table.upsert or Table.convert
+- id: ps017
+  question: how do we decide what kind of data each field holds based on the values in the rows being
+    loaded
+  type: vague
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/utils.py
+    symbol: suggest_column_types
+  note: 'Infers a Python type per column from sample records. Related: types_for_column_types, TypeTracker,
+    Table.add_missing_columns'
+- id: ps018
+  question: how do we tell which tables are the go-between for two others
+  type: vague
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.m2m_table_candidates
+  note: Finds tables whose foreign keys reference both given tables. Not Table.m2m (which inserts records
+    and links them)
+- id: ps019
+  question: how do I get the id for a value, creating the row if it isn't there yet
+  type: vague
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.lookup
+  note: Finds or creates a row in a lookup table and returns its pk. Not Table.insert, Table.extract or
+    Table.m2m
+- id: ps020
+  question: how do we gather the names, versions and extension points of installed add-ons
+  type: vague
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/plugins.py
+    symbol: get_plugins
+  note: Builds list of dicts with plugin name, hooks and version. The plugins CLI command (plugins_list
+    in sqlite_utils/cli.py) just prints it
+- id: ps021
+  question: What SQLite storage type does each Python type get when a new column is created, including
+    extras for array and dataframe libraries if they are installed?
+  type: module
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: db
+  note: Top-level dict mapping Python types and type-name strings to SQLite types, extended for numpy
+    and pandas; lives in the db.py module chunk
+- id: ps022
+  question: What facts can be recorded about each file when importing files from disk, such as digests,
+    size and timestamps?
+  type: module
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/cli.py
+    symbol: cli
+  note: Top-level dict of per-file attribute extractors (name, path, sha256, md5, mtime, size...) in the
+    cli.py module chunk; used by insert_files
+- id: ps023
+  question: What gets run when the whole package is launched straight from the interpreter as a program?
+  type: module
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/__main__.py
+    symbol: __main__
+  note: The __main__ block that calls the cli group
+- id: ps024
+  question: What is the ceiling on how many placeholders or columns one SQL statement may carry before
+    rows have to be split up?
+  type: config
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: db
+  note: Module-level limit of 999 variables in db.py, used to size insert batches
+- id: ps025
+  question: Which hard-coded filesystem locations are probed for the GIS extension library on Linux and
+    macOS?
+  type: config
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/utils.py
+    symbol: utils
+  note: Module-level tuple of default mod_spatialite paths in utils.py; find_spatialite loops over it
+- id: ps026
+  question: Why are third-party extensions not picked up when the library runs under the project's own
+    test suite?
+  type: config
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/plugins.py
+    symbol: ensure_plugins_loaded
+  note: Skips loading setuptools entry points if already loaded or if sys._called_from_test is set
+- id: ps027
+  question: what happens when an inner block fails inside an outer block, is only the inner work undone?
+  type: test_bait
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.atomic
+  note: 'Context manager that uses savepoints when already inside a transaction. Siblings: Database.begin,
+    commit, rollback'
+  bait: tests/test_atomic.py::test_nested_atomic_rolls_back_to_savepoint
+- id: ps028
+  question: what happens if I hand the row-fetching helper a statement that returns no rows, like creating
+    a table, does the change stick?
+  type: test_bait
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.query
+  note: query raises ValueError for row-less SQL and rolls the statement back via a savepoint. Not Database.execute
+  bait: tests/test_query.py::test_query_rejects_statements_that_return_no_rows
+- id: ps029
+  question: what happens if I try an insert-or-update on a brand new table without saying which column
+    is the key?
+  type: test_bait
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.insert_all
+  note: The PrimaryKeyRequired check lives in insert_all (upsert and upsert_all delegate to it)
+  bait: tests/test_upsert.py::test_upsert_error_if_no_pk
+- id: ps030
+  question: what happens when I try to copy a table that isn't there?
+  type: test_bait
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.duplicate
+  note: Raises NoTable if the source table does not exist. The duplicate CLI command in sqlite_utils/cli.py
+    merely catches it
+  bait: tests/test_duplicate.py::test_duplicate_fails_if_table_does_not_exist

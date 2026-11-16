@@ -5,3 +5,4 @@ repos:
   - name: qms-repo
     path: 'C:\Users\david.hernandez\source\repos\InteGr8_QMS'
     exclude: []
+  

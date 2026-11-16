@@ -1,0 +1,15 @@
+# Python eval experiment. Use with CODESEARCH_DATA_DIR=data-python CODESEARCH_REGISTRY=repos.python.yaml
+# Only .py files are indexed so the numbers measure the Python chunker, not markdown/yaml fallbacks.
+repos:
+  - name: fastapi-template
+    path: 'C:\Users\david.hernandez\source\repos\SemanticRepoSearch\pyeval-repos\full-stack-fastapi-template\backend'
+    include_extensions: ['.py']
+    exclude: []
+  - name: sqlite-utils
+    path: 'C:\Users\david.hernandez\source\repos\SemanticRepoSearch\pyeval-repos\sqlite-utils'
+    include_extensions: ['.py']
+    exclude: []
+  - name: boltons
+    path: 'C:\Users\david.hernandez\source\repos\SemanticRepoSearch\pyeval-repos\boltons'
+    include_extensions: ['.py']
+    exclude: []
