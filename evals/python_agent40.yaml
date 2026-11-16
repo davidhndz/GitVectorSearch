@@ -1,0 +1,506 @@
+# 40 Python questions for the agent trial, picked by scripts/agent_select.py (stratified by type,
+# chosen by hash of the id). Entries are copies of evals/python_<repo>.yaml.
+- id: pf001
+  question: How does the credential check avoid revealing whether an account exists through response speed
+    when the address is unknown?
+  type: paraphrase
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/crud.py
+    symbol: authenticate
+  note: Runs a dummy hash comparison when no account is found, then verifies and optionally upgrades the
+    stored hash.
+- id: pf002
+  question: Where is the signed, time-limited value built that lets someone prove they own an email address
+    for a number of hours?
+  type: paraphrase
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/utils.py
+    symbol: generate_password_reset_token
+  note: Encodes a JWT with exp/nbf/sub=email using the reset expiry hours from settings.
+- id: pf006
+  question: Where is the check that rejects a request when the bearer credential is malformed or expired,
+    or when the account it names is switched off or missing?
+  type: paraphrase
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/deps.py
+    symbol: get_current_user
+  note: 'Decodes JWT, builds TokenPayload, loads user, raises 403/404/400. Sibling: get_current_active_superuser.'
+- id: pf007
+  question: Which endpoint lets an administrator remove another account after first wiping everything
+    that account owns?
+  type: near_duplicate
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: delete_user
+  note: Deletes the user's Items then the user, by id. NOT delete_user_me (users.py), NOT delete_item
+    (app/api/routes/items.py).
+- id: pf008
+  question: Which listing endpoint shows an ordinary person only the entries they own, while an administrator
+    sees all of them?
+  type: near_duplicate
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/items.py
+    symbol: read_items
+  note: Branches on is_superuser to filter by owner. NOT read_item (single), NOT read_users (users.py).
+- id: pf011
+  question: Which endpoint lets a signed-in person change only their own name or email, and answers with
+    a conflict if that address belongs to someone else?
+  type: near_duplicate
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: update_user_me
+  note: Self-update. NOT update_user (admin by id, same file), NOT update_password_me, NOT crud.update_user.
+- id: pf014
+  question: Which endpoint actually sends the mail containing the reset link, yet gives the same reply
+    whether or not the address is known?
+  type: near_duplicate
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/login.py
+    symbol: recover_password
+  note: NOT recover_password_html_content (preview, 404), NOT reset_password (consumes token) in same
+    file.
+- id: pf015
+  question: where do we send the welcome mail when a new account is made
+  type: vague
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: create_user
+  note: Admin create route sends new-account email if emails enabled. NOT register_user (no mail), NOT
+    private create_user.
+- id: pf019
+  question: who is allowed to look at someone else's profile
+  type: vague
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: read_user_by_id
+  note: 'Returns own record, otherwise requires superuser; 404 for missing. Sibling: read_user_me.'
+- id: pf020
+  question: Where is the web application object created with cross-origin rules, a custom operation naming
+    scheme and an optional error-reporting hook?
+  type: module
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/main.py
+    symbol: main
+  note: 'Module-level code in app/main.py: sentry init, FastAPI(), CORS middleware, include_router.'
+- id: pf025
+  question: What condition must hold for outgoing mail to be considered configured?
+  type: config
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/config.py
+    symbol: Settings.emails_enabled
+  note: 'Computed property: SMTP host and sender address both set.'
+- id: pf028
+  question: What happens when an administrator tries to remove their own account through the self-service
+    endpoint?
+  type: test_bait
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: delete_user_me
+  note: Superusers get 403 from delete_user_me. Sibling delete_user.
+  bait: tests/api/routes/test_users.py::test_delete_user_me_as_superuser
+- id: pf029
+  question: What does the system reply when someone asks for a reset mail for an address that isn't registered?
+  type: test_bait
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/login.py
+    symbol: recover_password
+  note: Same generic message regardless of account existence; no mail sent.
+  bait: tests/api/routes/test_login.py::test_recovery_password_user_not_exits
+- id: ps001
+  question: When a query returns several columns with the same label, how do we make each label different
+    by tacking on a running number?
+  type: paraphrase
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/utils.py
+    symbol: dedupe_keys
+  note: Renames repeated column names by appending _2, _3 and skipping suffixes that collide with other
+    names
+- id: ps002
+  question: How do we turn a dictionary of values into a stable fingerprint string, optionally using only
+    some of its fields?
+  type: paraphrase
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/utils.py
+    symbol: hash_record
+  note: Returns a sha1 hex digest of the JSON-serialised record, or of a chosen subset of keys
+- id: ps004
+  question: How do we compute summary figures for one column, such as how many entries are empty, how
+    many are distinct, and which values occur most and least often?
+  type: paraphrase
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.analyze_column
+  note: Per-column statistics (null/blank/distinct counts, most and least common values). Not cli._analyze
+    (formats and prints), Table.analyze or Database.analyze (run SQL ANALYZE)
+- id: ps009
+  question: Which helper converts a loosely formatted string representing a day into plain year-month-day,
+    discarding any hours and minutes?
+  type: near_duplicate
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/recipes.py
+    symbol: parsedate
+  note: 'Date-only ISO output. Siblings: parsedatetime (keeps time of day), jsonsplit in sqlite_utils/recipes.py'
+- id: ps010
+  question: Which Python method turns off the logging mode where writers append to a side file, going
+    back to the default, and refuses while a transaction is still open?
+  type: near_duplicate
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.disable_wal
+  note: 'Sets journal_mode back to delete. Siblings: Database.enable_wal, Database._ensure_no_open_transaction
+    (sqlite_utils/db.py), disable_wal and enable_wal CLI commands in sqlite_utils/cli.py'
+- id: ps012
+  question: Which method wipes every row when called without any condition, and can optionally refresh
+    planner statistics afterwards?
+  type: near_duplicate
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.delete_where
+  note: 'Deletes rows matching a where clause or all rows, with optional analyze. Siblings: Table.delete
+    (one row by key), Table.drop, Table.insert_all truncate option'
+- id: ps013
+  question: Which method on one table's object marks a single column as pointing at another table, working
+    out the target table and column itself when they are left out?
+  type: near_duplicate
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.add_foreign_key
+  note: 'Per-table, guesses other_table/other_column. Siblings: Database.add_foreign_keys (batch of explicit
+    4-tuples), Database.index_foreign_keys, Table.add_column, add_foreign_key CLI in sqlite_utils/cli.py'
+- id: ps014
+  question: Which method keeps a running tally of rows for just this one table by installing insert and
+    delete triggers on it?
+  type: near_duplicate
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Table.enable_counts
+  note: 'Per-table count cache triggers. Siblings: Database.enable_counts (every table), Table.has_counts_triggers,
+    Database.reset_counts (sqlite_utils/db.py), enable_counts CLI in sqlite_utils/cli.py'
+- id: ps018
+  question: how do we tell which tables are the go-between for two others
+  type: vague
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.m2m_table_candidates
+  note: Finds tables whose foreign keys reference both given tables. Not Table.m2m (which inserts records
+    and links them)
+- id: ps020
+  question: how do we gather the names, versions and extension points of installed add-ons
+  type: vague
+  holdout: true
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/plugins.py
+    symbol: get_plugins
+  note: Builds list of dicts with plugin name, hooks and version. The plugins CLI command (plugins_list
+    in sqlite_utils/cli.py) just prints it
+- id: ps023
+  question: What gets run when the whole package is launched straight from the interpreter as a program?
+  type: module
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/__main__.py
+    symbol: __main__
+  note: The __main__ block that calls the cli group
+- id: ps026
+  question: Why are third-party extensions not picked up when the library runs under the project's own
+    test suite?
+  type: config
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/plugins.py
+    symbol: ensure_plugins_loaded
+  note: Skips loading setuptools entry points if already loaded or if sys._called_from_test is set
+- id: ps027
+  question: what happens when an inner block fails inside an outer block, is only the inner work undone?
+  type: test_bait
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.atomic
+  note: 'Context manager that uses savepoints when already inside a transaction. Siblings: Database.begin,
+    commit, rollback'
+  bait: tests/test_atomic.py::test_nested_atomic_rolls_back_to_savepoint
+- id: ps028
+  question: what happens if I hand the row-fetching helper a statement that returns no rows, like creating
+    a table, does the change stick?
+  type: test_bait
+  holdout: false
+  repo: sqlite-utils
+  contributor: claude-python-blind
+  expected:
+  - repo: sqlite-utils
+    path: sqlite_utils/db.py
+    symbol: Database.query
+  note: query raises ValueError for row-less SQL and rolls the statement back via a savepoint. Not Database.execute
+  bait: tests/test_query.py::test_query_rejects_statements_that_return_no_rows
+- id: pb002
+  question: Join a handful of words into a natural-reading phrase with commas and a linking word before
+    the last one, with an option to drop the comma before it.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: human_readable_list
+  note: Joins items into a readable list phrase with optional serial comma
+- id: pb005
+  question: Sort a collection normally, except that a few chosen values must always come first and a few
+    others must always come last.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: soft_sorted
+  note: Pins first/last elements, sorts the rest
+- id: pb006
+  question: Walk through the lines of a file starting from the end, reading it backwards in blocks so
+    the whole file is never loaded.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/jsonutils.py
+    symbol: reverse_iter_lines
+  note: Block-wise backwards line iterator over a file object
+- id: pb012
+  question: How do I remove a key from the insertion-ordered multi-value dictionary and get back the complete
+    list of values that were stored under it?
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/dictutils.py
+    symbol: OrderedMultiDict.popall
+  - repo: boltons
+    path: boltons/urlutils.py
+    symbol: OrderedMultiDict.popall
+  note: 'Siblings: OrderedMultiDict.pop (returns only the most recent value) and poplast. urlutils holds
+    an identical copy of the class'
+- id: pb013
+  question: Which task-ordering container keeps all pending entries fully ordered by inserting each new
+    one into its correct position in a list?
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/queueutils.py
+    symbol: SortedPriorityQueue
+  note: 'Bisect-insort backed queue; siblings: HeapPriorityQueue (heap backed), BasePriorityQueue in boltons/queueutils.py'
+- id: pb014
+  question: Read an exact number of bytes from a buffered connection, using leftover buffered data first,
+    and fail if the other side hangs up or time runs out before that many arrive.
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/socketutils.py
+    symbol: BufferedSocket.recv_size
+  note: 'Exact-size read; siblings: BufferedSocket.recv (up to size, single read), recv_until (delimiter),
+    recv_close (until closed), peek'
+- id: pb015
+  question: Which function reports the gap between two datetimes as a numeric amount paired with a unit
+    name, so callers can phrase it their own way, instead of a finished English sentence?
+  type: near_duplicate
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/timeutils.py
+    symbol: decimal_relative_time
+  note: Returns (number, unit) tuple; sibling relative_time returns the formatted ago/from now string
+- id: pb018
+  question: get rid of repeats but keep the first of each in original order
+  type: vague
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: unique
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: unique_iter
+  note: Order-preserving dedupe; unique returns list, unique_iter is the generator that does the work
+- id: pb020
+  question: cut long text down to a limit without breaking a word in half and stick a trailer on the end
+  type: vague
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: ellipsize
+  note: Truncates at last space before the limit and appends an ellipsis
+- id: pb023
+  question: Where is the table of English nouns with unusual plural forms, such as ones that become completely
+    different words?
+  type: module
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: strutils
+  note: Module-level irregular singular-to-plural map plus its reverse index
+- id: pb024
+  question: When a buffered network wrapper is created without any limits given, how long does it wait
+    on operations and how much data will it hold before complaining?
+  type: config
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/socketutils.py
+    symbol: socketutils
+  - repo: boltons
+    path: boltons/socketutils.py
+    symbol: BufferedSocket.__init__
+  note: 'Defaults: 10 second timeout (module constant, applied in constructor) and 32 KB max size'
+- id: pb029
+  question: Make sure that adding a one-pass generator of values under a key leaves the ordered multi-value
+    mapping consistent.
+  type: test_bait
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/dictutils.py
+    symbol: OrderedMultiDict.addlist
+  - repo: boltons
+    path: boltons/urlutils.py
+    symbol: OrderedMultiDict.addlist
+  note: Materializes the iterable before traversing it twice; sibling add handles a single value. urlutils
+    holds an identical copy of the class
+  bait: tests/test_dictutils.py::test_addlist_iterator
+- id: pb030
+  question: Does stepping through calendar dates with a step that never moves forward raise an error instead
+    of hanging forever?
+  type: test_bait
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/timeutils.py
+    symbol: daterange
+  note: Generator with guards that raise ValueError for non-advancing steps
+  bait: tests/test_timeutils.py::test_daterange_step_does_not_advance

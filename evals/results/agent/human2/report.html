@@ -1,0 +1,886 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent trial report</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--card:#fafafa;--ok:#1a7f37;--okbg:#dafbe1;--bad:#b42318;--badbg:#ffebe9;--grep:#9a6700;--mcp:#0969da;--code:#f3f3f3}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--mut:#9aa0a6;--line:#2c2f36;--card:#1b1e23;--ok:#56d364;--okbg:#12261a;--bad:#ff7b72;--badbg:#2d1517;--grep:#d4a72c;--mcp:#58a6ff;--code:#22262c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 80px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 10px}
+h4{margin:0 0 8px;font-size:15px}h5{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.sub{color:var(--mut);margin:0 0 16px}.small{color:var(--mut);font-size:13px;margin:6px 0}
+table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum td:first-child{font-weight:600}.b{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.b.ok{background:var(--okbg);color:var(--ok)}.b.bad{background:var(--badbg);color:var(--bad)}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--card)}summary{cursor:pointer;padding:10px 12px;font-weight:600}
+details>.body{padding:0 12px 12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-top:3px solid var(--line);border-radius:6px;padding:12px;background:var(--bg);min-width:0}
+.card.grep{border-top-color:var(--grep)}.card.mcp{border-top-color:var(--mcp)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.m{padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.mv{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.ml{font-size:11px;color:var(--mut)}
+pre.resp{white-space:pre-wrap;word-wrap:break-word;background:var(--code);padding:10px;border-radius:6px;font:13px/1.45 ui-monospace,Consolas,monospace;margin:0}
+code{background:var(--code);padding:0 4px;border-radius:3px;font-size:12px;word-break:break-all}
+.cites{margin:0;padding-left:18px}.t{font-size:12px}.in{word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.q{font-weight:600}.ov td{font-size:13px}.win{font-weight:700}.note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px}
+a{color:var(--mcp)}
+</style></head><body><main>
+<h1>Grep vs code-search: per-query report</h1>
+
+<p class="sub">Run <b>human2</b> · 19 questions · 38 runs (38 valid) · model sonnet through headless Claude Code · estimated total cost $2.91</p>
+<p>Grep + read (built-in tools): <b>16/19</b> correct · Code-search (MCP tools): <b>18/19</b> correct. Both arms correct on 16 questions.</p>
+
+<h2>Averages</h2>
+<p class="small">Questions both arms answered correctly (16), mean per run. Lower is better.</p>
+<table class="sum"><tr><th></th><th class="num">Grep + read</th><th class="num">Code-search</th><th class="num">MCP / grep</th></tr><tr><td>Context tokens read (summed over turns)</td><td class='num'>45,856</td><td class='num'>42,109</td><td class='num'>0.92×</td></tr><tr><td>Fresh input tokens (uncached)</td><td class='num'>8,039</td><td class='num'>8,890</td><td class='num'>1.11×</td></tr><tr><td>Output tokens</td><td class='num'>1,106</td><td class='num'>912</td><td class='num'>0.82×</td></tr><tr><td>Estimated cost</td><td class='num'>$0.076</td><td class='num'>$0.077</td><td class='num'>1.01×</td></tr><tr><td>Tool calls</td><td class='num'>4.6</td><td class='num'>3.1</td><td class='num'>0.68×</td></tr><tr><td>Turns</td><td class='num'>4.2</td><td class='num'>4.1</td><td class='num'>0.97×</td></tr><tr><td>Answer time (question sent → answer)</td><td class='num'>20.4s</td><td class='num'>17.6s</td><td class='num'>0.86×</td></tr><tr><td>Wall time incl. start-up</td><td class='num'>20.5s</td><td class='num'>23.6s</td><td class='num'>1.15×</td></tr></table>
+<p class="small">All valid runs (38):</p>
+<table class="sum"><tr><th></th><th class="num">Grep + read</th><th class="num">Code-search</th><th class="num">MCP / grep</th></tr><tr><td>Context tokens read (summed over turns)</td><td class='num'>47,527</td><td class='num'>42,019</td><td class='num'>0.88×</td></tr><tr><td>Fresh input tokens (uncached)</td><td class='num'>7,664</td><td class='num'>9,094</td><td class='num'>1.19×</td></tr><tr><td>Output tokens</td><td class='num'>1,147</td><td class='num'>924</td><td class='num'>0.81×</td></tr><tr><td>Estimated cost</td><td class='num'>$0.075</td><td class='num'>$0.078</td><td class='num'>1.04×</td></tr><tr><td>Tool calls</td><td class='num'>4.6</td><td class='num'>3.2</td><td class='num'>0.69×</td></tr><tr><td>Turns</td><td class='num'>4.4</td><td class='num'>4.1</td><td class='num'>0.92×</td></tr><tr><td>Answer time (question sent → answer)</td><td class='num'>21.1s</td><td class='num'>17.8s</td><td class='num'>0.84×</td></tr><tr><td>Wall time incl. start-up</td><td class='num'>21.1s</td><td class='num'>23.9s</td><td class='num'>1.13×</td></tr></table>
+
+<h2>Every question</h2>
+<table class="ov"><tr><th>id</th><th>question</th><th colspan=4>Grep + read</th><th colspan=4>Code-search</th></tr>
+<tr><th></th><th></th><th></th><th class="num">time</th><th class="num">ctx tokens</th><th class="num">cost</th><th></th><th class="num">time</th><th class="num">ctx tokens</th><th class="num">cost</th></tr>
+<tr><td><a href='#c001'>c001</a></td><td class='q'>where do we send information to promanage and how is it tracked?</td><td><span class="b ok">✓</span></td><td class='num'>17.2s</td><td class='num'>39,166</td><td class='num'>$0.109</td><td><span class="b ok">✓</span></td><td class='num'>22.1s</td><td class='num'>50,186</td><td class='num'>$0.090</td></tr><tr><td><a href='#c002'>c002</a></td><td class='q'>how do we get the status of a sync from promanage</td><td><span class="b ok">✓</span></td><td class='num'>18.6s</td><td class='num'>48,705</td><td class='num'>$0.082</td><td><span class="b ok">✓</span></td><td class='num'>18.3s</td><td class='num'>39,499</td><td class='num'>$0.075</td></tr><tr><td><a href='#c003'>c003</a></td><td class='q'>where do have to contract for how to interact with the azure repo?</td><td><span class="b ok">✓</span></td><td class='num'>13.7s</td><td class='num'>28,744</td><td class='num'>$0.046</td><td><span class="b ok">✓</span></td><td class='num'>10.2s</td><td class='num'>26,432</td><td class='num'>$0.053</td></tr><tr><td><a href='#c004'>c004</a></td><td class='q'>how are items formated before we send them to Promanage?</td><td><span class="b ok">✓</span></td><td class='num'>19.5s</td><td class='num'>51,823</td><td class='num'>$0.066</td><td><span class="b ok">✓</span></td><td class='num'>12.9s</td><td class='num'>38,048</td><td class='num'>$0.060</td></tr><tr><td><a href='#c005'>c005</a></td><td class='q'>how are jobs manipulated before we send them from csi to promanage?</td><td><span class="b ok">✓</span></td><td class='num'>29.1s</td><td class='num'>76,568</td><td class='num'>$0.122</td><td><span class="b ok">✓</span></td><td class='num'>16.1s</td><td class='num'>39,272</td><td class='num'>$0.071</td></tr><tr><td><a href='#c006'>c006</a></td><td class='q'>how do we insert logs into azure sql?</td><td><span class="b ok">✓</span></td><td class='num'>24.6s</td><td class='num'>59,074</td><td class='num'>$0.072</td><td><span class="b ok">✓</span></td><td class='num'>16.8s</td><td class='num'>40,371</td><td class='num'>$0.074</td></tr><tr><td><a href='#c007'>c007</a></td><td class='q'>how are the logs in the azure sql table updated?</td><td><span class="b bad">✗</span></td><td class='num'>20.4s</td><td class='num'>39,275</td><td class='num'>$0.059</td><td><span class="b ok">✓</span></td><td class='num'>18.0s</td><td class='num'>40,191</td><td class='num'>$0.075</td></tr><tr><td><a href='#c008'>c008</a></td><td class='q'>how do we retreive the station mappings?</td><td><span class="b ok">✓</span></td><td class='num'>27.1s</td><td class='num'>60,906</td><td class='num'>$0.080</td><td><span class="b ok">✓</span></td><td class='num'>14.4s</td><td class='num'>38,877</td><td class='num'>$0.067</td></tr><tr><td><a href='#c009'>c009</a></td><td class='q'>how do we get the operations for a job from csi?</td><td><span class="b ok">✓</span></td><td class='num'>17.1s</td><td class='num'>38,768</td><td class='num'>$0.053</td><td><span class="b ok">✓</span></td><td class='num'>12.8s</td><td class='num'>30,588</td><td class='num'>$0.063</td></tr><tr><td><a href='#c010'>c010</a></td><td class='q'>where do we process items?</td><td><span class="b ok">✓</span></td><td class='num'>13.9s</td><td class='num'>26,818</td><td class='num'>$0.039</td><td><span class="b ok">✓</span></td><td class='num'>15.1s</td><td class='num'>26,349</td><td class='num'>$0.056</td></tr><tr><td><a href='#c011'>c011</a></td><td class='q'>where do we process jobs in the pipeline?</td><td><span class="b ok">✓</span></td><td class='num'>19.2s</td><td class='num'>53,388</td><td class='num'>$0.069</td><td><span class="b ok">✓</span></td><td class='num'>12.9s</td><td class='num'>26,566</td><td class='num'>$0.056</td></tr><tr><td><a href='#c012'>c012</a></td><td class='q'>Do account and part tasks run parallel?</td><td><span class="b ok">✓</span></td><td class='num'>43.3s</td><td class='num'>73,355</td><td class='num'>$0.134</td><td><span class="b ok">✓</span></td><td class='num'>25.8s</td><td class='num'>56,705</td><td class='num'>$0.099</td></tr><tr><td><a href='#c013'>c013</a></td><td class='q'>How does QMS determine how far back to retrieve updated records from CSI?</td><td><span class="b ok">✓</span></td><td class='num'>14.2s</td><td class='num'>34,137</td><td class='num'>$0.082</td><td><span class="b ok">✓</span></td><td class='num'>19.4s</td><td class='num'>40,811</td><td class='num'>$0.080</td></tr><tr><td><a href='#c014'>c014</a></td><td class='q'>Where does QMS track the status and results of bulk upsert jobs?</td><td><span class="b ok">✓</span></td><td class='num'>17.1s</td><td class='num'>52,751</td><td class='num'>$0.105</td><td><span class="b ok">✓</span></td><td class='num'>27.1s</td><td class='num'>83,808</td><td class='num'>$0.146</td></tr><tr><td><a href='#c015'>c015</a></td><td class='q'>How does QMS trigger a bulk upsert manually instead of waiting for the timer?</td><td><span class="b ok">✓</span></td><td class='num'>13.0s</td><td class='num'>30,600</td><td class='num'>$0.057</td><td><span class="b ok">✓</span></td><td class='num'>18.3s</td><td class='num'>41,938</td><td class='num'>$0.085</td></tr><tr><td><a href='#c016'>c016</a></td><td class='q'>How does QMS prevent duplicate Part Families from being sent to CQ?</td><td><span class="b ok">✓</span></td><td class='num'>25.3s</td><td class='num'>27,740</td><td class='num'>$0.042</td><td><span class="b ok">✓</span></td><td class='num'>20.4s</td><td class='num'>38,258</td><td class='num'>$0.063</td></tr><tr><td><a href='#c017'>c017</a></td><td class='q'>How does QMS ensure Part Families are uploaded before their corresponding Parts?</td><td><span class="b ok">✓</span></td><td class='num'>14.2s</td><td class='num'>31,151</td><td class='num'>$0.060</td><td><span class="b ok">✓</span></td><td class='num'>19.0s</td><td class='num'>56,034</td><td class='num'>$0.093</td></tr><tr><td><a href='#c018'>c018</a></td><td class='q'>How does QMS track the number of records attempted versus successfully processed?</td><td><span class="b bad">✗</span></td><td class='num'>29.4s</td><td class='num'>70,879</td><td class='num'>$0.084</td><td><span class="b ok">✓</span></td><td class='num'>22.7s</td><td class='num'>44,809</td><td class='num'>$0.107</td></tr><tr><td><a href='#c019'>c019</a></td><td class='q'>How does QMS associate a Part with its corresponding Part Family?</td><td><span class="b bad">✗</span></td><td class='num'>24.6s</td><td class='num'>59,174</td><td class='num'>$0.066</td><td><span class="b bad">✗</span></td><td class='num'>16.3s</td><td class='num'>39,624</td><td class='num'>$0.074</td></tr></table>
+
+<h2>Detail per question</h2>
+<p class="small">Open a question to see each arm's full response, citations, token breakdown and every tool call.</p>
+<details id='c001'><summary>c001 — where do we send information to promanage and how is it tracked?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo ProManageIntegrationClient.SendAndTrack · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">17.2s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.109</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">39,166</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,089</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 4</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.8s, call 3</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 14,222 · cache read 24,939 · total 40,255 · tool results ≈ 8,655 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Part/item and job/order data (built by `ItemJsonBuilder`/`JobJsonBuilder` from Syteline/Azure data) is POSTed to ProManage&#x27;s part-list and order-list endpoints via `ProManageIntegrationClient.SendAndTrack`, which builds the URL from `ProManageOptions.BaseUrl/FirmName/endpoint` and attaches the bearer token. The returned `QueueID` is then polled asynchronously via `ProManageIntegrationClient.GetStatusAsync` (hitting `StatusUri?...=queueId`) to see insert/update/unchanged/problem/error counts. `BulkUpsertPipelineService` orchestrates both sends and persists the run&#x27;s RunId, QueueID, step, status, and counts to Azure SQL via `_azureRepo.InsertLogAsync` for tracking.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Clients/ProManageIntegrationClient.cs&quot;, &quot;symbol&quot;: &quot;ProManageIntegrationClient.SendAndTrack&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Clients/ProManageIntegrationClient.cs&quot;, &quot;symbol&quot;: &quot;ProManageIntegrationClient.GetStatusAsync&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.ProcessItems&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Clients/ProManageIntegrationClient.cs</code> <b>ProManageIntegrationClient.SendAndTrack</b></li><li><code>mes-repo/MES Post/Clients/ProManageIntegrationClient.cs</code> <b>ProManageIntegrationClient.GetStatusAsync</b></li><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.ProcessItems</b></li></ul>
+  <p class="small">Expected: mes-repo ProManageIntegrationClient.SendAndTrack</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;promanage&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>4.8s</td><td class='num'>0.2s</td><td class='num'>725</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;promanage&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.7s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>3</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Clients\ProManageIntegrationClient.cs</td><td class='num'>8.8s</td><td class='num'>0.0s</td><td class='num'>4,263</td></tr><tr><td>4</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Service\BulkUpsertPipelineService.cs</td><td class='num'>9.3s</td><td class='num'>0.0s</td><td class='num'>3,663</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,413</td><td class='num'>6</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>10,266</td><td class='num'>2</td><td>Read, Read</td></tr><tr><td>3</td><td class='num'>20,487</td><td class='num'>2</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">22.1s</div><div class="ml">answer time · startup 6.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.090</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">50,186</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,347</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">5 / 5</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">10.8s, call 4</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 9 · cache written 9,650 · cache read 40,527 · total 51,533 · tool results ≈ 4,483 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">We submit items/jobs to ProManage over HTTPS via `ProManageIntegrationClient.SendAndTrack` (MES Post/Clients/ProManageIntegrationClient.cs:47-186), which POSTs the Syteline data as JSON to a configured ProManage endpoint (PartListUri/OrderListUri, built from `ProManageOptions`) and parses the response into a `ProManageJobResponse` containing a `QueueID`. That queue ID is persisted and later polled by `GetStatusAsync` (same file, lines 191-261) — invoked from the `CheckStatus` Azure Function (MES Post/Functions/CheckStatus.cs) — which queries ProManage&#x27;s status endpoint and writes the result back to Azure SQL via `IAzureRepository`, while every step is logged with structured fields (RunId, RecordType, QueueID, etc.) for traceability.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Clients/ProManageIntegrationClient.cs&quot;, &quot;symbol&quot;: &quot;ProManageIntegrationClient.SendAndTrack&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Clients/ProManageIntegrationClient.cs&quot;, &quot;symbol&quot;: &quot;ProManageIntegrationClient.GetStatusAsync&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Functions/CheckStatus.cs&quot;, &quot;symbol&quot;: &quot;StatusCheck&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Clients/ProManageIntegrationClient.cs</code> <b>ProManageIntegrationClient.SendAndTrack</b></li><li><code>mes-repo/MES Post/Clients/ProManageIntegrationClient.cs</code> <b>ProManageIntegrationClient.GetStatusAsync</b></li><li><code>mes-repo/MES Post/Functions/CheckStatus.cs</code> <b>StatusCheck</b></li></ul>
+  <p class="small">Expected: mes-repo ProManageIntegrationClient.SendAndTrack</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>3.0s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;send information to ProManage and how is it tracked&quot; + 89 alternatives, 79 identifiers</td><td class='num'>5.8s</td><td class='num'>0.0s</td><td class='num'>149</td></tr><tr><td>3</td><td>search_code</td><td class='in'>&quot;send information to ProManage and how is it tracked&quot; + 89 alternatives, 79 identifiers [repo=mes-repo]</td><td class='num'>6.8s</td><td class='num'>0.0s</td><td class='num'>149</td></tr><tr><td>4</td><td>search_code</td><td class='in'>&quot;send information to ProManage and how is it tracked&quot; + 4 alternatives, 5 identifiers</td><td class='num'>9.3s</td><td class='num'>1.6s</td><td class='num'>2,265</td></tr><tr><td>5</td><td>read_code</td><td class='in'>mes-repo/MES Post/Clients/ProManageIntegrationClient.cs:47-186</td><td class='num'>14.1s</td><td class='num'>0.1s</td><td class='num'>1,800</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,318</td><td class='num'>8</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,640</td><td class='num'>30</td><td>search_code, search_code</td></tr><tr><td>3</td><td class='num'>8,507</td><td class='num'>2</td><td>search_code</td></tr><tr><td>4</td><td class='num'>12,059</td><td class='num'>4</td><td>read_code</td></tr><tr><td>5</td><td class='num'>14,662</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c002'><summary>c002 — how do we get the status of a sync from promanage</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo ProManageIntegrationClient.GetStatusAsync · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">18.6s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.082</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">48,705</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,130</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 4</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.2s, call 3</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 8,894 · cache read 39,804 · total 49,835 · tool results ≈ 4,653 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">The `StatusCheck.ProcessStatusChecks` method (in `MES Post/Functions/CheckStatus.cs`) does this — it pulls active MES runs from Azure SQL, then calls `IProManageIntegrationClient.GetStatusAsync` for each run to query ProManage, derives a status (`InProgress`/`Completed`/`PartiallyCompleted`/`Failed`) from the response fields (`tEnd`, `Error`, `Problem`, insert/update/no-change counts), and persists it via `IAzureRepository.UpdateMesStatusAsync`. It&#x27;s exposed via both an HTTP trigger (`GET/POST v1/status-check`) and a timer trigger. The actual HTTP call to ProManage&#x27;s status endpoint lives in `ProManageIntegrationClient.GetStatusAsync` (MES Post/Clients/ProManageIntegrationClient.cs:192).
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Functions/CheckStatus.cs&quot;, &quot;symbol&quot;: &quot;StatusCheck.ProcessStatusChecks&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Clients/ProManageIntegrationClient.cs&quot;, &quot;symbol&quot;: &quot;ProManageIntegrationClient.GetStatusAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Functions/CheckStatus.cs</code> <b>StatusCheck.ProcessStatusChecks</b></li><li><code>mes-repo/MES Post/Clients/ProManageIntegrationClient.cs</code> <b>ProManageIntegrationClient.GetStatusAsync</b></li></ul>
+  <p class="small">Expected: mes-repo ProManageIntegrationClient.GetStatusAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;ProManage&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>5.0s</td><td class='num'>0.2s</td><td class='num'>725</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;ProManage&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.8s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>3</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Functions\CheckStatus.cs</td><td class='num'>8.2s</td><td class='num'>0.0s</td><td class='num'>3,907</td></tr><tr><td>4</td><td>Grep</td><td class='in'>&quot;GetStatusAsync&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Clients\ProManageIntegrationClient.cs</td><td class='num'>12.0s</td><td class='num'>0.2s</td><td class='num'>18</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,411</td><td class='num'>2</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>10,273</td><td class='num'>1</td><td>Read</td></tr><tr><td>3</td><td class='num'>14,862</td><td class='num'>4</td><td>Grep</td></tr><tr><td>4</td><td class='num'>15,159</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">18.3s</div><div class="ml">answer time · startup 5.3s excluded</div></div>
+    <div class="m"><div class="mv">$0.075</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">39,499</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,121</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">7.9s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 8,158 · cache read 31,334 · total 40,620 · tool results ≈ 3,833 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">In `mes-repo`, the `StatusCheck` Azure Function (`MES Post/Functions/CheckStatus.cs`) handles this: `ProcessStatusChecks` pulls active MES runs from `IAzureRepository.GetActiveJobsAsync`, then calls `IProManageIntegrationClient.GetStatusAsync(token, queueId, runId, ct)` for each run to query ProManage&#x27;s Doruk status-check API. The client implementation `ProManageIntegrationClient.GetStatusAsync` (`MES Post/Clients/ProManageIntegrationClient.cs:191-261`) hits ProManage&#x27;s `StatusUri` endpoint and returns a `DorukStatusResponse` (QueueID, Insert/Update/NoChange counts, Status code, tEnd, Error/Problem), which `ProcessStatusChecks` then maps to &quot;InProgress&quot;/&quot;Completed&quot;/&quot;PartiallyCompleted&quot;/&quot;Failed&quot; and persists via the repository. There&#x27;s also an HTTP-triggered entry point `StatusCheckHttp` (`v1/status-check`) to run this on demand.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Functions/CheckStatus.cs&quot;, &quot;symbol&quot;: &quot;StatusCheck.ProcessStatusChecks&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Clients/ProManageIntegrationClient.cs&quot;, &quot;symbol&quot;: &quot;ProManageIntegrationClient.GetStatusAsync&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Domain/Models.cs&quot;, &quot;symbol&quot;: &quot;DorukStatusResponse&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Functions/CheckStatus.cs</code> <b>StatusCheck.ProcessStatusChecks</b></li><li><code>mes-repo/MES Post/Clients/ProManageIntegrationClient.cs</code> <b>ProManageIntegrationClient.GetStatusAsync</b></li><li><code>mes-repo/MES Post/Domain/Models.cs</code> <b>DorukStatusResponse</b></li></ul>
+  <p class="small">Expected: mes-repo ProManageIntegrationClient.GetStatusAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.3s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;get status of sync from promanage&quot; + 4 alternatives, 5 identifiers, hypothetical_code</td><td class='num'>5.9s</td><td class='num'>2.0s</td><td class='num'>2,360</td></tr><tr><td>3</td><td>read_code</td><td class='in'>mes-repo/MES Post/Functions/CheckStatus.cs:87-180</td><td class='num'>10.6s</td><td class='num'>0.1s</td><td class='num'>1,353</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,317</td><td class='num'>7</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,643</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,369</td><td class='num'>2</td><td>read_code</td></tr><tr><td>4</td><td class='num'>13,170</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c003'><summary>c003 — where do have to contract for how to interact with the azure repo?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo MES Post/Contracts/IAzureRepository.cs · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">13.7s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.046</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">28,744</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">760</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">5.3s, call 1</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 4,641 · cache read 24,098 · total 29,504 · tool results ≈ 1,291 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">&quot;Azure Repo&quot; here refers to the Azure SQL repository (not Azure DevOps). The contract is `IAzureRepository` in each repo&#x27;s `Contracts/IAzureRepository.cs`, implemented by `Repository/AzureRepository.cs`. It defines the methods for interacting with the Azure SQL store: `GetActiveJobsAsync`, `UpdateMesStatusAsync`, `GetStationsAsync`, and `InsertLogAsync`.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Contracts/IAzureRepository.cs&quot;, &quot;symbol&quot;: &quot;IAzureRepository&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Contracts/IAzureRepository.cs&quot;, &quot;symbol&quot;: &quot;IAzureRepository&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Contracts/IAzureRepository.cs</code> <b>IAzureRepository</b></li><li><code>qms-repo/qms-api-functions/Contracts/IAzureRepository.cs</code> <b>IAzureRepository</b></li></ul>
+  <p class="small">Expected: mes-repo MES Post/Contracts/IAzureRepository.cs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;AzureRepo|AzureDevOps|IAzureRepo&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>5.1s</td><td class='num'>0.2s</td><td class='num'>187</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;AzureRepo|AzureDevOps|IAzureRepo&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.8s</td><td class='num'>0.2s</td><td class='num'>113</td></tr><tr><td>3</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Contracts\IAzureRepository.cs</td><td class='num'>8.8s</td><td class='num'>0.0s</td><td class='num'>991</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,413</td><td class='num'>7</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>9,425</td><td class='num'>2</td><td>Read</td></tr><tr><td>3</td><td class='num'>10,906</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">10.2s</div><div class="ml">answer time · startup 5.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.053</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">26,432</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">561</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 2</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">5.4s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 6,447 · cache read 19,980 · total 26,993 · tool results ≈ 2,558 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">There are two separate `IAzureRepository` contracts, one per repo: `mes-repo/MES Post/Contracts/IAzureRepository.cs`, which defines the data-access contract for MES&#x27;s Azure SQL store (active runs, status updates, station mappings, integration logging), and `qms-repo/qms-api-functions/Contracts/IAzureRepository.cs`, which defines the contract for persisting pipeline execution logs to Azure storage in QMS. Both are implemented by a concrete `AzureRepository` class in the corresponding `Repository/AzureRepository.cs` file.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Contracts/IAzureRepository.cs&quot;, &quot;symbol&quot;: &quot;IAzureRepository&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Contracts/IAzureRepository.cs&quot;, &quot;symbol&quot;: &quot;IAzureRepository&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Contracts/IAzureRepository.cs</code> <b>IAzureRepository</b></li><li><code>qms-repo/qms-api-functions/Contracts/IAzureRepository.cs</code> <b>IAzureRepository</b></li></ul>
+  <p class="small">Expected: mes-repo MES Post/Contracts/IAzureRepository.cs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.2s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;interface contract for interacting with Azure repository&quot; + 3 alternatives, 3 identifiers</td><td class='num'>4.7s</td><td class='num'>0.7s</td><td class='num'>2,438</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,323</td><td class='num'>5</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,650</td><td class='num'>27</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,459</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c004'><summary>c004 — how are items formated before we send them to Promanage?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo MES Post/JsonMapper/ItemJsonBuilder.cs · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">19.5s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.066</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">51,823</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,100</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">5 / 6</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">11.8s, call 4</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 9 · cache written 5,887 · cache read 45,927 · total 52,923 · tool results ≈ 1,790 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Items are converted from Syteline&#x27;s `Item` domain object into an anonymous payload with three fields: `CODE` (the item ID), `S1` (the trimmed description), and `STATUS` (mapped to `1` if the Syteline status is `&quot;A&quot;` or `&quot;S&quot;`, otherwise `0`). This mapping happens in `ItemJsonBuilder.BuildItems`, which produces a `List&lt;object&gt;` sent to the ProManage part-upsert endpoint.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/JsonMapper/ItemJsonBuilder.cs&quot;, &quot;symbol&quot;: &quot;ItemJsonBuilder.BuildItems&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/JsonMapper/ItemJsonBuilder.cs</code> <b>ItemJsonBuilder.BuildItems</b></li></ul>
+  <p class="small">Expected: mes-repo MES Post/JsonMapper/ItemJsonBuilder.cs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;Promanage&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>4.8s</td><td class='num'>0.2s</td><td class='num'>29</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;Promanage&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.6s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>3</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Program.cs</td><td class='num'>7.6s</td><td class='num'>0.0s</td><td class='num'>1,315</td></tr><tr><td>4</td><td>Glob</td><td class='in'>**/*Item*.cs in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post</td><td class='num'>11.5s</td><td class='num'>0.3s</td><td class='num'>103</td></tr><tr><td>5</td><td>Grep</td><td class='in'>&quot;class.*Item&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post</td><td class='num'>12.4s</td><td class='num'>0.2s</td><td class='num'>107</td></tr><tr><td>6</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\JsonMapper\ItemJsonBuilder.cs</td><td class='num'>14.8s</td><td class='num'>0.0s</td><td class='num'>233</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,410</td><td class='num'>8</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>8,877</td><td class='num'>14</td><td>Read</td></tr><tr><td>3</td><td class='num'>10,767</td><td class='num'>2</td><td>Glob, Grep</td></tr><tr><td>4</td><td class='num'>11,617</td><td class='num'>9</td><td>Read</td></tr><tr><td>5</td><td class='num'>12,152</td><td class='num'>8</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">12.9s</div><div class="ml">answer time · startup 5.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.060</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">38,048</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">612</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">5.5s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 6,851 · cache read 31,190 · total 38,660 · tool results ≈ 2,717 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">In `mes-repo`, `ItemJsonBuilder.BuildItems` maps each Syteline `Item` into the JSON payload ProManage&#x27;s part-upsert endpoint expects: `CODE` = item ID, `S1` = trimmed description, and `STATUS` = `1` if status is `&quot;A&quot;` (active) else `0`. This is called from `BulkUpsertPipelineService.ProcessItems`, which fetches changed items and submits the resulting payload via `ProManageIntegrationClient.SendAndTrack`.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/JsonMapper/ItemJsonBuilder.cs&quot;, &quot;symbol&quot;: &quot;ItemJsonBuilder.BuildItems&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/JsonMapper/ItemJsonBuilder.cs</code> <b>ItemJsonBuilder.BuildItems</b></li></ul>
+  <p class="small">Expected: mes-repo MES Post/JsonMapper/ItemJsonBuilder.cs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.2s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;format items before sending to Promanage&quot; + 3 alternatives, 4 identifiers</td><td class='num'>4.8s</td><td class='num'>0.7s</td><td class='num'>2,295</td></tr><tr><td>3</td><td>read_code</td><td class='in'>mes-repo/MES Post/JsonMapper/ItemJsonBuilder.cs:1-</td><td class='num'>7.8s</td><td class='num'>0.1s</td><td class='num'>302</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,322</td><td class='num'>7</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,639</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,224</td><td class='num'>3</td><td>read_code</td></tr><tr><td>4</td><td class='num'>11,863</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c005'><summary>c005 — how are jobs manipulated before we send them from csi to promanage?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo JobJsonBuilder.BuildJobs · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">29.1s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.122</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">76,568</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,947</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">6 / 7</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.1s, call 3</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 11 · cache written 12,240 · cache read 64,317 · total 78,515 · tool results ≈ 6,191 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">`BulkUpsertPipelineService.ProcessJobs` pulls jobs/operations from CSI (Syteline) via `SytelineRepository` and station mappings from Azure SQL, then calls `JobJsonBuilder.BuildJobs`, which is the real transformation step. It joins each job to its operations (matched by job id) and each operation to its MES station (matched by op number + work center), producing one `JobDto` per job/operation/station combo with `OrderNo` set to `&quot;{job.Id}.{stationCode}&quot;`, `MachineCode`/`Department` pulled from the station/operation, and a hardcoded `Status: 1`; jobs or ops with no matching operation/station are silently dropped. These `JobDto`s are then sent to ProManage&#x27;s order-upsert endpoint via `ProManageIntegrationClient.SendAndTrack`.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/JsonMapper/JobJsonBuilder.cs&quot;, &quot;symbol&quot;: &quot;JobJsonBuilder.BuildJobs&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.ProcessJobs&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/SytelineRepository.cs&quot;, &quot;symbol&quot;: &quot;SytelineRepository&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/JsonMapper/JobJsonBuilder.cs</code> <b>JobJsonBuilder.BuildJobs</b></li><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.ProcessJobs</b></li><li><code>mes-repo/MES Post/Repository/SytelineRepository.cs</code> <b>SytelineRepository</b></li></ul>
+  <p class="small">Expected: mes-repo JobJsonBuilder.BuildJobs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;ProManage&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>4.5s</td><td class='num'>0.2s</td><td class='num'>725</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;ProManage&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.2s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>3</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\JsonMapper\JobJsonBuilder.cs</td><td class='num'>8.0s</td><td class='num'>0.0s</td><td class='num'>1,086</td></tr><tr><td>4</td><td>Grep</td><td class='in'>&quot;CSI&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post</td><td class='num'>9.0s</td><td class='num'>0.2s</td><td class='num'>197</td></tr><tr><td>5</td><td>Grep</td><td class='in'>&quot;CSI&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\SytelineRepository.cs</td><td class='num'>14.1s</td><td class='num'>0.2s</td><td class='num'>35</td></tr><tr><td>6</td><td>Grep</td><td class='in'>&quot;csi&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\SytelineRepository.cs</td><td class='num'>17.7s</td><td class='num'>0.2s</td><td class='num'>481</td></tr><tr><td>7</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Service\BulkUpsertPipelineService.cs</td><td class='num'>21.9s</td><td class='num'>0.0s</td><td class='num'>3,663</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,419</td><td class='num'>2</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>10,253</td><td class='num'>2</td><td>Read, Grep</td></tr><tr><td>3</td><td class='num'>12,522</td><td class='num'>2</td><td>Grep</td></tr><tr><td>4</td><td class='num'>12,995</td><td class='num'>3</td><td>Grep</td></tr><tr><td>5</td><td class='num'>13,874</td><td class='num'>7</td><td>Read</td></tr><tr><td>6</td><td class='num'>18,505</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">16.1s</div><div class="ml">answer time · startup 5.8s excluded</div></div>
+    <div class="m"><div class="mv">$0.071</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">39,272</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">912</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.5s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 8,069 · cache read 31,196 · total 40,184 · tool results ≈ 3,620 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">`JobJsonBuilder.BuildJobs` (mes-repo) joins Syteline jobs to their operations and then to MES station mappings (matched by op number + work center), producing one `JobDto` per job/operation/station combo — jobs with no matching operation, or operations with no matching station, are dropped. For each surviving combo it builds the ProManage order-upsert payload: `OrderNo` becomes `&quot;{job.Id}.{stationCode}&quot;`, `MachineCode` is set from the resolved station code, `Status` is hardcoded to `1`, and fields like Part/Quantity/UnitOfMeasurement/StartDate/Department are copied over from the job/operation. This builder is invoked from `BulkUpsertPipelineService.ProcessJobs`, which fetches the jobs/operations/stations from Syteline, runs them through `JobJsonBuilder.BuildJobs`, and submits the resulting payload to ProManage.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/JsonMapper/JobJsonBuilder.cs&quot;, &quot;symbol&quot;: &quot;JobJsonBuilder.BuildJobs&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.ProcessJobs&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/JsonMapper/JobJsonBuilder.cs</code> <b>JobJsonBuilder.BuildJobs</b></li><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.ProcessJobs</b></li></ul>
+  <p class="small">Expected: mes-repo JobJsonBuilder.BuildJobs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.2s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;manipulate jobs before sending from CSI to ProManage&quot; + 3 alternatives, 6 identifiers, hypothetical_code</td><td class='num'>5.4s</td><td class='num'>1.1s</td><td class='num'>2,231</td></tr><tr><td>3</td><td>read_code</td><td class='in'>mes-repo/MES Post/JsonMapper/JobJsonBuilder.cs:1-</td><td class='num'>8.8s</td><td class='num'>0.1s</td><td class='num'>1,268</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,318</td><td class='num'>2</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,632</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,241</td><td class='num'>2</td><td>read_code</td></tr><tr><td>4</td><td class='num'>13,081</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c006'><summary>c006 — how do we insert logs into azure sql?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo AzureRepository.InsertLogAsync · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">24.6s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.072</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">59,074</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,570</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">6 / 7</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">16.2s, call 6</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 11 · cache written 5,306 · cache read 53,757 · total 60,644 · tool results ≈ 1,157 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Logs are inserted via `AzureRepository.InsertLogAsync(...)`, which opens a `SqlConnection` to Azure SQL and executes the `dbo.MES_Insert_Log` stored procedure (parameters for run id, record type, status, counts, error description, etc.) with `CommandType.StoredProcedure`. The QMS repo has an equivalent `AzureRepository` class with its own insert-log stored-procedure call following the same pattern. Both are called from the pipeline/service layer after each MES/QMS run to persist run status and error info.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.InsertLogAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.InsertLogAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Repository/AzureRepository.cs</code> <b>AzureRepository.InsertLogAsync</b></li><li><code>qms-repo/qms-api-functions/Repository/AzureRepository.cs</code> <b>AzureRepository.InsertLogAsync</b></li></ul>
+  <p class="small">Expected: mes-repo AzureRepository.InsertLogAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;INSERT INTO.*[Ll]og&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>5.2s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;INSERT INTO.*[Ll]og&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>6.0s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;class.*Logger|LogRepository|InsertLog|AddLog|WriteLog&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>9.2s</td><td class='num'>0.2s</td><td class='num'>123</td></tr><tr><td>4</td><td>Grep</td><td class='in'>&quot;class.*Logger|LogRepository|InsertLog|AddLog|WriteLog&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>9.9s</td><td class='num'>0.2s</td><td class='num'>113</td></tr><tr><td>5</td><td>Grep</td><td class='in'>&quot;Logger|InsertLog|AddLog|WriteLog|LogEntry&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\AzureRepository.cs</td><td class='num'>13.4s</td><td class='num'>0.2s</td><td class='num'>34</td></tr><tr><td>6</td><td>Grep</td><td class='in'>&quot;Logger|InsertLog|AddLog|WriteLog|LogEntry&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\AzureRepository.cs</td><td class='num'>16.1s</td><td class='num'>0.2s</td><td class='num'>68</td></tr><tr><td>7</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\AzureRepository.cs offset=170 limit=70</td><td class='num'>18.4s</td><td class='num'>0.0s</td><td class='num'>812</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,405</td><td class='num'>7</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>8,862</td><td class='num'>2</td><td>Grep, Grep</td></tr><tr><td>3</td><td class='num'>9,760</td><td class='num'>3</td><td>Grep</td></tr><tr><td>4</td><td class='num'>10,071</td><td class='num'>21</td><td>Grep</td></tr><tr><td>5</td><td class='num'>10,405</td><td class='num'>20</td><td>Read</td></tr><tr><td>6</td><td class='num'>11,571</td><td class='num'>2</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">16.8s</div><div class="ml">answer time · startup 5.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.074</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">40,371</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">860</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">7.7s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 8,649 · cache read 31,715 · total 41,231 · tool results ≈ 4,116 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Both `mes-repo` and `qms-repo` use an `AzureRepository.InsertLogAsync` method that opens a `SqlConnection` and calls a stored procedure (`dbo.MES_Insert_Log` in mes-repo, similarly named in qms-repo) with parameters for run id, record type, status, counts, and error description, using `SqlParameter`/`CommandType.StoredProcedure`. Each pipeline run logs its execution this way, wrapped in try/catch with structured logging on success/failure. The qms-repo equivalent lives at `qms-api-functions/Repository/AzureRepository.cs:27-136`.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.InsertLogAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.InsertLogAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Repository/AzureRepository.cs</code> <b>AzureRepository.InsertLogAsync</b></li><li><code>qms-repo/qms-api-functions/Repository/AzureRepository.cs</code> <b>AzureRepository.InsertLogAsync</b></li></ul>
+  <p class="small">Expected: mes-repo AzureRepository.InsertLogAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.1s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;insert logs into azure sql&quot; + 4 alternatives, 6 identifiers, hypothetical_code</td><td class='num'>6.0s</td><td class='num'>1.7s</td><td class='num'>2,597</td></tr><tr><td>3</td><td>read_code</td><td class='in'>mes-repo/MES Post/Repository/AzureRepository.cs:179-278</td><td class='num'>10.1s</td><td class='num'>0.0s</td><td class='num'>1,399</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,313</td><td class='num'>6</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,630</td><td class='num'>25</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,767</td><td class='num'>28</td><td>read_code</td></tr><tr><td>4</td><td class='num'>13,661</td><td class='num'>3</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c007'><summary>c007 — how are the logs in the azure sql table updated?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo AzureRepository.UpdateMesStatusAsync · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b bad">missed</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">20.4s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.059</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">39,275</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,099</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 4</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">never in a tool result</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 5,319 · cache read 33,949 · total 40,374 · tool results ≈ 1,690 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Each log entry in the Azure SQL table is written via `AzureRepository.InsertLogAsync`, which opens a `SqlConnection` and calls the stored procedure `dbo.MES_Insert_Log`, passing run metadata (time, run ID, record type, status, counts, error description) as parameters and executing it with `ExecuteNonQueryAsync`. There&#x27;s no separate &quot;update&quot; path — every call inserts a new log row rather than modifying an existing one; success/failure is also mirrored to the app&#x27;s `ILogger` for diagnostics. The QMS repo has an analogous `AzureRepository`/`BulkUpsertPipelineService` pattern if that system&#x27;s logging needs checking too.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.InsertLogAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Repository/AzureRepository.cs</code> <b>AzureRepository.InsertLogAsync</b></li></ul>
+  <p class="small">Expected: mes-repo AzureRepository.UpdateMesStatusAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;AzureSql|LogEventInfo|Serilog|NLog|LogTable|InsertLog|UpdateLog&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>6.2s</td><td class='num'>0.2s</td><td class='num'>160</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;AzureSql|LogEventInfo|Serilog|NLog|LogTable|InsertLog|UpdateLog&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>7.1s</td><td class='num'>0.2s</td><td class='num'>90</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;Log&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\AzureRepository.cs</td><td class='num'>9.9s</td><td class='num'>0.2s</td><td class='num'>234</td></tr><tr><td>4</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\AzureRepository.cs offset=180 limit=100</td><td class='num'>14.1s</td><td class='num'>0.0s</td><td class='num'>1,206</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,410</td><td class='num'>2</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>9,386</td><td class='num'>20</td><td>Grep</td></tr><tr><td>3</td><td class='num'>9,895</td><td class='num'>2</td><td>Read</td></tr><tr><td>4</td><td class='num'>11,584</td><td class='num'>2</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">18.0s</div><div class="ml">answer time · startup 6.4s excluded</div></div>
+    <div class="m"><div class="mv">$0.075</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">40,191</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">828</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.0s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 8,870 · cache read 31,314 · total 41,019 · tool results ≈ 4,330 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">A log row is first created via `InsertLogAsync` (calls the `dbo.MES_Insert_Log`/equivalent SP with the initial run, status &quot;Submitted&quot;), then updated in place via `AzureRepository.UpdateMesStatusAsync` in `mes-repo`, which calls the stored procedure `dbo.MES_Update_Status` (and `dbo.QMS_Update_Status` analog in `qms-repo`) passing the run id, new status, records processed, last-checked time, and error description. Each call opens its own `SqlConnection`, executes the SP as a non-query, and logs success/failure — there&#x27;s no raw UPDATE SQL text in C#, it&#x27;s all routed through stored procedures.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.UpdateMesStatusAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.InsertLogAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Repository/AzureRepository.cs</code> <b>AzureRepository.UpdateMesStatusAsync</b></li><li><code>qms-repo/qms-api-functions/Repository/AzureRepository.cs</code> <b>AzureRepository.InsertLogAsync</b></li></ul>
+  <p class="small">Expected: mes-repo AzureRepository.UpdateMesStatusAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>3.0s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;how are logs in the Azure SQL table updated&quot; + 4 alternatives, 6 identifiers, hypothetical_code</td><td class='num'>6.3s</td><td class='num'>1.8s</td><td class='num'>2,341</td></tr><tr><td>3</td><td>read_code</td><td class='in'>mes-repo/MES Post/Repository/AzureRepository.cs:1-135</td><td class='num'>11.6s</td><td class='num'>0.1s</td><td class='num'>1,869</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,319</td><td class='num'>2</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,649</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,341</td><td class='num'>30</td><td>read_code</td></tr><tr><td>4</td><td class='num'>13,882</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c008'><summary>c008 — how do we retreive the station mappings?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo AzureRepository.GetStationsAsync · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">27.1s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.080</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">60,906</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,949</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">6 / 9</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">16.9s, call 7</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 11 · cache written 5,781 · cache read 55,114 · total 62,855 · tool results ≈ 1,106 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Station mappings are retrieved via `IAzureRepository.GetStationsAsync(runId, cancellationToken)`, implemented in `AzureRepository.cs` (`AzureRepository.GetStationsAsync`), which queries the `MES_Station_List` table in Azure SQL and returns a list of `MESJobStation` objects. It&#x27;s called from `BulkUpsertPipelineService` to enrich job operations with their work-center/station mapping before upserting to ProManage.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.GetStationsAsync&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Contracts/IAzureRepository.cs&quot;, &quot;symbol&quot;: &quot;IAzureRepository.GetStationsAsync&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Repository/AzureRepository.cs</code> <b>AzureRepository.GetStationsAsync</b></li><li><code>mes-repo/MES Post/Contracts/IAzureRepository.cs</code> <b>IAzureRepository.GetStationsAsync</b></li><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService</b></li></ul>
+  <p class="small">Expected: mes-repo AzureRepository.GetStationsAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;StationMapping&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>4.8s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;StationMapping&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.7s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;station.{0,15}mapping&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>8.9s</td><td class='num'>0.2s</td><td class='num'>161</td></tr><tr><td>4</td><td>Grep</td><td class='in'>&quot;station.{0,15}mapping&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>9.8s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>5</td><td>Grep</td><td class='in'>&quot;station.{0,15}mapping&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Contracts\IAzureRepository.cs</td><td class='num'>12.5s</td><td class='num'>0.2s</td><td class='num'>171</td></tr><tr><td>6</td><td>Grep</td><td class='in'>&quot;station.{0,15}mapping&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Service\BulkUpsertPipelineService.cs</td><td class='num'>13.6s</td><td class='num'>0.2s</td><td class='num'>307</td></tr><tr><td>7</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Contracts\IAzureRepository.cs offset=30 limit=15</td><td class='num'>16.9s</td><td class='num'>0.0s</td><td class='num'>211</td></tr><tr><td>8</td><td>Grep</td><td class='in'>&quot;GetStationMapping|StationMapping&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>18.1s</td><td class='num'>0.2s</td><td class='num'>5</td></tr><tr><td>9</td><td>Grep</td><td class='in'>&quot;GetStationsAsync&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>21.4s</td><td class='num'>0.2s</td><td class='num'>238</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,404</td><td class='num'>7</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>8,800</td><td class='num'>2</td><td>Grep, Grep</td></tr><tr><td>3</td><td class='num'>9,574</td><td class='num'>17</td><td>Grep, Grep</td></tr><tr><td>4</td><td class='num'>10,670</td><td class='num'>3</td><td>Read, Grep</td></tr><tr><td>5</td><td class='num'>11,412</td><td class='num'>4</td><td>Grep</td></tr><tr><td>6</td><td class='num'>12,046</td><td class='num'>2</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">14.4s</div><div class="ml">answer time · startup 5.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.067</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">38,877</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">804</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.4s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 7,598 · cache read 31,272 · total 39,681 · tool results ≈ 3,465 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Station mappings are retrieved via `AzureRepository.GetStationsAsync` in `mes-repo`, which calls the `MES_Station_List` stored procedure against Azure SQL and maps rows into `MESJobStation` objects (WorkCenter, OpNum, Station). This list is then used by `JobJsonBuilder.BuildJobs` to join Syteline operations to their MES station by op number and work center, as orchestrated in `BulkUpsertPipelineService.ProcessJobs`.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.GetStationsAsync&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/JsonMapper/JobJsonBuilder.cs&quot;, &quot;symbol&quot;: &quot;JobJsonBuilder.BuildJobs&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Domain/MESJobStation.cs&quot;, &quot;symbol&quot;: &quot;MESJobStation&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Repository/AzureRepository.cs</code> <b>AzureRepository.GetStationsAsync</b></li><li><code>mes-repo/MES Post/JsonMapper/JobJsonBuilder.cs</code> <b>JobJsonBuilder.BuildJobs</b></li><li><code>mes-repo/MES Post/Domain/MESJobStation.cs</code> <b>MESJobStation</b></li></ul>
+  <p class="small">Expected: mes-repo AzureRepository.GetStationsAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.4s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;retrieve station mappings&quot; + 3 alternatives, 4 identifiers, hypothetical_code</td><td class='num'>5.3s</td><td class='num'>1.1s</td><td class='num'>2,394</td></tr><tr><td>3</td><td>read_code</td><td class='in'>mes-repo/MES Post/Repository/AzureRepository.cs:270-343</td><td class='num'>8.5s</td><td class='num'>0.1s</td><td class='num'>951</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,317</td><td class='num'>2</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,644</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,306</td><td class='num'>30</td><td>read_code</td></tr><tr><td>4</td><td class='num'>12,610</td><td class='num'>2</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c009'><summary>c009 — how do we get the operations for a job from csi?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo SytelineRepository.GetOperationsAsync · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">17.1s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.053</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">38,768</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">798</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.1s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 5,143 · cache read 33,618 · total 39,566 · tool results ≈ 1,671 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">`SytelineRepository.GetOperationsAsync` builds a CSI `JobOper`-style GET request to `_options.OperationsPath`, filtering with `Job IN (...)` for the given job IDs and requesting the `Job,OperNum,Wc,WcDept` properties. It sends the request via `SendRequestAsync`, then parses the returned `Items` array into `Operation` domain objects (Job, OperNum, Wc, WcDept), logging each step and returning an empty list if the job IDs are empty or the response has no `Items` array.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/SytelineRepository.cs&quot;, &quot;symbol&quot;: &quot;SytelineRepository.GetOperationsAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Repository/SytelineRepository.cs</code> <b>SytelineRepository.GetOperationsAsync</b></li></ul>
+  <p class="small">Expected: mes-repo SytelineRepository.GetOperationsAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;CSI&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>4.9s</td><td class='num'>0.2s</td><td class='num'>162</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;Operation|JobOper|GetOper&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\SytelineRepository.cs</td><td class='num'>8.0s</td><td class='num'>0.2s</td><td class='num'>611</td></tr><tr><td>3</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Repository\SytelineRepository.cs offset=280 limit=80</td><td class='num'>11.1s</td><td class='num'>0.0s</td><td class='num'>899</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,406</td><td class='num'>6</td><td>Grep</td></tr><tr><td>2</td><td class='num'>8,948</td><td class='num'>2</td><td>Grep</td></tr><tr><td>3</td><td class='num'>10,006</td><td class='num'>20</td><td>Read</td></tr><tr><td>4</td><td class='num'>11,408</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">12.8s</div><div class="ml">answer time · startup 5.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.063</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">30,588</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">715</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 2</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">5.3s, call 1</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 7,488 · cache read 23,095 · total 31,303 · tool results ≈ 3,245 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">`SytelineRepository.GetOperationsAsync` in `mes-repo` (MES Post/Repository/SytelineRepository.cs:281-367) takes a list of job IDs, builds a CSI REST URL via `BuildCsiUri(_options.OperationsPath)` with a query selecting properties `Job,OperNum,Wc,WcDept` and a filter `Job IN (...)`, then calls `SendRequestAsync` to hit CSI&#x27;s API. It parses the returned `Items` array into `Operation` records (Job, OpNum, WorkCenter, Department), skipping rows missing a Job or OperNum, and logs the request/response counts.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Repository/SytelineRepository.cs&quot;, &quot;symbol&quot;: &quot;SytelineRepository.GetOperationsAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Repository/SytelineRepository.cs</code> <b>SytelineRepository.GetOperationsAsync</b></li></ul>
+  <p class="small">Expected: mes-repo SytelineRepository.GetOperationsAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>search_code</td><td class='in'>&quot;get operations for a job from CSI&quot; + 3 alternatives, 5 identifiers, hypothetical_code</td><td class='num'>3.9s</td><td class='num'>1.4s</td><td class='num'>2,117</td></tr><tr><td>2</td><td>read_code</td><td class='in'>mes-repo/MES Post/Repository/SytelineRepository.cs:281-367</td><td class='num'>7.6s</td><td class='num'>0.0s</td><td class='num'>1,129</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,313</td><td class='num'>6</td><td>search_code</td></tr><tr><td>2</td><td class='num'>10,775</td><td class='num'>28</td><td>read_code</td></tr><tr><td>3</td><td class='num'>12,500</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c010'><summary>c010 — where do we process items?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo BulkUpsertPipelineService.ProcessItems · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">13.9s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.039</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">26,818</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">785</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.4s, call 3</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 3,292 · cache read 23,521 · total 27,603 · tool results ≈ 408 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Items are processed in `BulkUpsertPipelineService.ProcessItems` in the MES repo — it&#x27;s invoked from the pipeline&#x27;s run step after a health check, fetches changed items, and submits an upsert to ProManage/Syteline. The method logs and returns an empty &quot;Skipped&quot; result if nothing has changed.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.ProcessItems&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.ProcessItems</b></li></ul>
+  <p class="small">Expected: mes-repo BulkUpsertPipelineService.ProcessItems</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;ProcessItem&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>4.8s</td><td class='num'>0.2s</td><td class='num'>36</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;ProcessItem&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.6s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;ProcessItem&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Service\BulkUpsertPipelineService.cs</td><td class='num'>8.3s</td><td class='num'>0.2s</td><td class='num'>368</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,401</td><td class='num'>5</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>8,860</td><td class='num'>2</td><td>Grep</td></tr><tr><td>3</td><td class='num'>9,557</td><td class='num'>3</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">15.1s</div><div class="ml">answer time · startup 5.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.056</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">26,349</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">761</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 2</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.3s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 6,392 · cache read 19,952 · total 27,110 · tool results ≈ 2,479 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Item processing happens in `BulkUpsertPipelineService.ProcessItems` (`mes-repo/MES Post/Service/BulkUpsertPipelineService.cs:95-188`): it fetches changed items from Syteline via `SytelineRepository.GetItemsAsync`, maps them to the ProManage payload with `ItemJsonBuilder.BuildItems`, and submits the upsert. The `qms-repo` has an analogous `BulkUpsertPipelineService.RunAsync` pipeline (`qms-api-functions/Services/BulkUpsertPipelineService.cs`) that fetches items/data and performs Salesforce bulk upserts instead.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.ProcessItems&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/JsonMapper/ItemJsonBuilder.cs&quot;, &quot;symbol&quot;: &quot;ItemJsonBuilder&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.ProcessItems</b></li><li><code>mes-repo/MES Post/JsonMapper/ItemJsonBuilder.cs</code> <b>ItemJsonBuilder</b></li><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li></ul>
+  <p class="small">Expected: mes-repo BulkUpsertPipelineService.ProcessItems</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.5s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;process items&quot; + 4 alternatives, 4 identifiers, hypothetical_code</td><td class='num'>6.1s</td><td class='num'>2.2s</td><td class='num'>2,359</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,309</td><td class='num'>2</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,636</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,404</td><td class='num'>2</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c011'><summary>c011 — where do we process jobs in the pipeline?</summary><div class='body'><p class='small'>Repo: mes-repo · Expected answer: mes-repo BulkUpsertPipelineService.ProcessJobs · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">19.2s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.069</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">53,388</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,179</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">5 / 5</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">11.2s, call 4</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 9 · cache written 6,127 · cache read 47,252 · total 54,567 · tool results ≈ 1,880 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Job processing in the pipeline happens in `BulkUpsertPipelineService.ProcessJobs` (MES Post), called from `RunAsync` after items are processed. It fetches job/operation data from Syteline, maps it, and submits it to ProManage, logging each step. The QMS repo has the analogous `BulkUpsertPipelineService` for its own bulk-upsert pipeline.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.ProcessJobs&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.ProcessJobs</b></li><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li></ul>
+  <p class="small">Expected: mes-repo BulkUpsertPipelineService.ProcessJobs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;pipeline&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>4.6s</td><td class='num'>0.2s</td><td class='num'>338</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;pipeline&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.3s</td><td class='num'>0.2s</td><td class='num'>316</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;class BulkUpsertPipelineService|void Process|Task Process|public.*Process&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Service\BulkUpsertPipelineService.cs</td><td class='num'>8.9s</td><td class='num'>0.2s</td><td class='num'>23</td></tr><tr><td>4</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Service\BulkUpsertPipelineService.cs limit=80</td><td class='num'>11.2s</td><td class='num'>0.0s</td><td class='num'>1,160</td></tr><tr><td>5</td><td>Grep</td><td class='in'>&quot;ProcessJobs&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES\MES Post\Service\BulkUpsertPipelineService.cs</td><td class='num'>14.3s</td><td class='num'>0.2s</td><td class='num'>43</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,410</td><td class='num'>8</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>10,092</td><td class='num'>2</td><td>Grep</td></tr><tr><td>3</td><td class='num'>10,410</td><td class='num'>17</td><td>Read</td></tr><tr><td>4</td><td class='num'>12,084</td><td class='num'>8</td><td>Grep</td></tr><tr><td>5</td><td class='num'>12,392</td><td class='num'>2</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">12.9s</div><div class="ml">answer time · startup 5.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.056</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">26,566</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">718</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 2</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.9s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 6,604 · cache read 19,957 · total 27,284 · tool results ≈ 2,624 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Job processing happens in `BulkUpsertPipelineService.ProcessJobs` (`mes-repo/MES Post/Service/BulkUpsertPipelineService.cs:193-299`), called from `RunAsync` after fetching an auth token. It fetches changed jobs/operations/station mappings, maps them to the ProManage order payload, and submits the upsert. The pipeline run itself is triggered via a queue/HTTP/timer-triggered Azure Function (`BulkUpsertOnDemand`), with an equivalent flow in `qms-repo`.
+
+CITATIONS: [{&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.ProcessJobs&quot;}, {&quot;repo&quot;: &quot;mes-repo&quot;, &quot;path&quot;: &quot;MES Post/Service/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.ProcessJobs</b></li><li><code>mes-repo/MES Post/Service/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li></ul>
+  <p class="small">Expected: mes-repo BulkUpsertPipelineService.ProcessJobs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.9s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;process jobs in the pipeline&quot; + 3 alternatives, 5 identifiers, hypothetical_code</td><td class='num'>6.0s</td><td class='num'>0.9s</td><td class='num'>2,504</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,315</td><td class='num'>6</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,635</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,616</td><td class='num'>2</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c012'><summary>c012 — Do account and part tasks run parallel?</summary><div class='body'><p class='small'>Repo: qms-repo · Expected answer: qms-repo BulkUpsertPipelineService.RunAsync · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">43.3s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.134</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">73,355</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,934</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">6 / 9</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">38.3s, call 9</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 11 · cache written 14,562 · cache read 58,782 · total 75,289 · tool results ≈ 6,373 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Yes — in `BulkUpsertPipelineService.RunAsync` the Account upsert is kicked off as `accountTask` concurrently with the PartFamily upsert, both started without an immediate `await` before the pipeline awaits PartFamily first, then runs Part synchronously, then finally awaits the already-running `accountTask`. So the Account bulk-upsert job runs in parallel with PartFamily/Part processing (not fully sequential), though the Part job itself is awaited synchronously rather than kicked off alongside Account.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li></ul>
+  <p class="small">Expected: qms-repo BulkUpsertPipelineService.RunAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;AccountTask|PartTask&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>12.6s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;AccountTask|PartTask&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>13.5s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;Parallel&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>17.1s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>4</td><td>Grep</td><td class='in'>&quot;Parallel&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>17.7s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>5</td><td>Grep</td><td class='in'>&quot;class.*Task&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>22.8s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>6</td><td>Grep</td><td class='in'>&quot;class.*Task&quot; in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>23.8s</td><td class='num'>0.2s</td><td class='num'>4</td></tr><tr><td>7</td><td>Glob</td><td class='in'>**/*.cs in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>34.6s</td><td class='num'>0.3s</td><td class='num'>1,441</td></tr><tr><td>8</td><td>Glob</td><td class='in'>**/*.cs in C:\Users\david.hernandez\source\repos\BobrickInc-BITDev\InteGr8_MES</td><td class='num'>35.1s</td><td class='num'>0.3s</td><td class='num'>1,543</td></tr><tr><td>9</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Services\BulkUpsertPipelineService.cs</td><td class='num'>38.2s</td><td class='num'>0.0s</td><td class='num'>3,366</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,403</td><td class='num'>2</td><td>Grep, Grep</td></tr><tr><td>2</td><td class='num'>8,848</td><td class='num'>2</td><td>Grep, Grep</td></tr><tr><td>3</td><td class='num'>9,297</td><td class='num'>3</td><td>Grep, Grep</td></tr><tr><td>4</td><td class='num'>9,836</td><td class='num'>3</td><td>Glob, Glob</td></tr><tr><td>5</td><td class='num'>16,144</td><td class='num'>3</td><td>Read</td></tr><tr><td>6</td><td class='num'>20,827</td><td class='num'>2</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">25.8s</div><div class="ml">answer time · startup 5.9s excluded</div></div>
+    <div class="m"><div class="mv">$0.099</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">56,705</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,268</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">5 / 4</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.9s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 9 · cache written 11,007 · cache read 45,689 · total 57,973 · tool results ≈ 5,455 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Yes. In `BulkUpsertPipelineService.RunAsync`, the account upsert (`accountTask`) is kicked off first without awaiting it, then the part-family task is started and awaited, and finally the part upsert runs — all while the account task continues in the background; it&#x27;s only awaited later in the &quot;ACCOUNT&quot; section. So the account task runs in parallel with the part-family and part upsert work, rather than sequentially.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li></ul>
+  <p class="small">Expected: qms-repo BulkUpsertPipelineService.RunAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.5s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;account and part tasks run in parallel&quot; + 3 alternatives, 4 identifiers, hypothetical_code</td><td class='num'>5.8s</td><td class='num'>1.1s</td><td class='num'>2,369</td></tr><tr><td>3</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs:1-150</td><td class='num'>15.0s</td><td class='num'>0.1s</td><td class='num'>1,904</td></tr><tr><td>4</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs:150-230</td><td class='num'>19.0s</td><td class='num'>0.1s</td><td class='num'>1,062</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,316</td><td class='num'>2</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,649</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,384</td><td class='num'>2</td><td>read_code</td></tr><tr><td>4</td><td class='num'>14,337</td><td class='num'>2</td><td>read_code</td></tr><tr><td>5</td><td class='num'>16,019</td><td class='num'>2</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c013'><summary>c013 — How does QMS determine how far back to retrieve updated records from CSI?</summary><div class='body'><p class='small'>Repo: qms-repo · Expected answer: qms-repo SytelineRepository.GetLastUpdateTimestamp · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">14.2s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.082</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">34,137</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">728</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.0s, call 3</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 10,740 · cache read 23,392 · total 34,865 · tool results ≈ 6,060 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">QMS computes a cutoff via `GetLastUpdateTimestamp()`, which takes `DateTimeOffset.UtcNow` and adds `_bulkUpsertOptions.UpdateHours` (a configured, presumably negative, offset in hours) to get the lookback window, then converts it to Pacific Standard Time. That timestamp is used as the lower bound in the CSI filter (e.g. `BOB_DerRecordPST &gt; &#x27;{lastUpdate}&#x27;` for items, `isnull(ven.RecordDate, ven.CreateDate) &gt; &#x27;{lastUpdate}&#x27;` for vendors) when calling `GetItemsAsync`/`GetVendorsAsync`. So the lookback window length is entirely driven by the `UpdateHours` config value in `BulkUpsertOptions`.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Repository/SytelineRepository.cs&quot;, &quot;symbol&quot;: &quot;SytelineRepository.GetLastUpdateTimestamp&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Repository/SytelineRepository.cs</code> <b>SytelineRepository.GetLastUpdateTimestamp</b></li></ul>
+  <p class="small">Expected: qms-repo SytelineRepository.GetLastUpdateTimestamp</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;CSI&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.1s</td><td class='num'>0.2s</td><td class='num'>50</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;CSI&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS\README.md</td><td class='num'>7.5s</td><td class='num'>0.2s</td><td class='num'>21</td></tr><tr><td>3</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Repository\SytelineRepository.cs</td><td class='num'>8.0s</td><td class='num'>0.0s</td><td class='num'>5,989</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,417</td><td class='num'>7</td><td>Grep</td></tr><tr><td>2</td><td class='num'>8,715</td><td class='num'>17</td><td>Grep, Read</td></tr><tr><td>3</td><td class='num'>17,005</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">19.4s</div><div class="ml">answer time · startup 6.3s excluded</div></div>
+    <div class="m"><div class="mv">$0.080</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">40,811</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">955</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">9.2s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 9,408 · cache read 31,396 · total 41,766 · tool results ≈ 4,312 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">QMS computes a fixed lookback window rather than tracking a last-run cursor: `SytelineRepository.GetLastUpdateTimestamp()` takes `UtcNow`, adds `_bulkUpsertOptions.UpdateHours` (a configured, presumably negative, number of hours) and converts it to Pacific time to get the cutoff. That cutoff is then used directly in the CSI query filter, e.g. `filter = &quot;BOB_DerRecordPST &gt; &#x27;{lastUpdate:yyyyMMdd HH:mm:ss.fff}&#x27;&quot;` in `GetItemsAsync`/`GetVendorsAsync`, so only CSI records whose `BOB_DerRecordPST` is newer than &quot;now minus `UpdateHours`&quot; are pulled each run. The lookback size itself is purely config-driven (`BulkUpsert:UpdateHours` in settings), not derived from the last successful run&#x27;s timestamp.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Repository/SytelineRepository.cs&quot;, &quot;symbol&quot;: &quot;SytelineRepository.GetLastUpdateTimestamp&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Repository/SytelineRepository.cs&quot;, &quot;symbol&quot;: &quot;SytelineRepository.GetItemsAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Repository/SytelineRepository.cs</code> <b>SytelineRepository.GetLastUpdateTimestamp</b></li><li><code>qms-repo/qms-api-functions/Repository/SytelineRepository.cs</code> <b>SytelineRepository.GetItemsAsync</b></li></ul>
+  <p class="small">Expected: qms-repo SytelineRepository.GetLastUpdateTimestamp</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>4.8s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;QMS determine how far back to retrieve updated records from CSI&quot; + 3 alternatives, 6 identifiers [repo=qms-repo]</td><td class='num'>8.2s</td><td class='num'>1.0s</td><td class='num'>2,280</td></tr><tr><td>3</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Repository/SytelineRepository.cs:1-130</td><td class='num'>12.2s</td><td class='num'>0.1s</td><td class='num'>1,912</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,324</td><td class='num'>2</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,648</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,419</td><td class='num'>2</td><td>read_code</td></tr><tr><td>4</td><td class='num'>14,420</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c014'><summary>c014 — Where does QMS track the status and results of bulk upsert jobs?</summary><div class='body'><p class='small'>Repo: qms-repo · Expected answer: qms-repo SalesforceBulkJobMonitor.WaitForCompletionAsync; qms-repo AzureRepository.InsertLogAsync · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">17.1s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.105</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">52,751</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">800</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">7.6s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 13,611 · cache read 39,133 · total 53,551 · tool results ≈ 8,166 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Persistence happens via `_azureRepo.InsertLogAsync(...)` — each bulk upsert (Account, PartFamily, Part) writes its run window, job ID, status (&quot;Completed&quot;/&quot;Failed&quot;/&quot;Skipped&quot;), attempted/processed counts, and failure details to an Azure log store in `BulkUpsertPipelineService.RunAsync`. In-flight polling status (job state, records processed/failed) is tracked transiently by `SalesforceBulkJobMonitor.WaitForCompletionAsync`, which produces the `BulkJobResult` that gets passed into `InsertLogAsync` for persistence.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/SalesforceBulkJobMonitor.cs&quot;, &quot;symbol&quot;: &quot;SalesforceBulkJobMonitor.WaitForCompletionAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li><li><code>qms-repo/qms-api-functions/Services/SalesforceBulkJobMonitor.cs</code> <b>SalesforceBulkJobMonitor.WaitForCompletionAsync</b></li></ul>
+  <p class="small">Expected: qms-repo SalesforceBulkJobMonitor.WaitForCompletionAsync; qms-repo AzureRepository.InsertLogAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;BulkUpsert&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.6s</td><td class='num'>0.2s</td><td class='num'>323</td></tr><tr><td>2</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Services\SalesforceBulkJobMonitor.cs</td><td class='num'>7.6s</td><td class='num'>0.0s</td><td class='num'>4,477</td></tr><tr><td>3</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Services\BulkUpsertPipelineService.cs</td><td class='num'>11.0s</td><td class='num'>0.0s</td><td class='num'>3,366</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,415</td><td class='num'>2</td><td>Grep</td></tr><tr><td>2</td><td class='num'>9,221</td><td class='num'>20</td><td>Read</td></tr><tr><td>3</td><td class='num'>15,239</td><td class='num'>2</td><td>Read</td></tr><tr><td>4</td><td class='num'>19,876</td><td class='num'>2</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">27.1s</div><div class="ml">answer time · startup 6.6s excluded</div></div>
+    <div class="m"><div class="mv">$0.146</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">83,808</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,418</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">6 / 5</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">12.2s, call 3</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 11 · cache written 17,417 · cache read 66,380 · total 85,226 · tool results ≈ 9,306 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Found it: `AzureRepository.InsertLogAsync` persists each pipeline run&#x27;s status/result into Azure SQL via a stored procedure, called from `BulkUpsertPipelineService.RunAsync` (and `LogSkippedAsync`) for each record type (Account, PartFamily, Part). Each log entry records timeSubmitted/timeLastChecked, runId, the Salesforce job id (qmsRunId), recordType, status (Completed/Failed/Skipped), and records attempted/processed counts.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.InsertLogAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Contracts/IAzureRepository.cs&quot;, &quot;symbol&quot;: &quot;IAzureRepository&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Repository/AzureRepository.cs</code> <b>AzureRepository.InsertLogAsync</b></li><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li><li><code>qms-repo/qms-api-functions/Contracts/IAzureRepository.cs</code> <b>IAzureRepository</b></li></ul>
+  <p class="small">Expected: qms-repo SalesforceBulkJobMonitor.WaitForCompletionAsync; qms-repo AzureRepository.InsertLogAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.3s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;bulk upsert job status tracking&quot; + 4 alternatives, 5 identifiers [repo=qms-repo]</td><td class='num'>5.2s</td><td class='num'>1.4s</td><td class='num'>2,609</td></tr><tr><td>3</td><td>search_code</td><td class='in'>&quot;store bulk job run status and result in table storage&quot; + 4 alternatives, 5 identifiers [repo=qms-repo]</td><td class='num'>10.7s</td><td class='num'>1.5s</td><td class='num'>2,614</td></tr><tr><td>4</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs:1-120</td><td class='num'>17.0s</td><td class='num'>0.0s</td><td class='num'>1,609</td></tr><tr><td>5</td><td>search_code</td><td class='in'>&quot;IAzureRepository insert log entity table storage&quot; + 3 alternatives, 4 identifiers [repo=qms-repo]</td><td class='num'>20.1s</td><td class='num'>1.2s</td><td class='num'>2,354</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,325</td><td class='num'>2</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,641</td><td class='num'>27</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,825</td><td class='num'>2</td><td>search_code</td></tr><tr><td>4</td><td class='num'>16,029</td><td class='num'>2</td><td>read_code</td></tr><tr><td>5</td><td class='num'>18,559</td><td class='num'>6</td><td>search_code</td></tr><tr><td>6</td><td class='num'>22,429</td><td class='num'>6</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c015'><summary>c015 — How does QMS trigger a bulk upsert manually instead of waiting for the timer?</summary><div class='body'><p class='small'>Repo: qms-repo · Expected answer: qms-repo BulkUpsertOnDemand.BulkUpsertHttp · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">13.0s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.057</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">30,600</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">662</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 2</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">7.1s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 6,687 · cache read 23,908 · total 31,262 · tool results ≈ 2,933 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">QMS exposes an HTTP-triggered Azure Function, `BulkUpsertHttp` (POST `/bulk-upsert/v1`), which generates a `RunId` and enqueues a message onto the `bulk-upsert` storage queue instead of waiting for the scheduled run. A separate queue-triggered function, `RunQueue`, dequeues that message and immediately invokes `BulkUpsertPipelineService.RunAsync` to execute the upsert on demand. This runs in parallel to `BulkUpsertScheduled.cs`, which is the timer-triggered path that normally kicks off the same pipeline.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Functions/BulkUpsertOnDemand.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertOnDemand.BulkUpsertHttp&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Functions/BulkUpsertOnDemand.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertOnDemand.RunQueue&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Functions/BulkUpsertOnDemand.cs</code> <b>BulkUpsertOnDemand.BulkUpsertHttp</b></li><li><code>qms-repo/qms-api-functions/Functions/BulkUpsertOnDemand.cs</code> <b>BulkUpsertOnDemand.RunQueue</b></li></ul>
+  <p class="small">Expected: qms-repo BulkUpsertOnDemand.BulkUpsertHttp</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;BulkUpsert&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>4.9s</td><td class='num'>0.2s</td><td class='num'>323</td></tr><tr><td>2</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Functions\BulkUpsertOnDemand.cs</td><td class='num'>7.1s</td><td class='num'>0.0s</td><td class='num'>2,610</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,418</td><td class='num'>2</td><td>Grep</td></tr><tr><td>2</td><td class='num'>9,230</td><td class='num'>2</td><td>Read</td></tr><tr><td>3</td><td class='num'>12,952</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">18.3s</div><div class="ml">answer time · startup 6.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.085</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">41,938</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">818</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.0s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 10,504 · cache read 31,427 · total 42,756 · tool results ≈ 5,190 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">QMS exposes an HTTP-triggered Azure Function, `BulkUpsertHttp` (route `bulk-upsert/v1`), which generates a RunId and enqueues a `QueueMessage` onto the `bulk-upsert` storage queue instead of relying on the `BulkUpsertTimer`. A separate queue-triggered function, `BulkUpsertOnDemand.RunQueue`, dequeues that message and calls `BulkUpsertPipelineService.RunAsync` to actually execute the upsert, mirroring what the timer-triggered `BulkUpsertScheduled.RunAsync` does on a schedule.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Functions/BulkUpsertOnDemand.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertOnDemand.BulkUpsertHttp&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Functions/BulkUpsertOnDemand.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertOnDemand.RunQueue&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Functions/BulkUpsertOnDemand.cs</code> <b>BulkUpsertOnDemand.BulkUpsertHttp</b></li><li><code>qms-repo/qms-api-functions/Functions/BulkUpsertOnDemand.cs</code> <b>BulkUpsertOnDemand.RunQueue</b></li></ul>
+  <p class="small">Expected: qms-repo BulkUpsertOnDemand.BulkUpsertHttp</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.2s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;manually trigger bulk upsert instead of waiting for timer&quot; + 3 alternatives, 5 identifiers [repo=qms-repo]</td><td class='num'>5.3s</td><td class='num'>0.7s</td><td class='num'>2,243</td></tr><tr><td>3</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Functions/BulkUpsertOnDemand.cs:1-212</td><td class='num'>12.0s</td><td class='num'>0.1s</td><td class='num'>2,827</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,332</td><td class='num'>2</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,660</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,430</td><td class='num'>30</td><td>read_code</td></tr><tr><td>4</td><td class='num'>15,516</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c016'><summary>c016 — How does QMS prevent duplicate Part Families from being sent to CQ?</summary><div class='body'><p class='small'>Repo: qms-repo · Expected answer: qms-repo qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs · type natural · holdout</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">25.3s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.042</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">27,740</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">721</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.9s, call 1</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 3,988 · cache read 23,747 · total 28,461 · tool results ≈ 785 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">QMS dedupes Part Families before sending them to CQ (Salesforce). In `PartFamilyCsvBuilder.Build`, items are filtered to exclude obsolete status (&quot;O&quot;), then family codes are trimmed and deduplicated case-insensitively via `.Distinct(StringComparer.OrdinalIgnoreCase)` before building the CSV upsert payload. The resulting CSV is then used in an upsert (not insert) against Salesforce, so even if duplicates slipped through, the external ID upsert key (`CQ_BOB_External_Id__c`) would prevent duplicate records on the CQ side.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs&quot;, &quot;symbol&quot;: &quot;PartFamilyCsvBuilder.Build&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs</code> <b>PartFamilyCsvBuilder.Build</b></li></ul>
+  <p class="small">Expected: qms-repo qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;PartFamily&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>6.7s</td><td class='num'>0.2s</td><td class='num'>239</td></tr><tr><td>2</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\CsvMapper\PartFamilyCsvBuilder.cs</td><td class='num'>18.6s</td><td class='num'>0.0s</td><td class='num'>430</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;PartFamily&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Services\BulkUpsertPipelineService.cs</td><td class='num'>19.5s</td><td class='num'>0.2s</td><td class='num'>116</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,420</td><td class='num'>7</td><td>Grep</td></tr><tr><td>2</td><td class='num'>9,067</td><td class='num'>20</td><td>Read, Grep</td></tr><tr><td>3</td><td class='num'>10,253</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">20.4s</div><div class="ml">answer time · startup 6.2s excluded</div></div>
+    <div class="m"><div class="mv">$0.063</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">38,258</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">747</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 3</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">10.9s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 7,143 · cache read 31,108 · total 39,005 · tool results ≈ 2,770 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">`PartFamilyCsvBuilder.Build` trims and lowercases-compares each item&#x27;s `FamilyCode`, then applies LINQ `.Distinct(StringComparer.OrdinalIgnoreCase)` so only one row per unique family code is emitted into the CSV before it&#x27;s bulk-upserted to Salesforce/CQ. It also filters out items with Status &quot;O&quot; (obsolete) before dedup, and always appends a synthetic &quot;Part&quot; family. The CQ upsert itself then relies on `Name`/`CQ_BOB_External_Id__c` as the external-id key, but the actual duplicate suppression happens here in the CSV builder, not at the Salesforce layer.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs&quot;, &quot;symbol&quot;: &quot;PartFamilyCsvBuilder.Build&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs</code> <b>PartFamilyCsvBuilder.Build</b></li></ul>
+  <p class="small">Expected: qms-repo qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.0s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;prevent duplicate Part Families from being sent to CQ&quot; + 3 alternatives, 6 identifiers [repo=qms-repo]</td><td class='num'>9.5s</td><td class='num'>1.4s</td><td class='num'>2,099</td></tr><tr><td>3</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs:1-</td><td class='num'>13.7s</td><td class='num'>0.1s</td><td class='num'>551</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,325</td><td class='num'>6</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,641</td><td class='num'>27</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,137</td><td class='num'>1</td><td>read_code</td></tr><tr><td>4</td><td class='num'>12,155</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c017'><summary>c017 — How does QMS ensure Part Families are uploaded before their corresponding Parts?</summary><div class='body'><p class='small'>Repo: qms-repo · Expected answer: qms-repo BulkUpsertPipelineService.RunAsync · type natural · holdout</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">14.2s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.060</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">31,151</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">542</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">3 / 2</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.8s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 5 · cache written 7,386 · cache read 23,760 · total 31,693 · tool results ≈ 3,605 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">In `BulkUpsertPipelineService.RunAsync`, PartFamily and Part upserts are kicked off in parallel (both read from the same Syteline `items` list), but the code then explicitly `await`s the PartFamily bulk-upsert job to Salesforce and checks its success **before** starting the Part bulk-upsert job. If the PartFamily job fails, it throws and the pipeline aborts, so Parts (which reference Part Family as a lookup/master-detail) are never uploaded without their family already committed. Account upserts run independently and are awaited last, since they have no such dependency.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li></ul>
+  <p class="small">Expected: qms-repo BulkUpsertPipelineService.RunAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;PartFamily&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>4.6s</td><td class='num'>0.2s</td><td class='num'>239</td></tr><tr><td>2</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Services\BulkUpsertPipelineService.cs</td><td class='num'>6.7s</td><td class='num'>0.0s</td><td class='num'>3,366</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,421</td><td class='num'>2</td><td>Grep</td></tr><tr><td>2</td><td class='num'>9,079</td><td class='num'>20</td><td>Read</td></tr><tr><td>3</td><td class='num'>13,651</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">19.0s</div><div class="ml">answer time · startup 6.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.093</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">56,034</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">968</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">5 / 4</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.4s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 9 · cache written 10,743 · cache read 45,282 · total 57,002 · tool results ≈ 5,317 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">`BulkUpsertPipelineService.RunAsync` kicks off the Part Family Salesforce bulk-upsert job (and Account) in parallel, but then explicitly `await`s the Part Family task and checks `result.IsSuccess` — throwing an `InvalidOperationException` if it failed — *before* it starts the Part upsert job. Only after the Part Family batch completes successfully does it build and submit the `PartCsvBuilder` job, since Parts reference `Part_Family__r` via external ID lookup and would fail to resolve if the family record doesn&#x27;t exist yet. This await-then-gate pattern (qms-api-functions/Services/BulkUpsertPipelineService.cs:144-228) is what guarantees ordering.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li></ul>
+  <p class="small">Expected: qms-repo BulkUpsertPipelineService.RunAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.1s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;QMS ensure Part Families uploaded before Parts order dependency&quot; + 3 alternatives, 5 identifiers [repo=qms-repo]</td><td class='num'>5.3s</td><td class='num'>1.1s</td><td class='num'>1,985</td></tr><tr><td>3</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs:1-180</td><td class='num'>9.7s</td><td class='num'>0.1s</td><td class='num'>2,277</td></tr><tr><td>4</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs:180-250</td><td class='num'>12.6s</td><td class='num'>0.0s</td><td class='num'>935</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,325</td><td class='num'>5</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,638</td><td class='num'>25</td><td>search_code</td></tr><tr><td>3</td><td class='num'>10,985</td><td class='num'>2</td><td>read_code</td></tr><tr><td>4</td><td class='num'>14,331</td><td class='num'>3</td><td>read_code</td></tr><tr><td>5</td><td class='num'>15,755</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c018'><summary>c018 — How does QMS track the number of records attempted versus successfully processed?</summary><div class='body'><p class='small'>Repo: qms-repo · Expected answer: qms-repo BulkUpsertPipelineService.RunAsync; qms-repo AzureRepository.InsertLogAsync · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b bad">missed</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">29.4s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.084</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">70,879</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,813</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">7 / 6</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">never in a tool result</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 13 · cache written 6,228 · cache read 64,638 · total 72,692 · tool results ≈ 1,668 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">This gives a clear enough answer.
+
+QMS tracks this via `SalesforceBulkJob.NumberRecordsProcessed` (records attempted/processed) and `NumberRecordsFailed` (records that failed), polled from Salesforce&#x27;s Bulk API job status in `SalesforceBulkJobMonitor`. `EvaluateCompletionAsync` compares these counts — if `NumberRecordsFailed &gt; 0` it logs a warning and pulls failed-result details, otherwise it logs success — then packages both counts into a `BulkJobResult` record (`RecordsProcessed`/`RecordsFailed`) for callers to determine the success rate.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/SalesforceBulkJobMonitor.cs&quot;, &quot;symbol&quot;: &quot;SalesforceBulkJobMonitor.EvaluateCompletionAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Contracts/Domain/Models.cs&quot;, &quot;symbol&quot;: &quot;SalesforceBulkJob&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Services/SalesforceBulkJobMonitor.cs</code> <b>SalesforceBulkJobMonitor.EvaluateCompletionAsync</b></li><li><code>qms-repo/qms-api-functions/Contracts/Domain/Models.cs</code> <b>SalesforceBulkJob</b></li></ul>
+  <p class="small">Expected: qms-repo BulkUpsertPipelineService.RunAsync; qms-repo AzureRepository.InsertLogAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;Attempted|RecordsProcessed|SuccessCount|TotalRecords|ProcessedCount&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>5.3s</td><td class='num'>0.3s</td><td class='num'>209</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;Attempted|NumberRecordsProcessed|NumberRecordsFailed|SuccessCount&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Services\SalesforceBulkJobMonitor.cs</td><td class='num'>8.3s</td><td class='num'>0.2s</td><td class='num'>33</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;Attempted|NumberRecordsProcessed|NumberRecordsFailed|SuccessCount|Processed&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Services\SalesforceBulkJobMonitor.cs</td><td class='num'>11.0s</td><td class='num'>0.3s</td><td class='num'>298</td></tr><tr><td>4</td><td>Grep</td><td class='in'>&quot;RecordsProcessed|RecordsFailed|NumberRecordsProcessed|NumberRecordsFailed|TotalProcessingTime&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Contracts\Domain\Models.cs</td><td class='num'>15.2s</td><td class='num'>0.2s</td><td class='num'>31</td></tr><tr><td>5</td><td>Grep</td><td class='in'>&quot;RecordsProcessed|RecordsFailed&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Contracts\Domain\Models.cs</td><td class='num'>17.7s</td><td class='num'>0.4s</td><td class='num'>266</td></tr><tr><td>6</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Services\SalesforceBulkJobMonitor.cs offset=280 limit=60</td><td class='num'>23.4s</td><td class='num'>0.0s</td><td class='num'>830</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,414</td><td class='num'>2</td><td>Grep</td></tr><tr><td>2</td><td class='num'>9,052</td><td class='num'>2</td><td>Grep</td></tr><tr><td>3</td><td class='num'>9,381</td><td class='num'>17</td><td>Grep</td></tr><tr><td>4</td><td class='num'>10,047</td><td class='num'>3</td><td>Grep</td></tr><tr><td>5</td><td class='num'>10,437</td><td class='num'>20</td><td>Grep</td></tr><tr><td>6</td><td class='num'>11,055</td><td class='num'>5</td><td>Read</td></tr><tr><td>7</td><td class='num'>12,493</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b ok">correct</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">22.7s</div><div class="ml">answer time · startup 6.4s excluded</div></div>
+    <div class="m"><div class="mv">$0.107</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">44,809</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,255</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 4</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">8.5s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 13,170 · cache read 31,632 · total 46,064 · tool results ≈ 7,237 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">For each record type (Account, PartFamily, Part), `BulkUpsertPipelineService.RunAsync` computes `attempted = result.RecordsProcessed + result.RecordsFailed` from the `BulkJobResult` returned by Salesforce&#x27;s Bulk API monitor, and logs both `attempted` and `RecordsProcessed` (`qms-api-functions/Services/BulkUpsertPipelineService.cs:154-177`). These counts are persisted via `AzureRepository.InsertLogAsync`, which calls the `dbo.QMS_Insert_Log` stored procedure with `@records_attempted` and `@records_processed` parameters (`qms-api-functions/Repository/AzureRepository.cs:39-106`). The underlying `RecordsProcessed`/`RecordsFailed` fields come from Salesforce&#x27;s job status (`SalesforceBulkJob.NumberRecordsProcessed`/failed) via `SalesforceBulkJobMonitor`.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Services/BulkUpsertPipelineService.cs&quot;, &quot;symbol&quot;: &quot;BulkUpsertPipelineService.RunAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Repository/AzureRepository.cs&quot;, &quot;symbol&quot;: &quot;AzureRepository.InsertLogAsync&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Contracts/Domain/Models.cs&quot;, &quot;symbol&quot;: &quot;BulkJobResult&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs</code> <b>BulkUpsertPipelineService.RunAsync</b></li><li><code>qms-repo/qms-api-functions/Repository/AzureRepository.cs</code> <b>AzureRepository.InsertLogAsync</b></li><li><code>qms-repo/qms-api-functions/Contracts/Domain/Models.cs</code> <b>BulkJobResult</b></li></ul>
+  <p class="small">Expected: qms-repo BulkUpsertPipelineService.RunAsync; qms-repo AzureRepository.InsertLogAsync</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.2s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;track number of records attempted versus successfully processed&quot; + 3 alternatives, 5 identifiers, hypothetical_code [repo=qms-repo]</td><td class='num'>6.3s</td><td class='num'>2.2s</td><td class='num'>2,476</td></tr><tr><td>3</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Repository/AzureRepository.cs:1-136</td><td class='num'>14.7s</td><td class='num'>0.1s</td><td class='num'>1,827</td></tr><tr><td>4</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/Services/BulkUpsertPipelineService.cs:49-277</td><td class='num'>15.6s</td><td class='num'>0.1s</td><td class='num'>2,814</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,323</td><td class='num'>9</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,651</td><td class='num'>30</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,653</td><td class='num'>2</td><td>read_code, read_code</td></tr><tr><td>4</td><td class='num'>18,182</td><td class='num'>1</td><td>answer</td></tr></table>
+</div></div></div></details><details id='c019'><summary>c019 — How does QMS associate a Part with its corresponding Part Family?</summary><div class='body'><p class='small'>Repo: qms-repo · Expected answer: qms-repo PartCsvBuilder · type natural</p><div class='cols'>
+<div class="card grep">
+  <h4>Grep + read (built-in tools) <span class="b bad">missed</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">24.6s</div><div class="ml">answer time · startup 0.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.066</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">59,174</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">1,180</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">6 / 5</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">10.7s, call 3</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 11 · cache written 5,418 · cache read 53,745 · total 60,354 · tool results ≈ 1,333 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">QMS links Parts to Part Families via a Salesforce external-ID lookup during the CQ (Compliance Quest) upsert CSV generation. Each `Item` carries a `FamilyCode` (sourced from Syteline), and `PartCsvBuilder.Build` writes it into the `compliancequest__Part_Family__r.CQ_BOB_External_Id__c` column, letting Salesforce resolve the matching Part Family record by that external ID. If the item&#x27;s family code isn&#x27;t among the set of codes used by active items, it falls back to a generic `&quot;Part&quot;` family.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/CsvMapper/PartCsvBuilder.cs&quot;, &quot;symbol&quot;: &quot;PartCsvBuilder.Build&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/Contracts/Domain/Models.cs&quot;, &quot;symbol&quot;: &quot;Item&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/CsvMapper/PartCsvBuilder.cs</code> <b>PartCsvBuilder.Build</b></li><li><code>qms-repo/qms-api-functions/Contracts/Domain/Models.cs</code> <b>Item</b></li></ul>
+  <p class="small">Expected: qms-repo PartCsvBuilder</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>Grep</td><td class='in'>&quot;PartFamily&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>4.6s</td><td class='num'>0.2s</td><td class='num'>239</td></tr><tr><td>2</td><td>Grep</td><td class='in'>&quot;PartFamily&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Repository\AzureRepository.cs</td><td class='num'>7.7s</td><td class='num'>0.2s</td><td class='num'>27</td></tr><tr><td>3</td><td>Grep</td><td class='in'>&quot;Family&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS</td><td class='num'>10.5s</td><td class='num'>0.2s</td><td class='num'>323</td></tr><tr><td>4</td><td>Grep</td><td class='in'>&quot;Family&quot; in C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\Contracts\Domain\Models.cs</td><td class='num'>13.6s</td><td class='num'>0.2s</td><td class='num'>122</td></tr><tr><td>5</td><td>Read</td><td class='in'>C:\Users\david.hernandez\source\repos\InteGr8_QMS\qms-api-functions\CsvMapper\PartCsvBuilder.cs</td><td class='num'>16.9s</td><td class='num'>0.0s</td><td class='num'>621</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>8,414</td><td class='num'>2</td><td>Grep</td></tr><tr><td>2</td><td class='num'>9,056</td><td class='num'>2</td><td>Grep</td></tr><tr><td>3</td><td class='num'>9,336</td><td class='num'>5</td><td>Grep</td></tr><tr><td>4</td><td class='num'>10,143</td><td class='num'>20</td><td>Grep</td></tr><tr><td>5</td><td class='num'>10,542</td><td class='num'>2</td><td>Read</td></tr><tr><td>6</td><td class='num'>11,683</td><td class='num'>1</td><td>answer</td></tr></table>
+</div>
+<div class="card mcp">
+  <h4>Code-search (MCP tools) <span class="b bad">missed</span></h4>
+  <div class="grid">
+    <div class="m"><div class="mv">16.3s</div><div class="ml">answer time · startup 6.0s excluded</div></div>
+    <div class="m"><div class="mv">$0.074</div><div class="ml">cost (est.)</div></div>
+    <div class="m"><div class="mv">39,624</div><div class="ml">context tokens read · summed over turns</div></div>
+    <div class="m"><div class="mv">895</div><div class="ml">output tokens</div></div>
+    <div class="m"><div class="mv">4 / 4</div><div class="ml">turns / tool calls</div></div>
+    <div class="m"><div class="mv">6.4s, call 2</div><div class="ml">code first seen</div></div>
+  </div>
+  <p class="small">Token detail: fresh input 7 · cache written 8,474 · cache read 31,143 · total 40,519 · tool results ≈ 3,624 tokens</p>
+  <h5>Response</h5>
+  <pre class="resp">Each Syteline `Item` carries a `FamilyCode`, which QMS derives into a unique `PartFamily` CSV (named/keyed by that code, defaulting unmatched/obsolete codes to a generic `&quot;Part&quot;` family). When building the Part CSV, QMS links each part to its family via the lookup field `compliancequest__Part_Family__r.CQ_BOB_External_Id__c`, setting its value to the item&#x27;s trimmed `FamilyCode` if that family is active, otherwise falling back to `&quot;Part&quot;`. This external-ID relationship is what Salesforce&#x27;s bulk upsert uses to associate each Part record with its Part Family record.
+
+CITATIONS: [{&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/CsvMapper/PartCsvBuilder.cs&quot;, &quot;symbol&quot;: &quot;PartCsvBuilder.Build&quot;}, {&quot;repo&quot;: &quot;qms-repo&quot;, &quot;path&quot;: &quot;qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs&quot;, &quot;symbol&quot;: &quot;PartFamilyCsvBuilder.Build&quot;}]</pre>
+  <h5>Citations</h5><ul class="cites"><li><code>qms-repo/qms-api-functions/CsvMapper/PartCsvBuilder.cs</code> <b>PartCsvBuilder.Build</b></li><li><code>qms-repo/qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs</code> <b>PartFamilyCsvBuilder.Build</b></li></ul>
+  <p class="small">Expected: qms-repo PartCsvBuilder</p>
+  <h5>Tool calls</h5>
+  <table class="t"><tr><th>#</th><th>tool</th><th>arguments</th><th>at</th><th>took</th><th>result tokens</th></tr><tr><td>1</td><td>list_repos</td><td class='in'>{}</td><td class='num'>2.3s</td><td class='num'>0.1s</td><td class='num'>120</td></tr><tr><td>2</td><td>search_code</td><td class='in'>&quot;How does QMS associate a Part with its corresponding Part Family?&quot; + 3 alternatives, 4 identifiers [repo=qms-repo]</td><td class='num'>5.3s</td><td class='num'>1.0s</td><td class='num'>2,187</td></tr><tr><td>3</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/CsvMapper/PartCsvBuilder.cs:1-</td><td class='num'>9.0s</td><td class='num'>0.1s</td><td class='num'>767</td></tr><tr><td>4</td><td>read_code</td><td class='in'>qms-repo/qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs:1-</td><td class='num'>9.6s</td><td class='num'>0.0s</td><td class='num'>551</td></tr></table>
+  <h5>Per turn</h5>
+  <table class="t"><tr><th>turn</th><th>context read</th><th>output</th><th>tools</th></tr><tr><td>1</td><td class='num'>7,324</td><td class='num'>5</td><td>list_repos</td></tr><tr><td>2</td><td class='num'>7,640</td><td class='num'>25</td><td>search_code</td></tr><tr><td>3</td><td class='num'>11,174</td><td class='num'>2</td><td>read_code, read_code</td></tr><tr><td>4</td><td class='num'>13,486</td><td class='num'>3</td><td>answer</td></tr></table>
+</div></div></div></details>
+
+<h2>How to read this</h2>
+<div class="note">One run per question per arm, questions written by the project owner, two small C# repos, headless Claude Code (not Claude Desktop). "Correct" = a citation matched the expected code (frozen rule in <code>evals/agent/prompt_v1.md</code>). Cost is Claude Code's list-price estimate; a Pro plan is not billed per token. Answer time starts when the question is sent, so process and MCP-server start-up are excluded. The code-search index was built beforehand; its build time and staleness are not counted.</div>
+</main></body></html>

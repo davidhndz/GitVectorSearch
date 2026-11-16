@@ -222,3 +222,8 @@ __marimo__/
 # Local search index: derived data that contains chunks of indexed source code
 data/
 data-*/
+
+# Agent-trial raw event streams contain tool results with repo source code: keep them local.
+# summary.jsonl, report.html and runs.csv (no raw code) are tracked.
+evals/results/agent/**/*.jsonl
+!evals/results/agent/**/summary.jsonl
