@@ -227,3 +227,6 @@ data-*/
 # summary.jsonl, report.html and runs.csv (no raw code) are tracked.
 evals/results/agent/**/*.jsonl
 !evals/results/agent/**/summary.jsonl
+
+# Claude Code local settings
+.claude/

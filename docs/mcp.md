@@ -32,7 +32,7 @@ finds, so the server contains no LLM.
 ```
 
 To point it at the Python experiment index instead, add
-`"env": {"CODESEARCH_DATA_DIR": "data-python", "CODESEARCH_REGISTRY": "repos.python.yaml"}`.
+`"env": {"CODESEARCH_DATA_DIR": "data-python", "CODESEARCH_REGISTRY": "evals/registries/python.yaml"}`.
 
 To exercise the same stdio path without Desktop: `python scripts/mcp_smoke.py "your question"`.
 
@@ -52,4 +52,10 @@ To exercise the same stdio path without Desktop: `python scripts/mcp_smoke.py "y
 - Searching all repos is less accurate than naming one (MRR 0.62 vs 0.57 on the Python set), so the tool
   description asks the model to pass `repo` when it knows it.
 - Logs go to stderr only; stdout is the protocol channel.
-- Not built yet: shared hosting with per-repo access control, JavaScript/TypeScript/HTML/CSS, an agent trial.
+- List arguments (`alternatives`, `identifiers`) must be sent as arrays of strings. In an agent trial, half of the
+  first attempts failed validation because the tool text read like prose; per-argument "JSON array of strings"
+  descriptions removed the failures (21 of 42 searches rejected before, 0 of 22 after; see
+  `evals/results/agent/js40b/`). Keep wording like that when editing the tool descriptions.
+- Agent trial: `scripts/agent/agent_trial.py` drives headless Claude Code against these tools and
+  `scripts/agent/js_agent_report.py` builds the per-query report (see `docs/HANDOFF.md`).
+- Not built yet: shared hosting with per-repo access control, HTML/CSS/SQL chunking.
