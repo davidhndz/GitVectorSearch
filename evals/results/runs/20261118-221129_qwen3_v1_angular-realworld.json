@@ -1,0 +1,1160 @@
+{
+  "created_at": "2026-11-18T22:11:29+00:00",
+  "label": "v1_angular-realworld",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": true,
+  "run": {
+    "git_sha": "263edb05938af46248c7bd552ba55e0919583b66",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-js"
+    },
+    "question_files": {
+      "js_angular-realworld.yaml": "61d824437572"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 24,
+      "mrr": 0.4681041181041181,
+      "mrr_ci": [
+        0.32130924630924634,
+        0.6282051282051282
+      ],
+      "recall": {
+        "1": 0.2916666666666667,
+        "3": 0.5,
+        "5": 0.7083333333333334,
+        "10": 0.8333333333333334,
+        "20": 0.9583333333333334
+      }
+    },
+    "type=config": {
+      "n": 3,
+      "mrr": 0.8333333333333334,
+      "mrr_ci": [
+        0.5,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6666666666666666,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 3,
+      "mrr": 0.3055555555555555,
+      "mrr_ci": [
+        0.19444444444444442,
+        0.5
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.3333333333333333,
+        "5": 0.6666666666666666,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 5,
+      "mrr": 0.6553846153846153,
+      "mrr_ci": [
+        0.28615384615384615,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6,
+        "3": 0.6,
+        "5": 0.8,
+        "10": 0.8,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 5,
+      "mrr": 0.49000000000000005,
+      "mrr_ci": [
+        0.13999999999999999,
+        0.8400000000000001
+      ],
+      "recall": {
+        "1": 0.4,
+        "3": 0.4,
+        "5": 0.6,
+        "10": 0.8,
+        "20": 1.0
+      }
+    },
+    "type=test_bait": {
+      "n": 4,
+      "mrr": 0.2935606060606061,
+      "mrr_ci": [
+        0.15151515151515152,
+        0.4375
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.5,
+        "5": 0.75,
+        "10": 0.75,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 4,
+      "mrr": 0.22916666666666666,
+      "mrr_ci": [
+        0.0625,
+        0.4166666666666667
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.25,
+        "5": 0.5,
+        "10": 0.75,
+        "20": 0.75
+      }
+    },
+    "tuning set": {
+      "n": 18,
+      "mrr": 0.488027713027713,
+      "mrr_ci": [
+        0.32077182077182076,
+        0.6574721574721575
+      ],
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.5,
+        "5": 0.6666666666666666,
+        "10": 0.8333333333333334,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 6,
+      "mrr": 0.4083333333333334,
+      "mrr_ci": [
+        0.15833333333333333,
+        0.6666666666666666
+      ],
+      "recall": {
+        "1": 0.16666666666666666,
+        "3": 0.5,
+        "5": 0.8333333333333334,
+        "10": 0.8333333333333334,
+        "20": 0.8333333333333334
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "ja001",
+      "question": "How does the app wait a bit longer each time before asking the server again for the signed-in user's details, and what is the longest pause?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/core/auth/services/user.service.ts",
+          "symbol": "UserService.scheduleRetry",
+          "repo": "angular-realworld",
+          "lines": [
+            126,
+            146
+          ]
+        }
+      ],
+      "rank": 6,
+      "top": [
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.scheduleRetry",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.login",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.cancelRetry",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.register",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.purgeAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.isAuthenticated",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.update",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: AuthState",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/app.config.ts :: ConduitDebug",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.constructor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.logout",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit"
+      ]
+    },
+    {
+      "id": "ja002",
+      "question": "Where is the article text converted from its lightweight formatting syntax into sanitized HTML, with the converter library loaded only on demand?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/shared/pipes/markdown.pipe.ts",
+          "symbol": "MarkdownPipe",
+          "repo": "angular-realworld",
+          "lines": [
+            4,
+            14
+          ]
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/article/components/article-preview.component.ts :: ArticlePreviewComponent",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.submitForm",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.tags$",
+        "angular-realworld:src/app/shared/pipes/markdown.pipe.ts :: MarkdownPipe",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.addComment",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.constructor",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.addTag",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.constructor",
+        "angular-realworld:src/app/features/article/components/article-meta.component.ts :: ArticleMetaComponent",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.removeTag",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.onToggleFavorite",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: ArticleForm",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteArticle",
+        "angular-realworld:src/app/features/article/models/article-list-config.model.ts :: ArticleListConfig",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing"
+      ]
+    },
+    {
+      "id": "ja003",
+      "question": "When a writer types a topic label into the box, how does the form avoid adding blank entries or labels that are already there?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/article/pages/editor/editor.component.ts",
+          "symbol": "EditorComponent.addTag",
+          "repo": "angular-realworld",
+          "lines": [
+            58,
+            67
+          ]
+        }
+      ],
+      "rank": 12,
+      "top": [
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.submitForm",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: ArticleForm",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.submitForm",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthForm",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.addComment",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsForm",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.ngOnInit",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.submitForm",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.constructor",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.addTag",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.removeTag",
+        "angular-realworld:src/app/features/article/components/article-preview.component.ts :: ArticlePreviewComponent",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/models/article-list-config.model.ts :: ArticleListConfig",
+        "angular-realworld:src/app/shared/components/list-errors.component.ts :: ListErrorsComponent",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.constructor",
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.toggleFavorite",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.tags$"
+      ]
+    },
+    {
+      "id": "ja004",
+      "question": "How are failed server responses reshaped so the screens always get a list of problems plus the status number, even if the connection dropped?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/core/interceptors/error.interceptor.ts",
+          "symbol": "errorInterceptor",
+          "repo": "angular-realworld",
+          "lines": [
+            7,
+            54
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/shared/components/list-errors.component.ts :: ListErrorsComponent",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.cancelRetry",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.submitForm",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.scheduleRetry",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.setPageTo",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/features/profile/pages/profile/profile.component.ts :: ProfileComponent",
+        "angular-realworld:playwright.config.ts :: playwright.config",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/features/profile/services/profile.service.ts :: ProfileService",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.onPageChange",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.submitForm",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/core/models/errors.model.ts :: Errors"
+      ]
+    },
+    {
+      "id": "ja005",
+      "question": "Where is an obviously malformed email address rejected before anything is sent to the server on the sign-in and sign-up form?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/core/auth/auth.component.ts",
+          "symbol": "AuthComponent.submitForm",
+          "repo": "angular-realworld",
+          "lines": [
+            60,
+            90
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.submitForm",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthForm",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.constructor",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsForm",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.submitForm",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.register",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.login",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/core/auth/user.model.ts :: User",
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.submitForm",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.addComment",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: ArticleForm",
+        "angular-realworld:playwright.config.ts :: playwright.config",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit"
+      ]
+    },
+    {
+      "id": "ja006",
+      "question": "When a visitor who isn't signed in clicks the like button on an article, where are they sent instead?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/article/components/favorite-button.component.ts",
+          "symbol": "FavoriteButtonComponent.toggleFavorite",
+          "repo": "angular-realworld",
+          "lines": [
+            50,
+            78
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.toggleFavorite",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.constructor",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.constructor",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/components/article-preview.component.ts :: ArticlePreviewComponent",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.onToggleFavorite",
+        "angular-realworld:src/app/features/profile/components/profile-favorites.component.ts :: ProfileFavoritesComponent",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.addComment",
+        "angular-realworld:src/app/app.routes.ts :: app.routes",
+        "angular-realworld:src/app/features/profile/components/profile-articles.component.ts :: ProfileArticlesComponent",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteArticle",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteComment",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/features/profile/components/follow-button.component.ts :: FollowButtonComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/models/article.model.ts :: Article",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.constructor"
+      ]
+    },
+    {
+      "id": "ja007",
+      "question": "Which tab component builds the list filter for the posts a profile owner has liked rather than the ones they wrote?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/profile/components/profile-favorites.component.ts",
+          "symbol": "ProfileFavoritesComponent.ngOnInit",
+          "repo": "angular-realworld",
+          "lines": [
+            27,
+            42
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "angular-realworld:src/app/features/profile/components/profile-favorites.component.ts :: ProfileFavoritesComponent",
+        "angular-realworld:src/app/features/profile/components/profile-articles.component.ts :: ProfileArticlesComponent",
+        "angular-realworld:src/app/features/profile/pages/profile/profile.component.ts :: ProfileComponent",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/profile/profile.routes.ts :: profile.routes",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/models/article-list-config.model.ts :: ArticleListConfig",
+        "angular-realworld:src/app/features/profile/components/follow-button.component.ts :: FollowButtonComponent.constructor",
+        "angular-realworld:src/app/features/profile/components/follow-button.component.ts :: FollowButtonComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/features/article/components/article-preview.component.ts :: ArticlePreviewComponent",
+        "angular-realworld:src/app/features/article/components/article-comment.component.ts :: ArticleCommentComponent",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.setPageTo",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.constructor",
+        "angular-realworld:src/app/features/article/models/article.model.ts :: Article",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.removeTag",
+        "angular-realworld:src/app/features/profile/services/profile.service.ts :: ProfileService",
+        "angular-realworld:src/app/shared/components/list-errors.component.ts :: ListErrorsComponent",
+        "angular-realworld:src/app/app.routes.ts :: app.routes",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteComment"
+      ]
+    },
+    {
+      "id": "ja008",
+      "question": "Which call removes a single remark from an article on the server, given the remark's identifier and the article's identifier?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/article/services/comments.service.ts",
+          "symbol": "CommentsService.delete",
+          "repo": "angular-realworld",
+          "lines": [
+            23,
+            25
+          ]
+        }
+      ],
+      "rank": 13,
+      "top": [
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteComment",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteArticle",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.submitForm",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.addComment",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.onToggleFavorite",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.removeTag",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/components/article-preview.component.ts :: ArticlePreviewComponent",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.constructor",
+        "angular-realworld:src/app/features/article/components/article-comment.component.ts :: ArticleCommentComponent",
+        "angular-realworld:src/app/features/article/services/comments.service.ts :: CommentsService",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.toggleFavorite",
+        "angular-realworld:src/app/features/article/models/article.model.ts :: Article",
+        "angular-realworld:src/app/features/article/models/comment.model.ts :: Comment",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/article/components/article-meta.component.ts :: ArticleMetaComponent",
+        "angular-realworld:src/app/features/profile/components/profile-articles.component.ts :: ProfileArticlesComponent"
+      ]
+    },
+    {
+      "id": "ja009",
+      "question": "Which call makes the current user stop following another author on the backend?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/profile/services/profile.service.ts",
+          "symbol": "ProfileService.unfollow",
+          "repo": "angular-realworld",
+          "lines": [
+            31,
+            35
+          ]
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/features/profile/components/follow-button.component.ts :: FollowButtonComponent.toggleFollowing",
+        "angular-realworld:src/app/features/profile/pages/profile/profile.component.ts :: ProfileComponent",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.purgeAuth",
+        "angular-realworld:src/app/features/profile/services/profile.service.ts :: ProfileService",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/features/profile/components/follow-button.component.ts :: FollowButtonComponent.constructor",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.update",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/features/profile/models/profile.model.ts :: Profile",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.logout",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.isAuthenticated",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.cancelRetry",
+        "angular-realworld:src/app/features/article/components/article-comment.component.ts :: ArticleCommentComponent",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError"
+      ]
+    },
+    {
+      "id": "ja010",
+      "question": "On the single article page, how is the displayed like count adjusted locally after the like state flips, leaving things alone if no article is loaded?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/article/pages/article/article.component.ts",
+          "symbol": "ArticleComponent.onToggleFavorite",
+          "repo": "angular-realworld",
+          "lines": [
+            86,
+            95
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.onToggleFavorite",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/components/article-preview.component.ts :: ArticlePreviewComponent",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.setPageTo",
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.toggleFavorite",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.ngOnInit",
+        "angular-realworld:src/app/features/profile/components/profile-favorites.component.ts :: ProfileFavoritesComponent",
+        "angular-realworld:src/app/features/article/models/article.model.ts :: Article",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.onPageChange",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.addComment",
+        "angular-realworld:src/app/features/profile/components/profile-articles.component.ts :: ProfileArticlesComponent",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteComment",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.submitForm",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteArticle",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.constructor"
+      ]
+    },
+    {
+      "id": "ja011",
+      "question": "where do we stick the user's credentials on outgoing calls",
+      "type": "vague",
+      "holdout": true,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/core/interceptors/token.interceptor.ts",
+          "symbol": "tokenInterceptor",
+          "repo": "angular-realworld",
+          "lines": [
+            5,
+            14
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.register",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.login",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.constructor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.purgeAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.update",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.scheduleRetry",
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/app.config.ts :: ConduitDebug",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.isAuthenticated",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.submitForm",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.logout",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit",
+        "angular-realworld:src/app/features/profile/services/profile.service.ts :: ProfileService"
+      ]
+    },
+    {
+      "id": "ja012",
+      "question": "what happens when the app starts and there's nothing saved from a previous visit",
+      "type": "vague",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/app.config.ts",
+          "symbol": "initAuth",
+          "repo": "angular-realworld",
+          "lines": [
+            47,
+            67
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "angular-realworld:src/main.ts :: main",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/app.config.ts :: ConduitDebug",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.scheduleRetry",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/app.component.ts :: AppComponent",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.constructor",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: AuthState",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.constructor",
+        "angular-realworld:src/app/core/models/loading-state.model.ts :: LoadingState",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.logout",
+        "angular-realworld:src/app/app.routes.ts :: app.routes",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.logout",
+        "angular-realworld:src/app/app.config.ts :: Window",
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.constructor",
+        "angular-realworld:src/app/features/profile/profile.routes.ts :: profile.routes"
+      ]
+    },
+    {
+      "id": "ja013",
+      "question": "where do we point requests at the backend server",
+      "type": "vague",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/core/interceptors/api.interceptor.ts",
+          "symbol": "apiInterceptor",
+          "repo": "angular-realworld",
+          "lines": [
+            3,
+            6
+          ]
+        }
+      ],
+      "rank": 6,
+      "top": [
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:playwright.config.ts :: playwright.config",
+        "angular-realworld:src/app/core/interceptors/api.interceptor.ts :: apiInterceptor",
+        "angular-realworld:src/app/core/interceptors/token.interceptor.ts :: tokenInterceptor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.scheduleRetry",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.login",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.register",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/app.config.ts :: ConduitDebug",
+        "angular-realworld:src/app/app.routes.ts :: requireAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.constructor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/article/services/comments.service.ts :: CommentsService",
+        "angular-realworld:src/app/app.config.ts :: app.config"
+      ]
+    },
+    {
+      "id": "ja014",
+      "question": "how do we know if the person looking at a remark is the one who wrote it",
+      "type": "vague",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/article/components/article-comment.component.ts",
+          "symbol": "ArticleCommentComponent",
+          "repo": "angular-realworld",
+          "lines": [
+            10,
+            50
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.addTag",
+        "angular-realworld:src/app/features/article/components/article-comment.component.ts :: ArticleCommentComponent",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.addComment",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.deleteComment",
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.toggleFavorite",
+        "angular-realworld:src/app/features/profile/components/follow-button.component.ts :: FollowButtonComponent.toggleFollowing",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.submitForm",
+        "angular-realworld:src/app/core/auth/if-authenticated.directive.ts :: IfAuthenticatedDirective",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.onToggleFavorite",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.submitForm",
+        "angular-realworld:src/app/app.routes.ts :: requireAuth",
+        "angular-realworld:src/app/features/article/models/comment.model.ts :: Comment",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.isAuthenticated",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.ngOnInit"
+      ]
+    },
+    {
+      "id": "ja015",
+      "question": "Which pages are loaded on demand, and which of them send a visitor to sign in when they aren't authenticated?",
+      "type": "module",
+      "holdout": true,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/app.routes.ts",
+          "symbol": "routes",
+          "repo": "angular-realworld",
+          "lines": [
+            14,
+            61
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/app.routes.ts :: app.routes",
+        "angular-realworld:src/app/app.routes.ts :: requireAuth",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/if-authenticated.directive.ts :: IfAuthenticatedDirective",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: AuthState",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.tags$",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.isAuthenticated",
+        "angular-realworld:src/app/features/profile/profile.routes.ts :: profile.routes",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.constructor",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.onPageChange",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.constructor",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.submitForm",
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.toggleFavorite"
+      ]
+    },
+    {
+      "id": "ja016",
+      "question": "How are the subpages under a user's page arranged, with one tab shown by default and another for liked posts?",
+      "type": "module",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/profile/profile.routes.ts",
+          "symbol": "routes",
+          "repo": "angular-realworld",
+          "lines": [
+            4,
+            24
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/features/profile/pages/profile/profile.component.ts :: ProfileComponent",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.onPageChange",
+        "angular-realworld:src/app/features/profile/profile.routes.ts :: profile.routes",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.setPageTo",
+        "angular-realworld:src/app/features/profile/services/profile.service.ts :: ProfileService",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/components/article-comment.component.ts :: ArticleCommentComponent",
+        "angular-realworld:src/app/features/article/components/favorite-button.component.ts :: FavoriteButtonComponent.constructor",
+        "angular-realworld:src/app/features/profile/components/follow-button.component.ts :: FollowButtonComponent.constructor",
+        "angular-realworld:src/app/core/layout/header.component.ts :: HeaderComponent",
+        "angular-realworld:src/app/features/profile/components/profile-favorites.component.ts :: ProfileFavoritesComponent",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.constructor",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.constructor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.update",
+        "angular-realworld:src/app/features/profile/components/profile-articles.component.ts :: ProfileArticlesComponent"
+      ]
+    },
+    {
+      "id": "ja017",
+      "question": "Where are the global HTTP middlewares and the startup hook registered, and in what order do the middlewares run?",
+      "type": "module",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/app.config.ts",
+          "symbol": "appConfig",
+          "repo": "angular-realworld",
+          "lines": [
+            69,
+            79
+          ]
+        }
+      ],
+      "rank": 6,
+      "top": [
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/core/interceptors/api.interceptor.ts :: apiInterceptor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.constructor",
+        "angular-realworld:src/app/core/interceptors/token.interceptor.ts :: tokenInterceptor",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.register",
+        "angular-realworld:playwright.config.ts :: playwright.config",
+        "angular-realworld:src/app/features/article/services/tags.service.ts :: TagsService",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.login",
+        "angular-realworld:src/app/features/article/services/comments.service.ts :: CommentsService",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/app.routes.ts :: app.routes",
+        "angular-realworld:src/app/app.routes.ts :: requireAuth"
+      ]
+    },
+    {
+      "id": "ja018",
+      "question": "How long does the browser-driven end-to-end test setup wait for the dev server to come up, and when does it reuse one already running?",
+      "type": "config",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "playwright.config.ts",
+          "symbol": "defineConfig",
+          "repo": "angular-realworld",
+          "lines": [
+            8,
+            23
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "angular-realworld:playwright.config.ts :: playwright.config",
+        "angular-realworld:src/test-setup.ts :: test-setup",
+        "angular-realworld:vitest.config.ts :: vitest.config",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/main.ts :: main",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.submitForm",
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/app.config.ts :: ConduitDebug",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/app.config.ts :: Window",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.scheduleRetry",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/core/interceptors/api.interceptor.ts :: apiInterceptor",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/app.config.ts :: app.config"
+      ]
+    },
+    {
+      "id": "ja019",
+      "question": "Which files does the unit test runner pick up, and what simulated browser environment and shortcut for importing from the source folder does it use?",
+      "type": "config",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "vitest.config.ts",
+          "symbol": "defineConfig",
+          "repo": "angular-realworld",
+          "lines": [
+            5,
+            26
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "angular-realworld:src/test-setup.ts :: test-setup",
+        "angular-realworld:vitest.config.ts :: vitest.config",
+        "angular-realworld:playwright.config.ts :: playwright.config",
+        "angular-realworld:src/app/app.config.ts :: ConduitDebug",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/main.ts :: main",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.submitForm",
+        "angular-realworld:src/app/features/profile/profile.routes.ts :: profile.routes",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/core/auth/auth.component.ts :: AuthComponent.ngOnInit",
+        "angular-realworld:src/app/app.config.ts :: Window",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/app.config.ts :: app.config",
+        "angular-realworld:src/app/core/interceptors/api.interceptor.ts :: apiInterceptor",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/app.routes.ts :: requireAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/shared/pipes/default-image.pipe.ts :: DefaultImagePipe",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.register"
+      ]
+    },
+    {
+      "id": "ja020",
+      "question": "What picture is shown for a user who hasn't uploaded an avatar?",
+      "type": "config",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/shared/pipes/default-image.pipe.ts",
+          "symbol": "DefaultImagePipe",
+          "repo": "angular-realworld",
+          "lines": [
+            3,
+            8
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "angular-realworld:src/app/shared/pipes/default-image.pipe.ts :: DefaultImagePipe",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/core/auth/user.model.ts :: User",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.isAuthenticated",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: AuthState",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.update",
+        "angular-realworld:src/app/features/profile/pages/profile/profile.component.ts :: ProfileComponent",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.register",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/features/profile/services/profile.service.ts :: ProfileService",
+        "angular-realworld:src/app/core/auth/if-authenticated.directive.ts :: IfAuthenticatedDirective",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.login",
+        "angular-realworld:src/app/core/layout/header.component.ts :: HeaderComponent",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.purgeAuth"
+      ]
+    },
+    {
+      "id": "ja021",
+      "question": "Should it clear the session when the lookup of the current user fails with a client-side error status, but not for a server outage?",
+      "type": "test_bait",
+      "holdout": true,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/core/auth/services/user.service.ts",
+          "symbol": "UserService.handleAuthError",
+          "repo": "angular-realworld",
+          "lines": [
+            100,
+            115
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.purgeAuth",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.scheduleRetry",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.isAuthenticated",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.cancelRetry",
+        "angular-realworld:src/app/app.config.ts :: ConduitDebug",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.update",
+        "angular-realworld:src/app/app.config.ts :: setupDebugInterface",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.constructor",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.logout",
+        "angular-realworld:src/app/features/profile/services/profile.service.ts :: ProfileService",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.login",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit"
+      ]
+    },
+    {
+      "id": "ja022",
+      "question": "Should it remove the saved credential and reset the signed-in user to nothing when the session ends?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/core/auth/services/user.service.ts",
+          "symbol": "UserService.purgeAuth",
+          "repo": "angular-realworld",
+          "lines": [
+            174,
+            180
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.scheduleRetry",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.purgeAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.login",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.setAuthUnavailable",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.register",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.logout",
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/core/auth/services/jwt.service.ts :: JwtService",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUserSync",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.isAuthenticated",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.update",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.getCurrentUser",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.cancelRetry",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.logout",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: AuthState",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.constructor",
+        "angular-realworld:src/app/features/settings/settings.component.ts :: SettingsComponent.ngOnInit"
+      ]
+    },
+    {
+      "id": "ja023",
+      "question": "Should it hit the other endpoint for the following-only list instead of the global one?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/article/services/articles.service.ts",
+          "symbol": "ArticlesService.query",
+          "repo": "angular-realworld",
+          "lines": [
+            12,
+            25
+          ]
+        }
+      ],
+      "rank": 11,
+      "top": [
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/core/interceptors/error.interceptor.ts :: errorInterceptor",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/models/article-list-config.model.ts :: ArticleListConfig",
+        "angular-realworld:src/app/features/profile/components/profile-favorites.component.ts :: ProfileFavoritesComponent",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.setPageTo",
+        "angular-realworld:src/app/features/profile/components/profile-articles.component.ts :: ProfileArticlesComponent",
+        "angular-realworld:src/app/app.config.ts :: ConduitDebug",
+        "angular-realworld:src/app/features/article/services/articles.service.ts :: ArticlesService",
+        "angular-realworld:src/app/features/profile/components/follow-button.component.ts :: FollowButtonComponent.toggleFollowing",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/core/auth/services/user.service.ts :: UserService.handleAuthError",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.constructor",
+        "angular-realworld:src/app/features/profile/pages/profile/profile.component.ts :: ProfileComponent",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.onPageChange",
+        "angular-realworld:src/app/core/interceptors/api.interceptor.ts :: apiInterceptor",
+        "angular-realworld:src/app/shared/components/list-errors.component.ts :: ListErrorsComponent",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.submitForm"
+      ]
+    },
+    {
+      "id": "ja024",
+      "question": "Make sure the page size and starting position are worked out from the page the reader is on.",
+      "type": "test_bait",
+      "holdout": true,
+      "repo": "angular-realworld",
+      "expected": [
+        {
+          "path": "src/app/features/article/components/article-list.component.ts",
+          "symbol": "ArticleListComponent.runQuery",
+          "repo": "angular-realworld",
+          "lines": [
+            111,
+            133
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.setPageTo",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.onPageChange",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.ngOnChanges",
+        "angular-realworld:src/app/features/article/components/article-list.component.ts :: ArticleListComponent.runQuery",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.ngOnInit",
+        "angular-realworld:src/app/features/profile/pages/profile/profile.component.ts :: ProfileComponent",
+        "angular-realworld:playwright.config.ts :: playwright.config",
+        "angular-realworld:src/app/features/profile/profile.routes.ts :: profile.routes",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.ngOnInit",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.constructor",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.tags$",
+        "angular-realworld:src/app/features/article/pages/home/home.component.ts :: HomeComponent.constructor",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.constructor",
+        "angular-realworld:src/app/core/layout/footer.component.ts :: FooterComponent",
+        "angular-realworld:src/app/features/article/pages/article/article.component.ts :: ArticleComponent.toggleFollowing",
+        "angular-realworld:src/app/app.config.ts :: initAuth",
+        "angular-realworld:src/app/features/article/components/article-meta.component.ts :: ArticleMetaComponent",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.removeTag",
+        "angular-realworld:src/app/features/article/pages/editor/editor.component.ts :: EditorComponent.submitForm"
+      ]
+    }
+  ]
+}

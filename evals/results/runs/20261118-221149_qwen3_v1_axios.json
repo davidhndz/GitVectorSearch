@@ -1,0 +1,1187 @@
+{
+  "created_at": "2026-11-18T22:11:49+00:00",
+  "label": "v1_axios",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": true,
+  "run": {
+    "git_sha": "263edb05938af46248c7bd552ba55e0919583b66",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-js"
+    },
+    "question_files": {
+      "js_axios.yaml": "aabb9db5b657"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 24,
+      "mrr": 0.6868897306397307,
+      "mrr_ci": [
+        0.5311868686868687,
+        0.8483796296296297
+      ],
+      "recall": {
+        "1": 0.5833333333333334,
+        "3": 0.75,
+        "5": 0.8333333333333334,
+        "10": 0.875,
+        "20": 0.9166666666666666
+      }
+    },
+    "type=config": {
+      "n": 4,
+      "mrr": 0.675,
+      "mrr_ci": [
+        0.35,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.75,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 4,
+      "mrr": 0.75,
+      "mrr_ci": [
+        0.25,
+        1.0
+      ],
+      "recall": {
+        "1": 0.75,
+        "3": 0.75,
+        "5": 0.75,
+        "10": 0.75,
+        "20": 0.75
+      }
+    },
+    "type=near_duplicate": {
+      "n": 4,
+      "mrr": 0.6875,
+      "mrr_ci": [
+        0.375,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.75,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 4,
+      "mrr": 0.7777777777777778,
+      "mrr_ci": [
+        0.3333333333333333,
+        1.0
+      ],
+      "recall": {
+        "1": 0.75,
+        "3": 0.75,
+        "5": 0.75,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=test_bait": {
+      "n": 4,
+      "mrr": 0.625,
+      "mrr_ci": [
+        0.125,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.75,
+        "5": 0.75,
+        "10": 0.75,
+        "20": 0.75
+      }
+    },
+    "type=vague": {
+      "n": 4,
+      "mrr": 0.6060606060606061,
+      "mrr_ci": [
+        0.2121212121212121,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.75,
+        "5": 0.75,
+        "10": 0.75,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 18,
+      "mrr": 0.6596801346801348,
+      "mrr_ci": [
+        0.4604377104377104,
+        0.8295454545454546
+      ],
+      "recall": {
+        "1": 0.5555555555555556,
+        "3": 0.7222222222222222,
+        "5": 0.8333333333333334,
+        "10": 0.8333333333333334,
+        "20": 0.8888888888888888
+      }
+    },
+    "holdout set": {
+      "n": 6,
+      "mrr": 0.7685185185185185,
+      "mrr_ci": [
+        0.47222222222222227,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6666666666666666,
+        "3": 0.8333333333333334,
+        "5": 0.8333333333333334,
+        "10": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "jx001",
+      "question": "How is the raw text block of response headers split into an object, combining repeated names with commas but keeping cookie-setting lines as a list?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/helpers/parseHeaders.js",
+          "symbol": "rawHeaders",
+          "repo": "axios",
+          "lines": [
+            27,
+            72
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/helpers/parseHeaders.js :: parseHeaders",
+        "axios:index.d.ts :: RawCommonResponseHeaders",
+        "axios:lib/core/Axios.js :: isHeadersBucket",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.toJSON",
+        "axios:index.d.ts :: RawAxiosResponseHeaders",
+        "axios:index.d.ts :: AxiosResponseHeaders",
+        "axios:index.d.ts :: CommonResponseHeaderKey",
+        "axios:lib/core/AxiosHeaders.js :: parseTokens",
+        "axios:lib/helpers/parseHeaders.js :: parseHeaders",
+        "axios:index.d.ts :: RawAxiosRequestHeaders",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.normalize",
+        "axios:lib/helpers/sanitizeHeaderValue.js :: toByteStringHeaderObject",
+        "axios:index.d.ts :: CommonResponseHeadersList",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.toString",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.getSetCookie",
+        "axios:lib/core/AxiosHeaders.js :: buildAccessors",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.get",
+        "axios:lib/core/mergeConfig.js :: headersToObject",
+        "axios:scripts/benchmark-merge-config.js :: headers",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders"
+      ]
+    },
+    {
+      "id": "jx002",
+      "question": "Where do we compute how many bytes per second are moving, using a rolling window of recent timestamps?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/helpers/speedometer.js",
+          "symbol": "speedometer",
+          "repo": "axios",
+          "lines": [
+            3,
+            53
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/helpers/speedometer.js :: speedometer",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream._transform",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream.constructor",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateDataURLBytes",
+        "axios:lib/helpers/progressEventReducer.js :: progressEventReducer",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: base64Bytes",
+        "axios:lib/helpers/trackStream.js :: readBytes",
+        "axios:lib/helpers/trackStream.js :: trackStream",
+        "axios:lib/helpers/formDataToBlob.js :: stringBytes",
+        "axios:docs/scripts/selectLatestSponsorsBySlug.js :: selectLatestSponsorsBySlug",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: hexValue",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimatePercentDecodedBase64BufferAllocation",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: isPercentEncodedByte",
+        "axios:lib/core/dispatchRequest.js :: elapsedSince",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateBase64BufferAllocation",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateDataURLBufferAllocation",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimatePercentDecodedBase64Bytes",
+        "axios:lib/helpers/shouldBypassProxy.js :: ipToBytes",
+        "axios:lib/helpers/throttle.js :: throttle",
+        "axios:lib/core/dispatchRequest.js :: resolveClock"
+      ]
+    },
+    {
+      "id": "jx003",
+      "question": "Which stream fixes up deflate-compressed data that arrives without its two-byte starting marker?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/helpers/ZlibHeaderTransformStream.js",
+          "symbol": "ZlibHeaderTransformStream",
+          "repo": "axios",
+          "lines": [
+            5,
+            27
+          ]
+        }
+      ],
+      "rank": 9,
+      "top": [
+        "axios:lib/utils.js :: stripBOM",
+        "axios:lib/helpers/formDataToStream.js :: formDataToStream",
+        "axios:lib/helpers/trackStream.js :: trackStream",
+        "axios:lib/helpers/formDataToStream.js :: FormDataPart",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimatePercentDecodedBase64BufferAllocation",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateDataURLBytes",
+        "axios:lib/helpers/trackStream.js :: streamChunk",
+        "axios:lib/adapters/fetch.js :: cancelProbeBody",
+        "axios:lib/helpers/ZlibHeaderTransformStream.js :: ZlibHeaderTransformStream",
+        "axios:lib/adapters/http.js :: flushOnFinish",
+        "axios:lib/helpers/formDataToStream.js :: formDataToStream",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream._transform",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream.constructor",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateDataURLBufferAllocation",
+        "axios:lib/helpers/formDataToBlob.js :: stringBytes",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream._read",
+        "axios:lib/helpers/trackStream.js :: readBytes",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimatePercentDecodedBase64Bytes",
+        "axios:tests/unit/adapters/http.test.js :: http.test",
+        "axios:tests/unit/estimateDataURLDecodedBytes.test.js :: estimateDataURLDecodedBytes.test"
+      ]
+    },
+    {
+      "id": "jx004",
+      "question": "What fields does the object handed to a callback reporting how much of an upload or download has finished contain?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "index.d.ts",
+          "symbol": "AxiosProgressEvent",
+          "repo": "axios",
+          "lines": [
+            372,
+            383
+          ]
+        },
+        {
+          "path": "index.d.cts",
+          "symbol": "AxiosProgressEvent",
+          "repo": "axios",
+          "lines": [
+            503,
+            514
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:index.d.ts :: AxiosProgressEvent",
+        "axios:lib/helpers/progressEventReducer.js :: progressEventReducer",
+        "axios:lib/helpers/trackStream.js :: trackStream",
+        "axios:index.d.ts :: MaxDownloadRate",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream._transform",
+        "axios:examples/upload/server.js :: server",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream.constructor",
+        "axios:examples/postMultipartFormData/server.js :: server",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/helpers/progressEventReducer.js :: progressEventDecorator",
+        "axios:tests/smoke/esm/tests/progress.smoke.test.js :: progress.smoke.test",
+        "axios:index.d.ts :: MaxUploadRate",
+        "axios:tests/browser/progress.browser.test.js :: progress.browser.test",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream._read",
+        "axios:lib/helpers/formDataToStream.js :: formDataToStream",
+        "axios:tests/smoke/cjs/tests/progress.smoke.test.cjs :: progress.smoke.test",
+        "axios:tests/browser/progress.browser.test.js :: progress.browser.test",
+        "axios:lib/helpers/formDataToStream.js :: FormDataPart",
+        "axios:lib/adapters/fetch.js :: fetch",
+        "axios:tests/browser/progress.browser.test.js :: MockXMLHttpRequest.getListenerCount"
+      ]
+    },
+    {
+      "id": "jx005",
+      "question": "Predict the memory Node will reserve when turning the body of an inline data link into a buffer, after undoing percent-escapes, rather than the fetch-style decoded size.",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/helpers/estimateDataURLDecodedBytes.js",
+          "symbol": "estimateDataURLBufferAllocation",
+          "repo": "axios",
+          "lines": [
+            184,
+            193
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateDataURLBufferAllocation",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimatePercentDecodedBase64BufferAllocation",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimatePercentDecodedBase64Bytes",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateDataURLDecodedBytes",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: isHexDigit",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateDataURLBytes",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: estimateBase64BufferAllocation",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: isPercentEncodedByte",
+        "axios:lib/adapters/fetch.js :: factory",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: base64Bytes",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: hexValue",
+        "axios:lib/helpers/formDataToBlob.js :: stringBytes",
+        "axios:lib/adapters/fetch.js :: decodeURIComponentSafe",
+        "axios:lib/helpers/speedometer.js :: speedometer",
+        "axios:lib/helpers/estimateDataURLDecodedBytes.js :: isBase64Whitespace",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream._transform",
+        "axios:tests/unit/estimateDataURLDecodedBytes.test.js :: estimateDataURLDecodedBytes.test",
+        "axios:lib/utils.js :: isBuffer",
+        "axios:lib/helpers/fromDataURI.js :: fromDataURI",
+        "axios:tests/setup/formBodyLengthCases.js :: formBodyLengthCases"
+      ]
+    },
+    {
+      "id": "jx006",
+      "question": "Drop all registered request and response hooks at once instead of removing a single one by the number it returned.",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/core/InterceptorManager.js",
+          "symbol": "InterceptorManager.clear",
+          "repo": "axios",
+          "lines": [
+            137,
+            147
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "axios:lib/core/InterceptorManager.js :: InterceptorManager.eject",
+        "axios:lib/core/InterceptorManager.js :: InterceptorManager.forEach",
+        "axios:index.d.ts :: AxiosInterceptorManager",
+        "axios:lib/core/InterceptorManager.js :: InterceptorManager.clear",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.clear",
+        "axios:lib/core/InterceptorManager.js :: trimHandlers",
+        "axios:lib/core/InterceptorManager.js :: syncHandlerEntries",
+        "axios:lib/core/InterceptorManager.js :: countHandlers",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.delete",
+        "axios:tests/browser/interceptors.browser.test.js :: interceptors.browser.test",
+        "axios:lib/core/methodList.js :: methodList",
+        "axios:tests/smoke/esm/tests/interceptors.smoke.test.js :: interceptors.smoke.test",
+        "axios:lib/adapters/http.js :: stripMatchingHeaders",
+        "axios:lib/core/InterceptorManager.js :: InterceptorManager.constructor",
+        "axios:tests/smoke/cjs/tests/interceptors.smoke.test.cjs :: interceptors.smoke.test",
+        "axios:lib/cancel/CancelToken.js :: CancelToken.unsubscribe",
+        "axios:tests/browser/cancel.browser.test.js :: MockXMLHttpRequest.getAllResponseHeaders",
+        "axios:tests/browser/interceptors.browser.test.js :: interceptors.browser.test",
+        "axios:lib/core/dispatchRequest.js :: elapsedSince",
+        "axios:tests/unit/adapters/directAgent.test.js :: directAgent.test"
+      ]
+    },
+    {
+      "id": "jx007",
+      "question": "Where are the shortcut calls generated for verbs that send a body, including the variants that force multipart encoding?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/core/Axios.js",
+          "symbol": "forEachMethodWithData",
+          "repo": "axios",
+          "lines": [
+            340,
+            365
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/core/Axios.js :: Axios",
+        "axios:lib/core/createMultipartBody.js :: createMultipartBody",
+        "axios:examples/postMultipartFormData/server.js :: server",
+        "axios:examples/server.js :: send200",
+        "axios:examples/server.js :: sendResponse",
+        "axios:lib/adapters/fetch.js :: factory",
+        "axios:examples/server.js :: send404",
+        "axios:lib/helpers/formDataToStream.js :: FormDataPart",
+        "axios:lib/helpers/formDataToStream.js :: formDataToStream",
+        "axios:index.d.ts :: ContentType",
+        "axios:lib/adapters/fetch.js :: factory",
+        "axios:tests/setup/formBodyLengthCases.js :: formBodyLengthCases",
+        "axios:tests/setup/formBodyLengthCases.js :: formBodyLengthCases",
+        "axios:lib/helpers/formDataToBlob.js :: formDataToBlob",
+        "axios:tests/module/esm/tests/helpers/esm-fetch-types.ts :: constructResponse",
+        "axios:tests/module/cjs/tests/helpers/cjs-fetch-types.ts :: constructResponse",
+        "axios:tests/unit/adapters/http.test.js :: http.test",
+        "axios:lib/helpers/formDataToBlob.js :: formDataToBlob",
+        "axios:lib/helpers/formDataToStream.js :: formDataToStream",
+        "axios:tests/smoke/bun/tests/formData.smoke.test.ts :: formData.smoke.test"
+      ]
+    },
+    {
+      "id": "jx008",
+      "question": "How does a listener stop being told about a cancellation, as opposed to being added to the list of those who are told?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/cancel/CancelToken.js",
+          "symbol": "CancelToken.unsubscribe",
+          "repo": "axios",
+          "lines": [
+            91,
+            103
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "axios:lib/cancel/CancelToken.js :: CancelToken.subscribe",
+        "axios:lib/cancel/CancelToken.js :: CancelToken.unsubscribe",
+        "axios:lib/core/dispatchRequest.js :: throwIfCancellationRequested",
+        "axios:lib/adapters/fetch.js :: ignoreRejection",
+        "axios:lib/cancel/CancelToken.js :: CancelToken.throwIfRequested",
+        "axios:index.d.ts :: CancelToken",
+        "axios:lib/cancel/CancelToken.js :: CancelToken.constructor",
+        "axios:lib/cancel/isCancel.js :: isCancel",
+        "axios:lib/cancel/CancelToken.js :: CancelToken.toAbortSignal",
+        "axios:index.d.ts :: CancelStatic",
+        "axios:lib/cancel/CancelToken.js :: CancelToken.source",
+        "axios:lib/helpers/composeSignals.js :: composeSignals",
+        "axios:index.d.ts :: Cancel",
+        "axios:lib/core/InterceptorManager.js :: InterceptorManager.eject",
+        "axios:index.d.ts :: Canceler",
+        "axios:lib/cancel/CanceledError.js :: CanceledError",
+        "axios:index.d.ts :: CancelTokenStatic",
+        "axios:lib/core/InterceptorManager.js :: syncHandlerEntries",
+        "axios:index.d.ts :: CancelTokenSource",
+        "axios:tests/browser/progress.browser.test.js :: ProgressEventTarget"
+      ]
+    },
+    {
+      "id": "jx009",
+      "question": "how do we avoid leaking credentials when a redirect sends us to a different site",
+      "type": "vague",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/adapters/http.js",
+          "symbol": "dispatchBeforeRedirect",
+          "repo": "axios",
+          "lines": [
+            292,
+            320
+          ]
+        },
+        {
+          "path": "lib/adapters/http.js",
+          "symbol": "isSameOriginRedirect",
+          "repo": "axios",
+          "lines": [
+            334,
+            345
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/adapters/http.js :: isSameOriginRedirect",
+        "axios:lib/adapters/fetch.js :: maybeWithAuthCredentials",
+        "axios:index.d.ts :: AxiosBasicCredentials",
+        "axios:lib/adapters/http.js :: dispatchBeforeRedirect",
+        "axios:lib/adapters/http.js :: setProxy",
+        "axios:lib/core/buildFullPath.js :: redactFragment",
+        "axios:lib/adapters/fetch.js :: decodeURIComponentSafe",
+        "axios:lib/helpers/cookies.js :: cookies",
+        "axios:lib/adapters/http.js :: decodeURIComponentSafe",
+        "axios:lib/helpers/resolveConfig.js :: resolveConfig",
+        "axios:lib/core/buildFullPath.js :: redactSensitiveURLParts",
+        "axios:tests/unit/adapters/http.test.js :: http.test",
+        "axios:tests/unit/adapters/http.test.js :: http.test",
+        "axios:tests/unit/adapters/http.test.js :: http.test",
+        "axios:lib/helpers/resolveConfig.js :: readCookie",
+        "axios:lib/core/AxiosError.js :: redactConfig",
+        "axios:tests/smoke/esm/tests/auth.smoke.test.js :: auth.smoke.test",
+        "axios:lib/core/AxiosError.js :: AxiosError",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:tests/smoke/cjs/tests/auth.smoke.test.cjs :: auth.smoke.test"
+      ]
+    },
+    {
+      "id": "jx010",
+      "question": "what happens if someone fires off a call with no address at all",
+      "type": "vague",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/core/assertValidRequestUrl.js",
+          "symbol": "assertValidRequestUrl",
+          "repo": "axios",
+          "lines": [
+            7,
+            62
+          ]
+        }
+      ],
+      "rank": 11,
+      "top": [
+        "axios:lib/adapters/http.js :: normalizeLookup",
+        "axios:lib/helpers/shouldBypassProxy.js :: isIPv6Unspecified",
+        "axios:lib/adapters/http.js :: resolveFamily",
+        "axios:lib/adapters/http.js :: buildAddressEntry",
+        "axios:index.d.ts :: LookupAddressEntry",
+        "axios:lib/helpers/shouldBypassProxy.js :: isInSubnet",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:index.d.ts :: LookupAddress",
+        "axios:lib/helpers/shouldBypassProxy.js :: parseIPv4Octet",
+        "axios:index.d.ts :: AddressFamily",
+        "axios:lib/core/assertValidRequestUrl.js :: assertValidRequestUrl",
+        "axios:lib/helpers/shouldBypassProxy.js :: ipToBytes",
+        "axios:lib/helpers/shouldBypassProxy.js :: ipv4ToBytes",
+        "axios:lib/helpers/shouldBypassProxy.js :: ipv6ToBytes",
+        "axios:tests/unit/adapters/routingConsistency.test.js :: lookup",
+        "axios:lib/helpers/shouldBypassProxy.js :: normalizeCidrBase",
+        "axios:lib/helpers/shouldBypassProxy.js :: unmapIPv4MappedIPv6",
+        "axios:lib/helpers/shouldBypassProxy.js :: normalizeIPAddress",
+        "axios:lib/helpers/shouldBypassProxy.js :: parseCidrEntry",
+        "axios:lib/helpers/shouldBypassProxy.js :: isIPv4Loopback"
+      ]
+    },
+    {
+      "id": "jx011",
+      "question": "how do we tell we're in a regular web page and not a worker or a mobile app runtime",
+      "type": "vague",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/platform/common/utils.js",
+          "symbol": "hasStandardBrowserEnv",
+          "repo": "axios",
+          "lines": [
+            5,
+            24
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/platform/common/utils.js :: utils",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/helpers/shouldBypassProxy.js :: unmapIPv4MappedIPv6",
+        "axios:lib/helpers/shouldBypassProxy.js :: ipv4ToBytes",
+        "axios:lib/helpers/isURLSameOrigin.js :: isURLSameOrigin",
+        "axios:lib/platform/browser/index.js :: index",
+        "axios:lib/utils.js :: isReactNative",
+        "axios:lib/utils.js :: isReactNativeBlob",
+        "axios:lib/adapters/http.js :: isNodeNativeEnvProxySupported",
+        "axios:lib/helpers/cookies.js :: cookies",
+        "axios:lib/adapters/http.js :: isSameOriginRedirect",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/adapters/http.js :: isNodeEnvProxyEnabled",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/helpers/shouldBypassProxy.js :: isIPv4Loopback",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/utils.js :: isContextDefined",
+        "axios:lib/adapters/fetch.js :: factory"
+      ]
+    },
+    {
+      "id": "jx012",
+      "question": "what stops query parameters that contain themselves from looping forever",
+      "type": "vague",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/core/assertParamsAcyclic.js",
+          "symbol": "assertParamsAcyclic",
+          "repo": "axios",
+          "lines": [
+            6,
+            49
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "axios:lib/core/AxiosHeaders.js :: parseParameters",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.parseParameters",
+        "axios:lib/core/assertParamsAcyclic.js :: assertParamsAcyclic",
+        "axios:lib/helpers/AxiosURLSearchParams.js :: AxiosURLSearchParams",
+        "axios:docs/scripts/process-sponsors.js :: buildLinks",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders",
+        "axios:lib/helpers/AxiosURLSearchParams.js :: AxiosURLSearchParams",
+        "axios:lib/helpers/shouldBypassProxy.js :: trimTrailingDots",
+        "axios:lib/core/InterceptorManager.js :: trimHandlers",
+        "axios:lib/platform/browser/classes/URLSearchParams.js :: URLSearchParams",
+        "axios:lib/platform/node/classes/URLSearchParams.js :: URLSearchParams",
+        "axios:lib/core/buildFullPath.js :: redactFragment",
+        "axios:lib/core/mergeConfig.js :: mergeParams",
+        "axios:lib/helpers/AxiosURLSearchParams.js :: prototype.toString",
+        "axios:lib/adapters/fetch.js :: decodeURIComponentSafe",
+        "axios:lib/adapters/http.js :: decodeURIComponentSafe",
+        "axios:lib/helpers/formDataToJSON.js :: throwIfDepthExceeded",
+        "axios:lib/helpers/toFormData.js :: toFormData",
+        "axios:lib/helpers/toFormData.js :: removeBrackets",
+        "axios:lib/helpers/AxiosURLSearchParams.js :: prototype.append"
+      ]
+    },
+    {
+      "id": "jx013",
+      "question": "Which lookup table decides, for each individual setting, how the per-call value is combined with the instance-wide one?",
+      "type": "module",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/core/mergeConfig.js",
+          "symbol": "mergeMap",
+          "repo": "axios",
+          "lines": [
+            153,
+            188
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/core/mergeConfig.js :: mergeConfig",
+        "axios:lib/adapters/http.js :: normalizeLookup",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/adapters/http.js :: getTunnelingAgent",
+        "axios:lib/core/mergeConfig.js :: getMergedValue",
+        "axios:lib/adapters/fetch.js :: fetch",
+        "axios:lib/utils.js :: merge",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders",
+        "axios:lib/core/mergeConfig.js :: mergeDirectKeys",
+        "axios:lib/core/mergeConfig.js :: valueFromConfig2",
+        "axios:lib/core/mergeConfig.js :: defaultToConfig2",
+        "axios:lib/core/AxiosHeaders.js :: buildAccessors",
+        "axios:lib/core/mergeConfig.js :: getMergedTransitionalOption",
+        "axios:lib/adapters/fetch.js :: getFetch",
+        "axios:index.d.ts :: LookupAddress",
+        "axios:lib/core/mergeConfig.js :: mergeDeepProperties",
+        "axios:lib/helpers/speedometer.js :: speedometer",
+        "axios:lib/helpers/progressEventReducer.js :: progressEventDecorator",
+        "axios:lib/core/mergeConfig.js :: mergeParams",
+        "axios:lib/helpers/progressEventReducer.js :: progressEventReducer"
+      ]
+    },
+    {
+      "id": "jx014",
+      "question": "Where is the registry of transport implementations by short name defined, and how does each get tagged with its own name?",
+      "type": "module",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/adapters/adapters.js",
+          "symbol": "knownAdapters",
+          "repo": "axios",
+          "lines": [
+            7,
+            36
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "axios:lib/adapters/http.js :: getDirectAgent",
+        "axios:lib/core/AxiosHeaders.js :: buildAccessors",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.[Symbol.toStringTag]",
+        "axios:lib/adapters/http.js :: getTunnelingAgent",
+        "axios:lib/adapters/http.js :: supportedProtocols",
+        "axios:lib/adapters/adapters.js :: getAdapter",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/helpers/Http2Sessions.js :: Http2Sessions.constructor",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.accessor",
+        "axios:lib/utils.js :: utils",
+        "axios:lib/core/Axios.js :: isHeadersBucket",
+        "axios:lib/core/AxiosHeaders.js :: headerSlot",
+        "axios:lib/adapters/http.js :: normalizeLookup",
+        "axios:lib/core/InterceptorManager.js :: InterceptorManager.constructor",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders",
+        "axios:lib/adapters/http.js :: getProxyEnvAgent",
+        "axios:index.d.ts :: LookupAddress",
+        "axios:lib/adapters/fetch.js :: createAdapter"
+      ]
+    },
+    {
+      "id": "jx015",
+      "question": "Where do the browser cookie helpers get swapped for do-nothing versions in environments like web workers and mobile frameworks?",
+      "type": "module",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/helpers/cookies.js",
+          "symbol": "platform.hasStandardBrowserEnv",
+          "repo": "axios",
+          "lines": [
+            12,
+            88
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/helpers/cookies.js :: cookies",
+        "axios:lib/platform/common/utils.js :: utils",
+        "axios:lib/helpers/resolveConfig.js :: readCookie",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.getSetCookie",
+        "axios:lib/helpers/cookies.js :: decodeCookieValue",
+        "axios:lib/adapters/http.js :: isNodeNativeEnvProxySupported",
+        "axios:lib/adapters/http.js :: isNodeEnvProxyEnabled",
+        "axios:lib/platform/browser/index.js :: index",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:tests/browser/cookies.browser.test.js :: cookies.browser.test",
+        "axios:lib/utils.js :: getGlobal",
+        "axios:lib/adapters/fetch.js :: fetch",
+        "axios:tests/setup/browser.setup.js :: browser.setup",
+        "axios:tests/setup/nativeCookieStore.js :: nativeCookieStore",
+        "axios:tests/browser/cookies.browser.test.js :: clearAllCookies",
+        "axios:lib/helpers/isURLSameOrigin.js :: isURLSameOrigin",
+        "axios:tests/browser/xsrfCookieStore.browser.test.js :: xsrfCookieStore.browser.test",
+        "axios:lib/adapters/http.js :: getProxyEnvAgent",
+        "axios:tests/browser/defaults.browser.test.js :: defaults.browser.test",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy"
+      ]
+    },
+    {
+      "id": "jx016",
+      "question": "Where are the extra public pieces such as error classes, cancellation helpers and utility functions attached to the default exported client when the module loads?",
+      "type": "module",
+      "holdout": true,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/axios.js",
+          "symbol": "axios",
+          "repo": "axios",
+          "lines": [
+            46,
+            86
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/axios.js :: axios",
+        "axios:index.js :: index",
+        "axios:examples/network_enhanced.js :: createEnhancedClient",
+        "axios:lib/adapters/fetch.js :: ignoreRejection",
+        "axios:lib/core/dispatchRequest.js :: throwIfCancellationRequested",
+        "axios:lib/axios.js :: axios",
+        "axios:lib/core/Axios.js :: Axios.constructor",
+        "axios:index.d.ts :: CancelStatic",
+        "axios:lib/cancel/CanceledError.js :: CanceledError",
+        "axios:sandbox/client.js :: client",
+        "axios:lib/core/AxiosError.js :: AxiosError",
+        "axios:index.d.ts :: CanceledError",
+        "axios:lib/adapters/http.js :: handleSocketError",
+        "axios:lib/axios.js :: createInstance",
+        "axios:sandbox/client.js :: handleFailure",
+        "axios:index.d.ts :: Cancel",
+        "axios:index.d.ts :: AxiosStatic",
+        "axios:lib/cancel/CancelToken.js :: CancelToken.constructor",
+        "axios:lib/core/AxiosError.js :: AxiosError.from",
+        "axios:lib/adapters/http.js :: http"
+      ]
+    },
+    {
+      "id": "jx017",
+      "question": "Which switches toggle legacy behaviours like lenient JSON parsing, clearer timeout error codes and advertising a newer compression scheme?",
+      "type": "config",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/defaults/transitional.js",
+          "symbol": "default export object",
+          "repo": "axios",
+          "lines": [
+            3,
+            11
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/defaults/transitional.js :: transitional",
+        "axios:index.d.ts :: TransitionalOptions",
+        "axios:lib/defaults/index.js :: index",
+        "axios:lib/helpers/validator.js :: validators.transitional",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/adapters/http.js :: flushOnFinish",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream.constructor",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/adapters/http.js :: isNodeNativeEnvProxySupported",
+        "axios:index.d.ts :: SerializerOptions",
+        "axios:lib/core/AxiosError.js :: AxiosError.toJSON",
+        "axios:lib/helpers/AxiosTransformStream.js :: AxiosTransformStream._transform",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/adapters/http.js :: isNodeEnvProxyEnabled",
+        "axios:lib/adapters/http.js :: http",
+        "axios:index.d.ts :: UppercaseResponseEncoding",
+        "axios:tests/unit/core/dispatchRequest.test.js :: dispatchRequest.test",
+        "axios:lib/adapters/http.js :: supportedProtocols",
+        "axios:scripts/benchmark-merge-config.js :: adapter",
+        "axios:index.d.ts :: responseEncoding"
+      ]
+    },
+    {
+      "id": "jx018",
+      "question": "What are the built-in default values for the timeout, anti-forgery cookie and header names, body size limits and acceptable response numbers?",
+      "type": "config",
+      "holdout": true,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/defaults/index.js",
+          "symbol": "defaults",
+          "repo": "axios",
+          "lines": [
+            39,
+            172
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/defaults/index.js :: index",
+        "axios:lib/defaults/transitional.js :: transitional",
+        "axios:tests/unit/adapters/http.test.js :: http.test",
+        "axios:tests/browser/xsrfCookieStore.browser.test.js :: MockXMLHttpRequest",
+        "axios:index.d.ts :: AxiosDefaults",
+        "axios:tests/unit/adapters/http.test.js :: http.test",
+        "axios:scripts/benchmark-merge-config.js :: benchmark-merge-config",
+        "axios:tests/smoke/esm/tests/headers.smoke.test.js :: headers.smoke.test",
+        "axios:tests/smoke/cjs/tests/headers.smoke.test.cjs :: headers.smoke.test",
+        "axios:tests/browser/defaults.browser.test.js :: defaults.browser.test",
+        "axios:tests/unit/adapters/bodyLength.test.js :: bodyLength.test",
+        "axios:lib/helpers/resolveConfig.js :: resolveConfig",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:scripts/benchmark-merge-config.js :: headers",
+        "axios:tests/unit/adapters/fetch.test.js :: fetch.test",
+        "axios:index.d.ts :: CreateAxiosDefaults",
+        "axios:tests/setup/formBodyLengthCases.js :: formBodyLengthCases",
+        "axios:tests/browser/xsrfCookieStore.browser.test.js :: xsrfCookieStore.browser.test",
+        "axios:lib/core/mergeConfig.js :: mergeConfig",
+        "axios:index.d.ts :: AxiosRequestConfig"
+      ]
+    },
+    {
+      "id": "jx019",
+      "question": "What baseline values are given to the browser fetch call for cache mode, redirect following, referrer policy and keepalive when nothing is configured?",
+      "type": "config",
+      "holdout": true,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/adapters/fetch.js",
+          "symbol": "DEFAULT_REQUEST_OPTIONS",
+          "repo": "axios",
+          "lines": [
+            21,
+            31
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "axios:lib/adapters/fetch.js :: getFetch",
+        "axios:lib/adapters/fetch.js :: fetch",
+        "axios:lib/adapters/fetch.js :: fetch",
+        "axios:lib/adapters/fetch.js :: factory",
+        "axios:lib/helpers/resolveConfig.js :: resolveConfig",
+        "axios:lib/adapters/http.js :: dispatchBeforeRedirect",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:tests/browser/fetchCache.browser.test.js :: fetchCache.browser.test",
+        "axios:tests/unit/adapters/fetch.test.js :: fetch.test",
+        "axios:lib/adapters/http.js :: isSameOriginRedirect",
+        "axios:tests/unit/adapters/fetch.test.js :: fetch.test",
+        "axios:tests/setup/nativeCookieStore.js :: nativeCookieStore",
+        "axios:tests/unit/adapters/fetch.test.js :: fetch.test",
+        "axios:tests/smoke/esm/tests/fetch.smoke.test.js :: fetch.smoke.test",
+        "axios:tests/smoke/cjs/tests/fetch.smoke.test.cjs :: fetch.smoke.test",
+        "axios:lib/defaults/index.js :: index",
+        "axios:lib/adapters/fetch.js :: fetch",
+        "axios:tests/browser/fetchHeaders.browser.test.js :: fetchHeaders.browser.test",
+        "axios:tests/unit/regression.test.js :: regression.test"
+      ]
+    },
+    {
+      "id": "jx020",
+      "question": "Where are all the settings a caller can pass for one call declared with their types, including proxies, redirect limits and an abort signal?",
+      "type": "config",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "index.d.ts",
+          "symbol": "AxiosRequestConfig",
+          "repo": "axios",
+          "lines": [
+            400,
+            497
+          ]
+        },
+        {
+          "path": "index.d.cts",
+          "symbol": "AxiosRequestConfig",
+          "repo": "axios",
+          "lines": [
+            531,
+            624
+          ]
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "axios:lib/adapters/http.js :: getDirectAgent",
+        "axios:lib/adapters/http.js :: setProxy",
+        "axios:lib/adapters/http.js :: dispatchBeforeRedirect",
+        "axios:lib/cancel/CancelToken.js :: CancelToken.toAbortSignal",
+        "axios:index.d.ts :: AxiosRequestConfig",
+        "axios:lib/adapters/http.js :: http",
+        "axios:index.d.ts :: GenericAbortSignal",
+        "axios:lib/core/mergeConfig.js :: mergeConfig",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/adapters/http.js :: getProxyEnvAgent",
+        "axios:lib/adapters/http.js :: setDirectAgent",
+        "axios:lib/adapters/fetch.js :: factory",
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/adapters/http.js :: isNodeEnvProxyEnabled",
+        "axios:lib/adapters/http.js :: http",
+        "axios:lib/adapters/http.js :: getTunnelingAgent",
+        "axios:tests/unit/adapters/http.test.js :: http.test",
+        "axios:lib/adapters/http.js :: http",
+        "axios:index.d.ts :: AxiosProxyConfig",
+        "axios:tests/unit/adapters/http.test.js :: http.test"
+      ]
+    },
+    {
+      "id": "jx021",
+      "question": "Make sure a 404 reply becomes a bad-request kind of error while a 503 becomes a bad-response kind of error.",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/core/settle.js",
+          "symbol": "settle",
+          "repo": "axios",
+          "lines": [
+            5,
+            27
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "axios:lib/helpers/HttpStatusCode.js :: HttpStatusCode",
+        "axios:lib/core/settle.js :: settle",
+        "axios:index.d.ts :: HttpStatusCode",
+        "axios:lib/core/AxiosError.js :: AxiosError",
+        "axios:examples/server.js :: send404",
+        "axios:examples/network_enhanced.js :: enhanceNetworkError",
+        "axios:examples/abort-controller/server.js :: server",
+        "axios:lib/core/AxiosError.js :: AxiosError.constructor",
+        "axios:examples/server.js :: send200",
+        "axios:lib/core/assertValidRequestUrl.js :: assertValidRequestUrl",
+        "axios:examples/server.js :: pipeFileToResponse",
+        "axios:examples/server.js :: sendResponse",
+        "axios:tests/unit/core/dispatchRequest.test.js :: dispatchRequest.test",
+        "axios:tests/unit/core/settle.test.js :: settle.test",
+        "axios:sandbox/server.js :: requestHandler",
+        "axios:sandbox/server.js :: handleApiRequest",
+        "axios:sandbox/client.js :: handleFailure",
+        "axios:tests/unit/transformResponse.test.js :: transformResponse.test",
+        "axios:tests/browser/fetchResponseErrors.browser.test.js :: fetchResponseErrors.browser.test",
+        "axios:lib/adapters/http.js :: handleSocketError"
+      ]
+    },
+    {
+      "id": "jx022",
+      "question": "Does a fully qualified address get returned unchanged instead of being joined onto the configured prefix?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/core/buildFullPath.js",
+          "symbol": "buildFullPath",
+          "repo": "axios",
+          "lines": [
+            58,
+            76
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "axios:lib/helpers/shouldBypassProxy.js :: shouldBypassProxy",
+        "axios:lib/helpers/shouldBypassProxy.js :: normalizeNoProxyHost",
+        "axios:lib/helpers/shouldBypassProxy.js :: isInSubnet",
+        "axios:lib/adapters/http.js :: buildAddressEntry",
+        "axios:lib/adapters/http.js :: resolveFamily",
+        "axios:lib/adapters/http.js :: normalizeLookup",
+        "axios:lib/helpers/shouldBypassProxy.js :: parseCidrEntry",
+        "axios:lib/helpers/shouldBypassProxy.js :: parseIPv4Octet",
+        "axios:index.d.ts :: LookupAddressEntry",
+        "axios:lib/adapters/http.js :: getDirectAgent",
+        "axios:lib/helpers/shouldBypassProxy.js :: normalizeIPAddress",
+        "axios:lib/helpers/shouldBypassProxy.js :: isIPv6Unspecified",
+        "axios:index.d.ts :: LookupAddress",
+        "axios:lib/helpers/shouldBypassProxy.js :: unmapIPv4MappedIPv6",
+        "axios:lib/helpers/shouldBypassProxy.js :: normalizeCidrBase",
+        "axios:lib/core/Axios.js :: Axios.getUri",
+        "axios:lib/helpers/shouldBypassProxy.js :: ipToBytes",
+        "axios:lib/helpers/shouldBypassProxy.js :: ipv6ToBytes",
+        "axios:lib/helpers/shouldBypassProxy.js :: isIPv6Loopback",
+        "axios:index.d.ts :: AddressFamily"
+      ]
+    },
+    {
+      "id": "jx023",
+      "question": "Should it throw if an unrecognised setting name is passed, unless unknown ones were explicitly allowed?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/helpers/validator.js",
+          "symbol": "assertOptions",
+          "repo": "axios",
+          "lines": [
+            71,
+            107
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/helpers/validator.js :: assertOptions",
+        "axios:lib/helpers/resolveConfig.js :: resolveConfig",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.set",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders",
+        "axios:lib/core/AxiosHeaders.js :: isValidHeaderName",
+        "axios:lib/core/mergeConfig.js :: valueFromConfig2",
+        "axios:lib/helpers/validator.js :: validators.transitional",
+        "axios:index.d.ts :: TransitionalOptions",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders",
+        "axios:lib/core/mergeConfig.js :: getMergedTransitionalOption",
+        "axios:lib/core/AxiosHeaders.js :: buildAccessors",
+        "axios:lib/helpers/validator.js :: validators.spelling",
+        "axios:lib/core/mergeConfig.js :: defaultToConfig2",
+        "axios:lib/core/AxiosHeaders.js :: parseParameters",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders",
+        "axios:lib/core/AxiosHeaders.js :: normalizeValue",
+        "axios:tests/unit/helpers/validator.test.js :: validator.test",
+        "axios:lib/helpers/sanitizeHeaderValue.js :: sanitizeHeaderValue",
+        "axios:tests/unit/axiosHeaders.test.js :: axiosHeaders.test",
+        "axios:lib/core/AxiosHeaders.js :: AxiosHeaders.constructor"
+      ]
+    },
+    {
+      "id": "jx024",
+      "question": "Does it throw a library error when a form field name is nested deeper than the allowed limit?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "axios",
+      "expected": [
+        {
+          "path": "lib/helpers/formDataToJSON.js",
+          "symbol": "throwIfDepthExceeded",
+          "repo": "axios",
+          "lines": [
+            9,
+            16
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "axios:lib/helpers/formDataToJSON.js :: throwIfDepthExceeded",
+        "axios:lib/helpers/formDataToBlob.js :: FormDataError",
+        "axios:lib/helpers/toFormData.js :: toFormData",
+        "axios:lib/helpers/formDataToBlob.js :: formDataToBlob",
+        "axios:lib/helpers/toFormData.js :: toFormData",
+        "axios:lib/core/createMultipartBody.js :: createMultipartBody",
+        "axios:lib/helpers/formDataToStream.js :: formDataToStream",
+        "axios:lib/helpers/formDataToJSON.js :: formDataToJSON",
+        "axios:lib/helpers/formDataToJSON.js :: formDataToJSON",
+        "axios:lib/helpers/formDataToJSON.js :: parsePropPath",
+        "axios:lib/utils.js :: utils",
+        "axios:lib/helpers/validator.js :: validators.spelling",
+        "axios:lib/env/classes/FormData.js :: FormData",
+        "axios:tests/unit/toFormData.test.js :: toFormData.test",
+        "axios:index.d.ts :: MaxUploadRate",
+        "axios:tests/unit/toFormData.test.js :: toFormData.test",
+        "axios:lib/core/AxiosHeaders.js :: isValidHeaderName",
+        "axios:tests/unit/helpers/requestConsistency.test.js :: requestConsistency.test",
+        "axios:lib/utils.js :: isReactNative",
+        "axios:tests/unit/helpers/formDataToJSON.test.js :: formDataToJSON.test"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1160 @@
+{
+  "created_at": "2026-11-18T22:11:13+00:00",
+  "label": "v1_bulletproof-react",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": true,
+  "run": {
+    "git_sha": "263edb05938af46248c7bd552ba55e0919583b66",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-js"
+    },
+    "question_files": {
+      "js_bulletproof-react.yaml": "3dff52758a8d"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 24,
+      "mrr": 0.5766865079365079,
+      "mrr_ci": [
+        0.4179563492063492,
+        0.7368055555555556
+      ],
+      "recall": {
+        "1": 0.4583333333333333,
+        "3": 0.6666666666666666,
+        "5": 0.75,
+        "10": 0.875,
+        "20": 1.0
+      }
+    },
+    "type=config": {
+      "n": 4,
+      "mrr": 0.875,
+      "mrr_ci": [
+        0.625,
+        1.0
+      ],
+      "recall": {
+        "1": 0.75,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 4,
+      "mrr": 0.31607142857142856,
+      "mrr_ci": [
+        0.060714285714285714,
+        0.7678571428571429
+      ],
+      "recall": {
+        "1": 0.25,
+        "3": 0.25,
+        "5": 0.25,
+        "10": 0.5,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 4,
+      "mrr": 0.6190476190476191,
+      "mrr_ci": [
+        0.19047619047619047,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.75,
+        "5": 0.75,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 4,
+      "mrr": 0.6458333333333334,
+      "mrr_ci": [
+        0.29166666666666663,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.75,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=test_bait": {
+      "n": 4,
+      "mrr": 0.44166666666666665,
+      "mrr_ci": [
+        0.15833333333333333,
+        0.8333333333333334
+      ],
+      "recall": {
+        "1": 0.25,
+        "3": 0.75,
+        "5": 0.75,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 4,
+      "mrr": 0.5625,
+      "mrr_ci": [
+        0.08750000000000001,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.75,
+        "10": 0.75,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 18,
+      "mrr": 0.5503968253968253,
+      "mrr_ci": [
+        0.3560846560846561,
+        0.7394179894179894
+      ],
+      "recall": {
+        "1": 0.4444444444444444,
+        "3": 0.6111111111111112,
+        "5": 0.7222222222222222,
+        "10": 0.8333333333333334,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 6,
+      "mrr": 0.6555555555555556,
+      "mrr_ci": [
+        0.3333333333333333,
+        0.9166666666666666
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.8333333333333334,
+        "5": 0.8333333333333334,
+        "10": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "jb001",
+      "question": "Which function decides whether a regular member may remove a given reply, depending on who wrote it?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/lib/authorization.tsx",
+          "symbol": "POLICIES",
+          "repo": "bulletproof-react",
+          "lines": [
+            14,
+            26
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "bulletproof-react:public/mockServiceWorker.js :: resolveMainClient",
+        "bulletproof-react:src/testing/mocks/utils.ts :: requireAdmin",
+        "bulletproof-react:public/mockServiceWorker.js :: sendToClient",
+        "bulletproof-react:src/lib/authorization.tsx :: authorization",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: useDeleteComment",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: clientLoader",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: useDeleteDiscussion",
+        "bulletproof-react:public/mockServiceWorker.js :: handleRequest",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussion",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: deleteDiscussion",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: UseDeleteDiscussionOptions",
+        "bulletproof-react:src/features/comments/components/delete-comment.tsx :: DeleteComment",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: deleteComment",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: UseDeleteCommentOptions",
+        "bulletproof-react:src/testing/data-generators.ts :: createDiscussion",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussionProps",
+        "bulletproof-react:src/features/comments/components/delete-comment.tsx :: DeleteCommentProps",
+        "bulletproof-react:src/testing/data-generators.ts :: createComment",
+        "bulletproof-react:src/features/users/api/delete-user.ts :: useDeleteUser",
+        "bulletproof-react:src/types/api.ts :: Comment"
+      ]
+    },
+    {
+      "id": "jb002",
+      "question": "How does the app turn text written in markdown into sanitized HTML before showing it on screen?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/components/ui/md-preview/md-preview.tsx",
+          "symbol": "MDPreview",
+          "repo": "bulletproof-react",
+          "lines": [
+            10,
+            19
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/components/ui/md-preview/md-preview.tsx :: MDPreview",
+        "bulletproof-react:src/app/routes/landing.tsx :: LandingRoute",
+        "bulletproof-react:src/components/ui/table/table.tsx :: TableCaption",
+        "bulletproof-react:src/components/ui/table/table.tsx :: TableElement",
+        "bulletproof-react:src/components/ui/dropdown/dropdown.tsx :: DropdownMenuShortcut",
+        "bulletproof-react:src/components/ui/md-preview/md-preview.tsx :: md-preview",
+        "bulletproof-react:src/components/ui/md-preview/md-preview.tsx :: MDPreviewProps",
+        "bulletproof-react:src/components/ui/md-preview/index.ts :: (file)",
+        "bulletproof-react:src/components/ui/form/form.tsx :: FormDescription",
+        "bulletproof-react:src/components/ui/md-preview/md-preview.stories.tsx :: md-preview.stories",
+        "bulletproof-react:src/components/ui/md-preview/md-preview.stories.tsx :: md-preview.stories",
+        "bulletproof-react:src/components/ui/md-preview/md-preview.stories.tsx :: Story",
+        "bulletproof-react:src/app/routes/app/dashboard.tsx :: DashboardRoute",
+        "bulletproof-react:src/components/seo/head.tsx :: head",
+        "bulletproof-react:src/components/ui/table/table.tsx :: TableCell",
+        "bulletproof-react:src/features/discussions/components/discussion-view.tsx :: DiscussionView",
+        "bulletproof-react:src/components/ui/table/table.tsx :: TableHead",
+        "bulletproof-react:src/testing/mocks/utils.ts :: sanitizeUser",
+        "bulletproof-react:src/components/ui/table/table.tsx :: TableHeader",
+        "bulletproof-react:src/components/seo/index.ts :: (file)"
+      ]
+    },
+    {
+      "id": "jb003",
+      "question": "Which reusable grid component shows an empty-box placeholder when there is no data and otherwise renders rows plus page links below?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/components/ui/table/table.tsx",
+          "symbol": "Table",
+          "repo": "bulletproof-react",
+          "lines": [
+            138,
+            177
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "bulletproof-react:src/features/comments/components/comments-list.tsx :: CommentsList",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsList",
+        "bulletproof-react:src/components/ui/table/table.tsx :: Table",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: TablePagination",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationNext",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationPrevious",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationEllipsis",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: getInfiniteCommentsQueryOptions",
+        "bulletproof-react:src/components/ui/table/table.stories.tsx :: table.stories",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationLink",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: TablePaginationProps",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: pagination",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: clientLoader",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: Pagination",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: pagination",
+        "bulletproof-react:src/types/api.ts :: Meta",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: getDiscussionsQueryOptions",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: pagination",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: pagination",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: DiscussionRoute"
+      ]
+    },
+    {
+      "id": "jb004",
+      "question": "How does the fake backend check an email and password and hand back the person plus an encoded session token?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/testing/mocks/utils.ts",
+          "symbol": "authenticate",
+          "repo": "bulletproof-react",
+          "lines": [
+            53,
+            76
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/testing/mocks/utils.ts :: authenticate",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: LoginBody",
+        "bulletproof-react:src/lib/auth.tsx :: loginWithEmailAndPassword",
+        "bulletproof-react:src/testing/mocks/utils.ts :: requireAuth",
+        "bulletproof-react:src/lib/auth.tsx :: auth",
+        "bulletproof-react:src/lib/auth.tsx :: registerWithEmailAndPassword",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: RegisterBody",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: ProfileBody",
+        "bulletproof-react:src/features/auth/components/login-form.tsx :: LoginForm",
+        "bulletproof-react:src/testing/data-generators.ts :: generateUser",
+        "bulletproof-react:src/lib/auth.tsx :: auth",
+        "bulletproof-react:src/testing/test-utils.tsx :: createUser",
+        "bulletproof-react:src/testing/mocks/utils.ts :: utils",
+        "bulletproof-react:src/testing/mocks/db.ts :: db",
+        "bulletproof-react:src/lib/auth.tsx :: auth",
+        "bulletproof-react:src/testing/mocks/utils.ts :: sanitizeUser",
+        "bulletproof-react:src/features/users/api/update-profile.ts :: update-profile",
+        "bulletproof-react:src/features/auth/components/register-form.tsx :: RegisterForm",
+        "bulletproof-react:src/testing/test-utils.tsx :: loginAsUser"
+      ]
+    },
+    {
+      "id": "jb005",
+      "question": "Which mutation hook, once an existing discussion has been modified, forces a fresh load of just that one discussion instead of marking the whole list outdated?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/features/discussions/api/update-discussion.ts",
+          "symbol": "useUpdateDiscussion",
+          "repo": "bulletproof-react",
+          "lines": [
+            31,
+            48
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "bulletproof-react:src/features/discussions/api/update-discussion.ts :: UseUpdateDiscussionOptions",
+        "bulletproof-react:src/features/discussions/api/update-discussion.ts :: update-discussion",
+        "bulletproof-react:src/features/discussions/api/update-discussion.ts :: useUpdateDiscussion",
+        "bulletproof-react:src/features/discussions/components/update-discussion.tsx :: UpdateDiscussion",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: useDeleteDiscussion",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: DiscussionRoute",
+        "bulletproof-react:src/features/discussions/api/create-discussion.ts :: useCreateDiscussion",
+        "bulletproof-react:src/features/discussions/api/update-discussion.ts :: updateDiscussion",
+        "bulletproof-react:src/features/discussions/api/create-discussion.ts :: UseCreateDiscussionOptions",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: UseDeleteDiscussionOptions",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: DiscussionsRoute",
+        "bulletproof-react:src/features/discussions/components/update-discussion.tsx :: UpdateDiscussionProps",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsList",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsListProps",
+        "bulletproof-react:src/features/discussions/components/discussion-view.tsx :: DiscussionView",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: clientLoader",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussion",
+        "bulletproof-react:src/features/discussions/api/create-discussion.ts :: create-discussion",
+        "bulletproof-react:src/features/discussions/api/get-discussion.ts :: useDiscussion",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: useDeleteComment"
+      ]
+    },
+    {
+      "id": "jb006",
+      "question": "Which mutation hook, after a reply is removed, reloads the paged list of replies belonging to the conversation it was in?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/features/comments/api/delete-comment.ts",
+          "symbol": "useDeleteComment",
+          "repo": "bulletproof-react",
+          "lines": [
+            17,
+            35
+          ]
+        }
+      ],
+      "rank": 7,
+      "top": [
+        "bulletproof-react:src/features/discussions/api/update-discussion.ts :: useUpdateDiscussion",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: DiscussionsRoute",
+        "bulletproof-react:src/features/comments/components/comments-list.tsx :: CommentsList",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: useDeleteDiscussion",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsList",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsListProps",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: useDeleteComment",
+        "bulletproof-react:src/features/discussions/api/update-discussion.ts :: UseUpdateDiscussionOptions",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: UseDeleteDiscussionOptions",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: UseDeleteCommentOptions",
+        "bulletproof-react:src/features/discussions/api/create-discussion.ts :: useCreateDiscussion",
+        "bulletproof-react:src/features/discussions/api/update-discussion.ts :: update-discussion",
+        "bulletproof-react:src/features/comments/api/create-comment.ts :: useCreateComment",
+        "bulletproof-react:src/features/discussions/api/create-discussion.ts :: UseCreateDiscussionOptions",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussion",
+        "bulletproof-react:src/features/comments/components/comments-list.tsx :: CommentsListProps",
+        "bulletproof-react:src/features/users/api/delete-user.ts :: useDeleteUser",
+        "bulletproof-react:src/lib/react-query.ts :: react-query",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: clientLoader",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: clientLoader"
+      ]
+    },
+    {
+      "id": "jb007",
+      "question": "Which fake server route lets a signed-in team member fetch one specific discussion and answers not-found when it is missing or belongs to another team?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/testing/mocks/handlers/discussions.ts",
+          "symbol": "http.get",
+          "repo": "bulletproof-react",
+          "lines": [
+            81,
+            131
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:src/types/api.ts :: Discussion",
+        "bulletproof-react:src/testing/data-generators.ts :: createDiscussion",
+        "bulletproof-react:src/features/discussions/api/get-discussion.ts :: getDiscussion",
+        "bulletproof-react:src/features/discussions/api/get-discussion.ts :: useDiscussion",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: DiscussionRoute",
+        "bulletproof-react:src/features/discussions/api/get-discussion.ts :: getDiscussionQueryOptions",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: clientLoader",
+        "bulletproof-react:src/features/discussions/api/get-discussion.ts :: UseDiscussionOptions",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:src/testing/test-utils.tsx :: createDiscussion",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: DiscussionsRoute",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: deleteDiscussion",
+        "bulletproof-react:src/testing/mocks/handlers/comments.ts :: comments",
+        "bulletproof-react:src/features/teams/api/get-teams.ts :: getTeams",
+        "bulletproof-react:src/features/discussions/api/create-discussion.ts :: createDiscussion",
+        "bulletproof-react:src/testing/mocks/db.ts :: db",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: useDeleteDiscussion",
+        "bulletproof-react:src/features/discussions/components/discussion-view.tsx :: DiscussionView"
+      ]
+    },
+    {
+      "id": "jb008",
+      "question": "Which delete control renders nothing at all when the row it is attached to is the person who is currently signed in?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/features/users/components/delete-user.tsx",
+          "symbol": "DeleteUser",
+          "repo": "bulletproof-react",
+          "lines": [
+            12,
+            46
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/features/users/components/delete-user.tsx :: DeleteUser",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussion",
+        "bulletproof-react:src/features/users/components/delete-user.tsx :: DeleteUserProps",
+        "bulletproof-react:src/features/users/api/delete-user.ts :: deleteUser",
+        "bulletproof-react:src/features/users/api/delete-user.ts :: useDeleteUser",
+        "bulletproof-react:src/features/comments/components/delete-comment.tsx :: DeleteComment",
+        "bulletproof-react:src/features/users/api/delete-user.ts :: UseDeleteUserOptions",
+        "bulletproof-react:src/features/users/api/delete-user.ts :: DeleteUserDTO",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussionProps",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: deleteComment",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: deleteDiscussion",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: useDeleteDiscussion",
+        "bulletproof-react:src/app/routes/app/dashboard.tsx :: DashboardRoute",
+        "bulletproof-react:src/features/discussions/api/delete-discussion.ts :: UseDeleteDiscussionOptions",
+        "bulletproof-react:src/components/ui/table/table.tsx :: table",
+        "bulletproof-react:src/features/comments/components/delete-comment.tsx :: DeleteCommentProps",
+        "bulletproof-react:src/features/users/components/users-list.tsx :: UsersList",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: useDeleteComment",
+        "bulletproof-react:src/features/comments/api/delete-comment.ts :: UseDeleteCommentOptions",
+        "bulletproof-react:src/components/ui/dialog/dialog.tsx :: DialogFooter"
+      ]
+    },
+    {
+      "id": "jb009",
+      "question": "where do we make every outgoing server call send the login cookie and ask for JSON",
+      "type": "vague",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/lib/api-client.ts",
+          "symbol": "authRequestInterceptor",
+          "repo": "bulletproof-react",
+          "lines": [
+            7,
+            14
+          ]
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "bulletproof-react:src/testing/test-utils.tsx :: loginAsUser",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:src/testing/mocks/utils.ts :: requireAuth",
+        "bulletproof-react:src/lib/auth.tsx :: loginWithEmailAndPassword",
+        "bulletproof-react:src/lib/api-client.ts :: authRequestInterceptor",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: users",
+        "bulletproof-react:public/mockServiceWorker.js :: getResponse",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: LoginBody",
+        "bulletproof-react:src/lib/api-client.ts :: api-client",
+        "bulletproof-react:src/testing/mocks/utils.ts :: utils",
+        "bulletproof-react:src/app/routes/auth/login.tsx :: LoginRoute",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:src/testing/mocks/handlers/comments.ts :: comments",
+        "bulletproof-react:public/mockServiceWorker.js :: sendToClient",
+        "bulletproof-react:public/mockServiceWorker.js :: handleRequest",
+        "bulletproof-react:src/testing/test-utils.tsx :: initializeUser",
+        "bulletproof-react:src/features/auth/components/login-form.tsx :: LoginFormProps",
+        "bulletproof-react:src/lib/auth.tsx :: LoginInput",
+        "bulletproof-react:src/testing/mocks/utils.ts :: encode",
+        "bulletproof-react:src/features/auth/components/login-form.tsx :: LoginForm"
+      ]
+    },
+    {
+      "id": "jb010",
+      "question": "what happens in the browser when the server tells us the session has expired",
+      "type": "vague",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/lib/api-client.ts",
+          "symbol": "api.interceptors.response.use",
+          "repo": "bulletproof-react",
+          "lines": [
+            21,
+            41
+          ]
+        }
+      ],
+      "rank": 20,
+      "top": [
+        "bulletproof-react:public/mockServiceWorker.js :: getResponse",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: users",
+        "bulletproof-react:public/mockServiceWorker.js :: handleRequest",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:public/mockServiceWorker.js :: resolveMainClient",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:src/testing/mocks/server.ts :: server",
+        "bulletproof-react:src/testing/mocks/browser.ts :: browser",
+        "bulletproof-react:src/testing/mocks/handlers/comments.ts :: comments",
+        "bulletproof-react:src/testing/setup-tests.ts :: setup-tests",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:src/testing/mocks/db.ts :: storeDb",
+        "bulletproof-react:src/lib/auth.tsx :: logout",
+        "bulletproof-react:src/testing/mocks/utils.ts :: requireAuth",
+        "bulletproof-react:public/mockServiceWorker.js :: sendToClient",
+        "bulletproof-react:src/testing/mocks/db.ts :: loadDb",
+        "bulletproof-react:src/testing/test-utils.tsx :: loginAsUser",
+        "bulletproof-react:public/mockServiceWorker.js :: mockServiceWorker",
+        "bulletproof-react:src/testing/mocks/utils.ts :: utils",
+        "bulletproof-react:src/lib/api-client.ts :: api-client"
+      ]
+    },
+    {
+      "id": "jb011",
+      "question": "how does the thin loading bar at the top of the page know how far along it is",
+      "type": "vague",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/components/layouts/dashboard-layout.tsx",
+          "symbol": "Progress",
+          "repo": "bulletproof-react",
+          "lines": [
+            39,
+            77
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/components/layouts/dashboard-layout.tsx :: Progress",
+        "bulletproof-react:src/testing/test-utils.tsx :: waitForLoadingToFinish",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: clientLoader",
+        "bulletproof-react:src/components/ui/spinner/spinner.tsx :: Spinner",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: DiscussionRoute",
+        "bulletproof-react:public/mockServiceWorker.js :: resolveMainClient",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: TablePagination",
+        "bulletproof-react:src/app/provider.tsx :: AppProvider",
+        "bulletproof-react:src/types/api.ts :: Meta",
+        "bulletproof-react:src/testing/test-utils.tsx :: renderApp",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: getInfiniteCommentsQueryOptions",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationLink",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: TablePaginationProps",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: getDiscussions",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: useDiscussions",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: getDiscussionsQueryOptions",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: getComments",
+        "bulletproof-react:src/features/comments/components/comments-list.tsx :: CommentsList",
+        "bulletproof-react:src/testing/mocks/db.ts :: loadDb",
+        "bulletproof-react:src/components/ui/button/button.tsx :: Button"
+      ]
+    },
+    {
+      "id": "jb012",
+      "question": "how do the page number links under a list decide when to show the previous and next ones and the dots",
+      "type": "vague",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/components/ui/table/pagination.tsx",
+          "symbol": "TablePagination",
+          "repo": "bulletproof-react",
+          "lines": [
+            136,
+            188
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: TablePagination",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationPrevious",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: pagination",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationEllipsis",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: pagination",
+        "bulletproof-react:src/features/comments/components/comments-list.tsx :: CommentsList",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationNext",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsList",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: getInfiniteCommentsQueryOptions",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: pagination",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationLink",
+        "bulletproof-react:src/types/api.ts :: Meta",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: TablePaginationProps",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: PaginationContent",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: getDiscussionsQueryOptions",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: clientLoader",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: DiscussionsRoute",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: UseDiscussionsOptions",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: getComments",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: UseCommentsOptions"
+      ]
+    },
+    {
+      "id": "jb013",
+      "question": "Where are all the URL routes of the application listed in one place, along with helpers that build links to them?",
+      "type": "module",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/config/paths.ts",
+          "symbol": "paths",
+          "repo": "bulletproof-react",
+          "lines": [
+            1,
+            46
+          ]
+        }
+      ],
+      "rank": 20,
+      "top": [
+        "bulletproof-react:src/app/router.tsx :: createAppRouter",
+        "bulletproof-react:src/app/routes/app/dashboard.tsx :: DashboardRoute",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: DiscussionsRoute",
+        "bulletproof-react:src/app/routes/not-found.tsx :: NotFoundRoute",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: clientLoader",
+        "bulletproof-react:src/app/routes/app/users.tsx :: UsersRoute",
+        "bulletproof-react:src/app/routes/auth/login.tsx :: LoginRoute",
+        "bulletproof-react:src/app/routes/landing.tsx :: LandingRoute",
+        "bulletproof-react:src/app/routes/app/root.tsx :: AppRoot",
+        "bulletproof-react:src/testing/test-utils.tsx :: renderApp",
+        "bulletproof-react:src/testing/mocks/handlers/index.ts :: index",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:src/components/ui/table/pagination.tsx :: TablePagination",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: clientLoader",
+        "bulletproof-react:src/app/routes/app/users.tsx :: clientLoader",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: DiscussionRoute",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: users",
+        "bulletproof-react:src/testing/mocks/handlers/comments.ts :: comments",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:src/config/paths.ts :: paths"
+      ]
+    },
+    {
+      "id": "jb014",
+      "question": "Where do the fake endpoints for each resource get merged into a single list together with a simple liveness probe?",
+      "type": "module",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/testing/mocks/handlers/index.ts",
+          "symbol": "handlers",
+          "repo": "bulletproof-react",
+          "lines": [
+            13,
+            23
+          ]
+        }
+      ],
+      "rank": 7,
+      "top": [
+        "bulletproof-react:src/testing/setup-tests.ts :: setup-tests",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:src/features/teams/api/get-teams.ts :: getTeams",
+        "bulletproof-react:src/features/users/api/get-users.ts :: getUsers",
+        "bulletproof-react:public/mockServiceWorker.js :: resolveMainClient",
+        "bulletproof-react:src/testing/mocks/db.ts :: initializeDb",
+        "bulletproof-react:src/testing/mocks/handlers/index.ts :: index",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: users",
+        "bulletproof-react:src/testing/mocks/db.ts :: persistDb",
+        "bulletproof-react:src/lib/api-client.ts :: api-client",
+        "bulletproof-react:public/mockServiceWorker.js :: handleRequest",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: getDiscussions",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:public/mockServiceWorker.js :: respondWithMock",
+        "bulletproof-react:public/mockServiceWorker.js :: getResponse",
+        "bulletproof-react:src/features/teams/api/get-teams.ts :: useTeams",
+        "bulletproof-react:src/testing/mocks/index.ts :: enableMocking",
+        "bulletproof-react:public/mockServiceWorker.js :: mockServiceWorker",
+        "bulletproof-react:mock-server.ts :: mock-server",
+        "bulletproof-react:src/testing/mocks/server.ts :: server"
+      ]
+    },
+    {
+      "id": "jb015",
+      "question": "Where is the layout of the in-memory fake database tables for people, teams, discussions and replies declared?",
+      "type": "module",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/testing/mocks/db.ts",
+          "symbol": "models",
+          "repo": "bulletproof-react",
+          "lines": [
+            4,
+            37
+          ]
+        }
+      ],
+      "rank": 14,
+      "top": [
+        "bulletproof-react:src/testing/mocks/db.ts :: initializeDb",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: getDiscussions",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: DiscussionsRoute",
+        "bulletproof-react:src/features/teams/api/get-teams.ts :: useTeams",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: useDiscussions",
+        "bulletproof-react:src/features/teams/api/get-teams.ts :: getTeamsQueryOptions",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: getDiscussionsQueryOptions",
+        "bulletproof-react:src/features/teams/api/get-teams.ts :: getTeams",
+        "bulletproof-react:src/features/teams/api/get-teams.ts :: UseTeamsOptions",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: UseDiscussionsOptions",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsList",
+        "bulletproof-react:src/testing/mocks/db.ts :: db",
+        "bulletproof-react:src/testing/test-utils.tsx :: createDiscussion",
+        "bulletproof-react:src/testing/data-generators.ts :: createDiscussion",
+        "bulletproof-react:src/features/discussions/api/get-discussion.ts :: getDiscussionQueryOptions",
+        "bulletproof-react:src/testing/mocks/db.ts :: persistDb",
+        "bulletproof-react:src/testing/mocks/db.ts :: resetDb",
+        "bulletproof-react:src/features/discussions/api/get-discussion.ts :: useDiscussion"
+      ]
+    },
+    {
+      "id": "jb016",
+      "question": "Which script boots a standalone express server that lets the browser app call the fake backend with cross-origin cookies?",
+      "type": "module",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "mock-server.ts",
+          "symbol": "express app",
+          "repo": "bulletproof-react",
+          "lines": [
+            10,
+            30
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:mock-server.ts :: mock-server",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:src/testing/mocks/server.ts :: server",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: users",
+        "bulletproof-react:src/testing/mocks/browser.ts :: browser",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:src/testing/mocks/utils.ts :: requireAuth",
+        "bulletproof-react:src/testing/setup-tests.ts :: setup-tests",
+        "bulletproof-react:src/testing/mocks/utils.ts :: utils",
+        "bulletproof-react:src/testing/mocks/index.ts :: enableMocking",
+        "bulletproof-react:src/testing/test-utils.tsx :: loginAsUser",
+        "bulletproof-react:src/testing/mocks/handlers/comments.ts :: comments",
+        "bulletproof-react:public/mockServiceWorker.js :: getResponse",
+        "bulletproof-react:public/mockServiceWorker.js :: mockServiceWorker",
+        "bulletproof-react:src/testing/mocks/db.ts :: loadDb",
+        "bulletproof-react:src/testing/mocks/db.ts :: storeDb",
+        "bulletproof-react:playwright.config.ts :: playwright.config",
+        "bulletproof-react:src/config/env.ts :: createEnv",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:src/testing/test-utils.tsx :: renderApp"
+      ]
+    },
+    {
+      "id": "jb017",
+      "question": "How long is downloaded data treated as fresh by default, and does a failed data fetch get retried or refetch when the window regains focus?",
+      "type": "config",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/lib/react-query.ts",
+          "symbol": "queryConfig",
+          "repo": "bulletproof-react",
+          "lines": [
+            3,
+            10
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/lib/react-query.ts :: react-query",
+        "bulletproof-react:src/testing/mocks/db.ts :: storeDb",
+        "bulletproof-react:src/testing/mocks/db.ts :: loadDb",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: clientLoader",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: clientLoader",
+        "bulletproof-react:src/features/discussions/api/update-discussion.ts :: useUpdateDiscussion",
+        "bulletproof-react:src/app/routes/app/users.tsx :: clientLoader",
+        "bulletproof-react:src/features/discussions/api/get-discussions.ts :: getDiscussions",
+        "bulletproof-react:public/mockServiceWorker.js :: mockServiceWorker",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: getComments",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: DiscussionRoute",
+        "bulletproof-react:src/components/errors/main.tsx :: MainErrorFallback",
+        "bulletproof-react:src/features/discussions/api/get-discussion.ts :: getDiscussion",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsList",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: useInfiniteComments",
+        "bulletproof-react:src/features/comments/api/get-comments.ts :: getInfiniteCommentsQueryOptions",
+        "bulletproof-react:src/features/comments/components/comments-list.tsx :: CommentsList",
+        "bulletproof-react:src/testing/test-utils.tsx :: waitForLoadingToFinish",
+        "bulletproof-react:src/features/users/api/update-profile.ts :: useUpdateProfile",
+        "bulletproof-react:src/testing/mocks/db.ts :: persistDb"
+      ]
+    },
+    {
+      "id": "jb018",
+      "question": "Where are the allowed build-time variables checked, with fallbacks for the local app address and the fake server port?",
+      "type": "config",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/config/env.ts",
+          "symbol": "createEnv",
+          "repo": "bulletproof-react",
+          "lines": [
+            3,
+            39
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/config/env.ts :: createEnv",
+        "bulletproof-react:playwright.config.ts :: playwright.config",
+        "bulletproof-react:mock-server.ts :: mock-server",
+        "bulletproof-react:src/testing/mocks/server.ts :: server",
+        "bulletproof-react:src/testing/mocks/utils.ts :: networkDelay",
+        "bulletproof-react:src/testing/setup-tests.ts :: setup-tests",
+        "bulletproof-react:src/testing/mocks/utils.ts :: utils",
+        "bulletproof-react:vite.config.ts :: vite.config",
+        "bulletproof-react:src/testing/mocks/db.ts :: loadDb",
+        "bulletproof-react:src/testing/mocks/db.ts :: storeDb",
+        "bulletproof-react:src/testing/mocks/db.ts :: resetDb",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:src/config/paths.ts :: paths",
+        "bulletproof-react:src/testing/test-utils.tsx :: renderApp",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: users",
+        "bulletproof-react:src/config/env.ts :: env",
+        "bulletproof-react:src/testing/mocks/handlers/comments.ts :: comments",
+        "bulletproof-react:public/mockServiceWorker.js :: sendToClient"
+      ]
+    },
+    {
+      "id": "jb019",
+      "question": "Which build tool settings choose the dev server port, the browser-like environment for unit tests and the script that runs before them?",
+      "type": "config",
+      "holdout": true,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "vite.config.ts",
+          "symbol": "defineConfig",
+          "repo": "bulletproof-react",
+          "lines": [
+            8,
+            35
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "bulletproof-react:playwright.config.ts :: playwright.config",
+        "bulletproof-react:vite.config.ts :: vite.config",
+        "bulletproof-react:src/testing/setup-tests.ts :: setup-tests",
+        "bulletproof-react:src/testing/mocks/server.ts :: server",
+        "bulletproof-react:src/config/env.ts :: createEnv",
+        "bulletproof-react:mock-server.ts :: mock-server",
+        "bulletproof-react:src/testing/mocks/db.ts :: storeDb",
+        "bulletproof-react:src/testing/mocks/browser.ts :: browser",
+        "bulletproof-react:src/testing/mocks/index.ts :: enableMocking",
+        "bulletproof-react:.storybook/preview.tsx :: preview",
+        "bulletproof-react:src/testing/mocks/db.ts :: loadDb",
+        "bulletproof-react:.eslintrc.cjs :: .eslintrc",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: users",
+        "bulletproof-react:public/mockServiceWorker.js :: mockServiceWorker",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:public/mockServiceWorker.js :: sendToClient",
+        "bulletproof-react:public/mockServiceWorker.js :: getResponse",
+        "bulletproof-react:src/config/env.ts :: env"
+      ]
+    },
+    {
+      "id": "jb020",
+      "question": "How are the full-browser end-to-end tests set up to retry only on the build machine and to start the dev server beforehand?",
+      "type": "config",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "playwright.config.ts",
+          "symbol": "defineConfig",
+          "repo": "bulletproof-react",
+          "lines": [
+            14,
+            56
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:playwright.config.ts :: playwright.config",
+        "bulletproof-react:vite.config.ts :: vite.config",
+        "bulletproof-react:src/testing/setup-tests.ts :: setup-tests",
+        "bulletproof-react:src/testing/mocks/index.ts :: enableMocking",
+        "bulletproof-react:src/testing/mocks/browser.ts :: browser",
+        "bulletproof-react:src/testing/mocks/server.ts :: server",
+        "bulletproof-react:src/testing/mocks/handlers/auth.ts :: auth",
+        "bulletproof-react:src/testing/mocks/db.ts :: storeDb",
+        "bulletproof-react:mock-server.ts :: mock-server",
+        "bulletproof-react:src/testing/mocks/db.ts :: loadDb",
+        "bulletproof-react:public/mockServiceWorker.js :: mockServiceWorker",
+        "bulletproof-react:src/testing/mocks/handlers/teams.ts :: teams",
+        "bulletproof-react:.storybook/preview.tsx :: preview",
+        "bulletproof-react:public/mockServiceWorker.js :: resolveMainClient",
+        "bulletproof-react:src/testing/mocks/handlers/users.ts :: users",
+        "bulletproof-react:src/testing/test-utils.tsx :: loginAsUser",
+        "bulletproof-react:src/testing/test-utils.tsx :: renderApp",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:src/testing/test-utils.tsx :: waitForLoadingToFinish",
+        "bulletproof-react:public/mockServiceWorker.js :: getResponse"
+      ]
+    },
+    {
+      "id": "jb021",
+      "question": "What happens when someone whose role is not on the allowed list tries to see a restricted section, and is a fallback message shown instead?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/lib/authorization.tsx",
+          "symbol": "Authorization",
+          "repo": "bulletproof-react",
+          "lines": [
+            63,
+            82
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "bulletproof-react:src/app/routes/app/users.tsx :: UsersRoute",
+        "bulletproof-react:src/lib/authorization.tsx :: AuthorizationProps",
+        "bulletproof-react:src/lib/authorization.tsx :: Authorization",
+        "bulletproof-react:src/lib/authorization.tsx :: useAuthorization",
+        "bulletproof-react:src/app/routes/app/dashboard.tsx :: DashboardRoute",
+        "bulletproof-react:src/components/errors/main.tsx :: MainErrorFallback",
+        "bulletproof-react:src/lib/authorization.tsx :: authorization",
+        "bulletproof-react:src/testing/mocks/utils.ts :: requireAdmin",
+        "bulletproof-react:src/lib/authorization.tsx :: RoleTypes",
+        "bulletproof-react:src/features/comments/components/comments-list.tsx :: CommentsList",
+        "bulletproof-react:src/app/routes/app/discussions/discussion.tsx :: DiscussionRoute",
+        "bulletproof-react:src/testing/mocks/handlers/discussions.ts :: discussions",
+        "bulletproof-react:src/app/routes/app/discussions/discussions.tsx :: DiscussionsRoute",
+        "bulletproof-react:src/app/routes/app/profile.tsx :: ProfileRoute",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsListProps",
+        "bulletproof-react:src/features/discussions/components/discussions-list.tsx :: DiscussionsList",
+        "bulletproof-react:src/features/users/components/users-list.tsx :: UsersList",
+        "bulletproof-react:src/components/ui/table/table.stories.tsx :: table.stories",
+        "bulletproof-react:src/components/ui/form/error.tsx :: Error",
+        "bulletproof-react:src/app/provider.tsx :: AppProvider"
+      ]
+    },
+    {
+      "id": "jb022",
+      "question": "Make sure a toast message can be added with a generated identifier and later dismissed by that identifier.",
+      "type": "test_bait",
+      "holdout": true,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/components/ui/notifications/notifications-store.ts",
+          "symbol": "useNotifications",
+          "repo": "bulletproof-react",
+          "lines": [
+            17,
+            32
+          ]
+        }
+      ],
+      "rank": 10,
+      "top": [
+        "bulletproof-react:src/components/ui/notifications/notification.stories.tsx :: notification.stories",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussion",
+        "bulletproof-react:src/features/comments/components/delete-comment.tsx :: DeleteComment",
+        "bulletproof-react:src/components/ui/notifications/notification.tsx :: Notification",
+        "bulletproof-react:src/components/ui/notifications/notification.tsx :: NotificationProps",
+        "bulletproof-react:src/features/users/components/delete-user.tsx :: DeleteUser",
+        "bulletproof-react:src/components/ui/notifications/notifications-store.ts :: Notification",
+        "bulletproof-react:src/components/ui/form/form.tsx :: FormMessage",
+        "bulletproof-react:src/components/ui/form/form.tsx :: form",
+        "bulletproof-react:src/components/ui/notifications/notifications-store.ts :: useNotifications",
+        "bulletproof-react:src/testing/test-utils.tsx :: waitForLoadingToFinish",
+        "bulletproof-react:src/components/ui/notifications/notifications-store.ts :: NotificationsStore",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/confirmation-dialog.stories.tsx :: Story",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussionProps",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/confirmation-dialog.stories.tsx :: confirmation-dialog.stories",
+        "bulletproof-react:src/components/ui/dialog/dialog.tsx :: dialog",
+        "bulletproof-react:src/testing/data-generators.ts :: generateDiscussion",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/confirmation-dialog.stories.tsx :: confirmation-dialog.stories",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/index.ts :: (file)",
+        "bulletproof-react:src/components/ui/dialog/index.ts :: (file)"
+      ]
+    },
+    {
+      "id": "jb023",
+      "question": "Does the popup asking for confirmation close by itself once the action it guards has finished?",
+      "type": "test_bait",
+      "holdout": true,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/components/ui/dialog/confirmation-dialog/confirmation-dialog.tsx",
+          "symbol": "ConfirmationDialog",
+          "repo": "bulletproof-react",
+          "lines": [
+            27,
+            87
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/confirmation-dialog.tsx :: ConfirmationDialog",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/index.ts :: (file)",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/confirmation-dialog.stories.tsx :: confirmation-dialog.stories",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/confirmation-dialog.stories.tsx :: confirmation-dialog.stories",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/confirmation-dialog.stories.tsx :: Story",
+        "bulletproof-react:src/components/ui/dialog/index.ts :: (file)",
+        "bulletproof-react:src/components/ui/dialog/confirmation-dialog/confirmation-dialog.tsx :: ConfirmationDialogProps",
+        "bulletproof-react:src/features/users/components/delete-user.tsx :: DeleteUser",
+        "bulletproof-react:src/features/discussions/components/delete-discussion.tsx :: DeleteDiscussion",
+        "bulletproof-react:src/components/ui/form/form-drawer.tsx :: FormDrawer",
+        "bulletproof-react:src/features/comments/components/delete-comment.tsx :: DeleteComment",
+        "bulletproof-react:src/components/ui/dialog/dialog.stories.tsx :: DemoDialog",
+        "bulletproof-react:src/components/ui/dialog/dialog.tsx :: dialog",
+        "bulletproof-react:src/hooks/use-disclosure.ts :: useDisclosure",
+        "bulletproof-react:src/components/ui/notifications/notification.tsx :: Notification",
+        "bulletproof-react:src/components/ui/dialog/dialog.tsx :: DialogContent",
+        "bulletproof-react:src/components/ui/dialog/dialog.tsx :: dialog",
+        "bulletproof-react:src/components/ui/drawer/drawer.tsx :: drawer",
+        "bulletproof-react:src/components/ui/drawer/drawer.stories.tsx :: drawer.stories",
+        "bulletproof-react:src/components/ui/drawer/drawer.stories.tsx :: DemoDrawer"
+      ]
+    },
+    {
+      "id": "jb024",
+      "question": "Should a form refuse to submit when the entered values break the schema rules, and show errors instead of calling the handler?",
+      "type": "test_bait",
+      "holdout": true,
+      "repo": "bulletproof-react",
+      "expected": [
+        {
+          "path": "src/components/ui/form/form.tsx",
+          "symbol": "Form",
+          "repo": "bulletproof-react",
+          "lines": [
+            182,
+            205
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "bulletproof-react:src/components/ui/form/form.tsx :: FormProps",
+        "bulletproof-react:src/components/ui/form/form.stories.tsx :: MyForm",
+        "bulletproof-react:src/components/ui/form/form.tsx :: Form",
+        "bulletproof-react:src/components/ui/form/form.stories.tsx :: form.stories",
+        "bulletproof-react:src/components/ui/form/form.tsx :: FormField",
+        "bulletproof-react:src/components/ui/form/form.tsx :: form",
+        "bulletproof-react:src/features/auth/components/register-form.tsx :: RegisterForm",
+        "bulletproof-react:src/components/ui/form/form.tsx :: FormControl",
+        "bulletproof-react:src/components/ui/form/form.tsx :: form",
+        "bulletproof-react:src/components/ui/form/form.tsx :: FormLabel",
+        "bulletproof-react:src/components/ui/form/form.tsx :: form",
+        "bulletproof-react:src/components/ui/form/form.tsx :: useFormField",
+        "bulletproof-react:src/components/ui/form/form.tsx :: FormFieldContextValue",
+        "bulletproof-react:src/features/discussions/components/create-discussion.tsx :: CreateDiscussion",
+        "bulletproof-react:src/components/ui/form/form.tsx :: form",
+        "bulletproof-react:src/components/ui/form/form.stories.tsx :: form.stories",
+        "bulletproof-react:src/components/ui/form/form.tsx :: form",
+        "bulletproof-react:src/features/auth/components/login-form.tsx :: LoginForm",
+        "bulletproof-react:src/components/ui/form/form.tsx :: form",
+        "bulletproof-react:src/components/ui/form/form-drawer.tsx :: FormDrawerProps"
+      ]
+    }
+  ]
+}

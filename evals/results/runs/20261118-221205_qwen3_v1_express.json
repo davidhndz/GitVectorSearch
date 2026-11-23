@@ -1,0 +1,1160 @@
+{
+  "created_at": "2026-11-18T22:12:05+00:00",
+  "label": "v1_express",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": true,
+  "run": {
+    "git_sha": "263edb05938af46248c7bd552ba55e0919583b66",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-js"
+    },
+    "question_files": {
+      "js_express.yaml": "a431a11539e2"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 24,
+      "mrr": 0.7885912698412699,
+      "mrr_ci": [
+        0.6695436507936509,
+        0.9097222222222222
+      ],
+      "recall": {
+        "1": 0.6666666666666666,
+        "3": 0.875,
+        "5": 0.9583333333333334,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=config": {
+      "n": 4,
+      "mrr": 0.7857142857142857,
+      "mrr_ci": [
+        0.35714285714285715,
+        1.0
+      ],
+      "recall": {
+        "1": 0.75,
+        "3": 0.75,
+        "5": 0.75,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 3,
+      "mrr": 1.0,
+      "mrr_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 4,
+      "mrr": 0.675,
+      "mrr_ci": [
+        0.35,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.75,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 4,
+      "mrr": 0.875,
+      "mrr_ci": [
+        0.625,
+        1.0
+      ],
+      "recall": {
+        "1": 0.75,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=test_bait": {
+      "n": 5,
+      "mrr": 0.75,
+      "mrr_ci": [
+        0.45,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6,
+        "3": 0.8,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 4,
+      "mrr": 0.7083333333333334,
+      "mrr_ci": [
+        0.375,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 18,
+      "mrr": 0.8490740740740741,
+      "mrr_ci": [
+        0.7157407407407407,
+        0.9629629629629629
+      ],
+      "recall": {
+        "1": 0.7777777777777778,
+        "3": 0.8888888888888888,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 6,
+      "mrr": 0.6071428571428571,
+      "mrr_ci": [
+        0.38095238095238093,
+        0.8333333333333334
+      ],
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.8333333333333334,
+        "5": 0.8333333333333334,
+        "10": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "je001",
+      "question": "Which helper streams a file to the client and reports whether the connection dropped midway, the target was a folder, or it finished cleanly?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/response.js",
+          "symbol": "sendfile",
+          "repo": "express",
+          "lines": [
+            923,
+            1012
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/response.js :: sendfile",
+        "express:lib/response.js :: res.download",
+        "express:lib/response.js :: res.sendFile",
+        "express:lib/response.js :: response",
+        "express:examples/downloads/index.js :: index",
+        "express:lib/response.js :: res.jsonp",
+        "express:lib/response.js :: res.attachment",
+        "express:lib/request.js :: request",
+        "express:lib/response.js :: res.send",
+        "express:lib/response.js :: res.sendStatus",
+        "express:lib/view.js :: tryStat",
+        "express:lib/response.js :: res.format",
+        "express:lib/utils.js :: exports.normalizeType",
+        "express:test/res.sendFile.js :: res.sendFile",
+        "express:test/res.sendFile.js :: res.sendFile",
+        "express:examples/content-negotiation/index.js :: format",
+        "express:test/res.download.js :: res.download",
+        "express:examples/content-negotiation/index.js :: index",
+        "express:test/res.download.js :: res.download",
+        "express:test/res.attachment.js :: res.attachment"
+      ]
+    },
+    {
+      "id": "je002",
+      "question": "Where is serialized object text produced so that angle brackets and ampersands are replaced with unicode escape sequences?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/response.js",
+          "symbol": "stringify",
+          "repo": "express",
+          "lines": [
+            1014,
+            1050
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "express:lib/response.js :: res.json",
+        "express:lib/response.js :: stringify",
+        "express:lib/response.js :: res.jsonp",
+        "express:examples/content-negotiation/users.js :: exports.text",
+        "express:examples/content-negotiation/index.js :: index",
+        "express:lib/response.js :: res.links",
+        "express:examples/route-map/index.js :: index",
+        "express:lib/response.js :: response",
+        "express:lib/response.js :: res.redirect",
+        "express:lib/response.js :: res.send",
+        "express:lib/express.js :: express",
+        "express:lib/utils.js :: exports.setCharset",
+        "express:lib/response.js :: res.format",
+        "express:lib/utils.js :: utils",
+        "express:lib/utils.js :: createETagGenerator",
+        "express:lib/response.js :: res.sendStatus",
+        "express:test/res.jsonp.js :: res.jsonp",
+        "express:lib/response.js :: res.append",
+        "express:test/res.json.js :: res.json",
+        "express:examples/content-negotiation/users.js :: exports.json"
+      ]
+    },
+    {
+      "id": "je003",
+      "question": "Where is a media-type string broken apart into its main value, a preference weight, and any extra key=value pairs?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/utils.js",
+          "symbol": "acceptParams",
+          "repo": "express",
+          "lines": [
+            80,
+            120
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/utils.js :: acceptParams",
+        "express:lib/utils.js :: exports.normalizeType",
+        "express:lib/response.js :: res.format",
+        "express:lib/utils.js :: exports.compileQueryParser",
+        "express:lib/response.js :: response",
+        "express:lib/request.js :: request",
+        "express:lib/response.js :: stringify",
+        "express:lib/response.js :: response",
+        "express:lib/request.js :: request",
+        "express:lib/response.js :: res.append",
+        "express:lib/response.js :: res.cookie",
+        "express:lib/request.js :: request",
+        "express:lib/utils.js :: parseExtendedQueryString",
+        "express:lib/utils.js :: exports.setCharset",
+        "express:lib/utils.js :: exports.compileETag",
+        "express:lib/request.js :: req.accepts",
+        "express:lib/request.js :: req.acceptsCharsets",
+        "express:lib/response.js :: res.jsonp",
+        "express:lib/response.js :: res.vary",
+        "express:lib/response.js :: res.get"
+      ]
+    },
+    {
+      "id": "je004",
+      "question": "When looking in a folder for a template, how does it try the exact filename first and then fall back to a same-named subfolder holding a default file?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/view.js",
+          "symbol": "View.prototype.resolve",
+          "repo": "express",
+          "lines": [
+            161,
+            187
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/view.js :: View.resolve",
+        "express:lib/view.js :: View",
+        "express:lib/view.js :: View.lookup",
+        "express:lib/response.js :: res.download",
+        "express:lib/application.js :: app.render",
+        "express:lib/view.js :: tryStat",
+        "express:lib/application.js :: tryRender",
+        "express:lib/application.js :: app.defaultConfiguration",
+        "express:examples/downloads/index.js :: index",
+        "express:examples/mvc/index.js :: index",
+        "express:examples/static-files/index.js :: index",
+        "express:lib/application.js :: app.engine",
+        "express:lib/response.js :: res.attachment",
+        "express:lib/response.js :: res.sendFile",
+        "express:examples/mvc/lib/boot.js :: module.exports",
+        "express:test/support/tmpl.js :: module.exports",
+        "express:examples/view-constructor/github-view.js :: GithubView",
+        "express:test/app.render.js :: app.render",
+        "express:test/res.render.js :: res.render",
+        "express:lib/utils.js :: exports.normalizeType"
+      ]
+    },
+    {
+      "id": "je005",
+      "question": "Which request getter returns the full ordered list of client and proxy addresses from the forwarded chain, farthest first, leaving out the direct connection peer?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/request.js",
+          "symbol": "ips",
+          "repo": "express",
+          "lines": [
+            345,
+            366
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/request.js :: request",
+        "express:examples/online/index.js :: list",
+        "express:lib/request.js :: request",
+        "express:examples/online/index.js :: index",
+        "express:examples/search/index.js :: index",
+        "express:lib/response.js :: res.links",
+        "express:lib/response.js :: res.get",
+        "express:lib/request.js :: req.range",
+        "express:lib/utils.js :: exports.compileTrust",
+        "express:test/req.ips.js :: req.ips",
+        "express:test/req.ip.js :: req.ip",
+        "express:test/req.protocol.js :: req.protocol",
+        "express:examples/view-locals/user.js :: User.all",
+        "express:test/req.secure.js :: req.secure",
+        "express:test/req.hostname.js :: req.hostname",
+        "express:lib/request.js :: req.accepts",
+        "express:test/req.host.js :: req.host",
+        "express:test/req.subdomains.js :: req.subdomains",
+        "express:test/req.ip.js :: getExpectedClientAddress",
+        "express:lib/request.js :: req.is"
+      ]
+    },
+    {
+      "id": "je006",
+      "question": "Which function adds another value to a response header while keeping whatever value is already there, rather than replacing it?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/response.js",
+          "symbol": "res.append",
+          "repo": "express",
+          "lines": [
+            620,
+            647
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "express:lib/response.js :: response",
+        "express:lib/response.js :: res.append",
+        "express:lib/response.js :: res.get",
+        "express:lib/response.js :: res.format",
+        "express:lib/response.js :: res.send",
+        "express:lib/response.js :: res.cookie",
+        "express:lib/response.js :: res.redirect",
+        "express:lib/response.js :: response",
+        "express:lib/response.js :: stringify",
+        "express:lib/application.js :: app.set",
+        "express:lib/request.js :: request",
+        "express:lib/request.js :: request",
+        "express:lib/response.js :: res.vary",
+        "express:lib/response.js :: res.location",
+        "express:test/res.set.js :: res.set",
+        "express:test/res.append.js :: res.append",
+        "express:test/res.vary.js :: res.vary",
+        "express:test/support/utils.js :: shouldNotHaveHeader",
+        "express:lib/response.js :: res.sendStatus",
+        "express:test/app.router.js :: app.router"
+      ]
+    },
+    {
+      "id": "je007",
+      "question": "Which function sends a file so the browser offers it as a save-to-disk with a suggested name, building on the plain file sender?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/response.js",
+          "symbol": "res.download",
+          "repo": "express",
+          "lines": [
+            419,
+            486
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/response.js :: res.download",
+        "express:lib/response.js :: res.sendFile",
+        "express:lib/response.js :: sendfile",
+        "express:examples/downloads/index.js :: index",
+        "express:lib/application.js :: app.engine",
+        "express:lib/response.js :: res.attachment",
+        "express:examples/content-negotiation/index.js :: index",
+        "express:lib/response.js :: res.send",
+        "express:lib/response.js :: res.format",
+        "express:lib/response.js :: response",
+        "express:examples/content-negotiation/users.js :: exports.text",
+        "express:examples/content-negotiation/index.js :: format",
+        "express:lib/utils.js :: exports.normalizeType",
+        "express:test/res.attachment.js :: res.attachment",
+        "express:lib/response.js :: res.jsonp",
+        "express:test/res.type.js :: res.type",
+        "express:examples/content-negotiation/users.js :: exports.html",
+        "express:lib/response.js :: res.vary",
+        "express:test/res.sendFile.js :: createApp",
+        "express:test/res.sendFile.js :: res.sendFile"
+      ]
+    },
+    {
+      "id": "je008",
+      "question": "Which request method checks whether the client's header allows given character encodings such as utf-8, as opposed to compression or language?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/request.js",
+          "symbol": "req.acceptsCharsets",
+          "repo": "express",
+          "lines": [
+            145,
+            174
+          ]
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "express:lib/request.js :: req.acceptsEncodings",
+        "express:lib/request.js :: request",
+        "express:lib/response.js :: res.send",
+        "express:lib/request.js :: request",
+        "express:lib/request.js :: req.acceptsCharsets",
+        "express:lib/response.js :: response",
+        "express:lib/response.js :: res.format",
+        "express:lib/utils.js :: exports.setCharset",
+        "express:lib/response.js :: res.get",
+        "express:lib/request.js :: req.acceptsLanguages",
+        "express:lib/request.js :: req.accepts",
+        "express:test/res.send.js :: res.send",
+        "express:test/req.acceptsCharsets.js :: req.acceptsCharsets",
+        "express:test/req.acceptsEncodings.js :: req.acceptsEncodings",
+        "express:test/app.head.js :: app.head",
+        "express:test/res.format.js :: test",
+        "express:test/express.urlencoded.js :: express.urlencoded",
+        "express:test/req.acceptsLanguages.js :: req.acceptsLanguages",
+        "express:test/res.send.js :: res.send",
+        "express:test/express.json.js :: express.json"
+      ]
+    },
+    {
+      "id": "je009",
+      "question": "what happens if the port is already in use when we start the server",
+      "type": "vague",
+      "holdout": true,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/application.js",
+          "symbol": "app.listen",
+          "repo": "express",
+          "lines": [
+            577,
+            606
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "express:examples/hello-world/index.js :: index",
+        "express:lib/application.js :: app.listen",
+        "express:examples/error/index.js :: index",
+        "express:examples/online/index.js :: index",
+        "express:examples/multi-router/index.js :: index",
+        "express:examples/mvc/index.js :: index",
+        "express:examples/content-negotiation/index.js :: index",
+        "express:examples/cookie-sessions/index.js :: index",
+        "express:examples/session/index.js :: index",
+        "express:examples/search/index.js :: index",
+        "express:examples/vhost/index.js :: index",
+        "express:examples/error/index.js :: index",
+        "express:examples/error-pages/index.js :: index",
+        "express:examples/error/index.js :: error",
+        "express:examples/cookies/index.js :: index",
+        "express:examples/online/index.js :: index",
+        "express:examples/route-separation/index.js :: index",
+        "express:examples/ejs/index.js :: index",
+        "express:examples/search/index.js :: index",
+        "express:examples/web-service/index.js :: error"
+      ]
+    },
+    {
+      "id": "je010",
+      "question": "what do we send back when the client asks for a format we can't produce",
+      "type": "vague",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/response.js",
+          "symbol": "res.format",
+          "repo": "express",
+          "lines": [
+            516,
+            599
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "express:examples/content-negotiation/index.js :: index",
+        "express:examples/content-negotiation/index.js :: format",
+        "express:lib/response.js :: res.format",
+        "express:lib/response.js :: res.sendStatus",
+        "express:lib/response.js :: res.send",
+        "express:examples/content-negotiation/index.js :: index",
+        "express:lib/response.js :: res.jsonp",
+        "express:examples/web-service/index.js :: error",
+        "express:lib/response.js :: response",
+        "express:test/res.format.js :: res.format",
+        "express:lib/response.js :: res.attachment",
+        "express:lib/response.js :: res.json",
+        "express:test/res.send.js :: res.send",
+        "express:test/res.send.js :: res.send",
+        "express:examples/error/index.js :: error",
+        "express:test/res.send.js :: res.send",
+        "express:lib/response.js :: res.get",
+        "express:lib/response.js :: response",
+        "express:test/express.json.js :: express.json",
+        "express:lib/response.js :: res.vary"
+      ]
+    },
+    {
+      "id": "je011",
+      "question": "how do we tell if the request came in over https when we're behind a proxy",
+      "type": "vague",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/request.js",
+          "symbol": "protocol",
+          "repo": "express",
+          "lines": [
+            283,
+            315
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/request.js :: request",
+        "express:lib/request.js :: request",
+        "express:lib/application.js :: app.defaultConfiguration",
+        "express:lib/request.js :: req.is",
+        "express:lib/application.js :: app.handle",
+        "express:lib/request.js :: req.range",
+        "express:test/req.secure.js :: req.secure",
+        "express:test/req.protocol.js :: req.protocol",
+        "express:test/req.ip.js :: req.ip",
+        "express:test/req.host.js :: req.host",
+        "express:test/req.ips.js :: req.ips",
+        "express:test/req.hostname.js :: req.hostname",
+        "express:lib/request.js :: req.acceptsEncodings",
+        "express:test/res.location.js :: res.location",
+        "express:lib/response.js :: res.redirect",
+        "express:lib/request.js :: req.accepts",
+        "express:lib/response.js :: res.cookie",
+        "express:test/res.redirect.js :: res.redirect",
+        "express:lib/request.js :: req.acceptsCharsets",
+        "express:test/app.head.js :: app.head"
+      ]
+    },
+    {
+      "id": "je012",
+      "question": "how does a child app pick up its parent's configuration when it gets plugged in under a path",
+      "type": "vague",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/application.js",
+          "symbol": "onmount",
+          "repo": "express",
+          "lines": [
+            109,
+            122
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/application.js :: app.defaultConfiguration",
+        "express:lib/application.js :: app.path",
+        "express:lib/application.js :: app.use",
+        "express:examples/mvc/lib/boot.js :: module.exports",
+        "express:examples/route-map/index.js :: app.map",
+        "express:lib/application.js :: app.init",
+        "express:lib/view.js :: View.lookup",
+        "express:lib/application.js :: app.route",
+        "express:examples/static-files/index.js :: index",
+        "express:examples/content-negotiation/index.js :: index",
+        "express:examples/mvc/index.js :: index",
+        "express:examples/downloads/index.js :: index",
+        "express:lib/application.js :: application",
+        "express:examples/multi-router/index.js :: index",
+        "express:examples/vhost/index.js :: index",
+        "express:lib/application.js :: app.set",
+        "express:lib/view.js :: View.resolve",
+        "express:lib/application.js :: app.all",
+        "express:examples/resource/index.js :: app.resource",
+        "express:examples/static-files/public/js/app.js :: (file)"
+      ]
+    },
+    {
+      "id": "je013",
+      "question": "Where are the ready-made body readers for JSON, raw bytes, plain text and form data, plus the static file server, attached to the main export?",
+      "type": "module",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/express.js",
+          "symbol": "exports.json",
+          "repo": "express",
+          "lines": [
+            73,
+            81
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/express.js :: express",
+        "express:examples/content-negotiation/index.js :: index",
+        "express:lib/response.js :: res.json",
+        "express:lib/response.js :: res.jsonp",
+        "express:examples/content-negotiation/users.js :: exports.json",
+        "express:examples/static-files/index.js :: index",
+        "express:examples/static-files/public/js/app.js :: (file)",
+        "express:lib/response.js :: res.attachment",
+        "express:examples/content-negotiation/users.js :: exports.text",
+        "express:examples/content-negotiation/index.js :: format",
+        "express:lib/response.js :: sendfile",
+        "express:lib/response.js :: res.format",
+        "express:lib/response.js :: res.send",
+        "express:examples/content-negotiation/index.js :: index",
+        "express:test/express.raw.js :: createApp",
+        "express:test/express.text.js :: express.text",
+        "express:examples/mvc/lib/boot.js :: module.exports",
+        "express:test/exports.js :: exports",
+        "express:test/express.raw.js :: express.raw",
+        "express:test/express.json.js :: express.json"
+      ]
+    },
+    {
+      "id": "je014",
+      "question": "Where is a route-adding shortcut generated for every supported HTTP verb on the application, with the one-argument form returning a configuration value instead?",
+      "type": "module",
+      "holdout": true,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/application.js",
+          "symbol": "methods.forEach",
+          "repo": "express",
+          "lines": [
+            467,
+            482
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/application.js :: application",
+        "express:lib/application.js :: app.route",
+        "express:lib/application.js :: app.all",
+        "express:lib/application.js :: app.init",
+        "express:examples/route-map/index.js :: app.map",
+        "express:lib/application.js :: app.defaultConfiguration",
+        "express:lib/express.js :: express",
+        "express:lib/application.js :: app.set",
+        "express:examples/route-map/index.js :: index",
+        "express:lib/application.js :: application",
+        "express:lib/utils.js :: exports.methods",
+        "express:examples/mvc/controllers/pet/index.js :: exports.before",
+        "express:examples/route-separation/site.js :: exports.index",
+        "express:examples/mvc/lib/boot.js :: module.exports",
+        "express:lib/express.js :: createApplication",
+        "express:lib/application.js :: app.param",
+        "express:lib/application.js :: app.use",
+        "express:examples/route-separation/user.js :: exports.update",
+        "express:lib/application.js :: app.handle",
+        "express:test/app.route.js :: app.route"
+      ]
+    },
+    {
+      "id": "je015",
+      "question": "Where is the list of HTTP verbs built, in lowercase, from the ones the runtime itself knows about?",
+      "type": "module",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/utils.js",
+          "symbol": "exports.methods",
+          "repo": "express",
+          "lines": [
+            25,
+            29
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/utils.js :: exports.methods",
+        "express:lib/request.js :: request",
+        "express:lib/request.js :: request",
+        "express:examples/online/index.js :: list",
+        "express:lib/application.js :: application",
+        "express:lib/request.js :: req.acceptsCharsets",
+        "express:lib/response.js :: res.vary",
+        "express:lib/response.js :: res.get",
+        "express:lib/request.js :: req.accepts",
+        "express:lib/request.js :: req.acceptsLanguages",
+        "express:lib/request.js :: req.acceptsEncodings",
+        "express:examples/web-service/index.js :: index",
+        "express:lib/response.js :: res.format",
+        "express:lib/utils.js :: exports.normalizeType",
+        "express:examples/content-negotiation/users.js :: exports.text",
+        "express:examples/content-negotiation/users.js :: exports.html",
+        "express:lib/response.js :: res.sendStatus",
+        "express:lib/express.js :: express",
+        "express:test/Router.js :: Router",
+        "express:lib/request.js :: req.is"
+      ]
+    },
+    {
+      "id": "je016",
+      "question": "What are the out-of-the-box values a newly created application starts with, like the views folder and caching in production?",
+      "type": "config",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/application.js",
+          "symbol": "app.defaultConfiguration",
+          "repo": "express",
+          "lines": [
+            85,
+            141
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/application.js :: app.defaultConfiguration",
+        "express:lib/application.js :: app.render",
+        "express:examples/view-constructor/github-view.js :: GithubView",
+        "express:examples/ejs/index.js :: index",
+        "express:lib/application.js :: application",
+        "express:examples/view-constructor/index.js :: index",
+        "express:examples/session/index.js :: index",
+        "express:examples/mvc/index.js :: index",
+        "express:examples/mvc/index.js :: index",
+        "express:examples/view-locals/index.js :: index",
+        "express:examples/error-pages/index.js :: index",
+        "express:lib/application.js :: app.disabled",
+        "express:examples/mvc/lib/boot.js :: module.exports",
+        "express:examples/route-separation/index.js :: index",
+        "express:lib/express.js :: express",
+        "express:lib/application.js :: app.init",
+        "express:lib/application.js :: app.disable",
+        "express:lib/application.js :: app.path",
+        "express:lib/express.js :: createApplication",
+        "express:lib/application.js :: logerror"
+      ]
+    },
+    {
+      "id": "je017",
+      "question": "How do the accepted values for the content fingerprint option map to generator functions, and what is thrown for anything unrecognised?",
+      "type": "config",
+      "holdout": true,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/utils.js",
+          "symbol": "exports.compileETag",
+          "repo": "express",
+          "lines": [
+            122,
+            152
+          ]
+        }
+      ],
+      "rank": 7,
+      "top": [
+        "express:lib/utils.js :: createETagGenerator",
+        "express:lib/response.js :: res.format",
+        "express:lib/utils.js :: exports.compileTrust",
+        "express:lib/utils.js :: utils",
+        "express:lib/response.js :: response",
+        "express:lib/response.js :: res.attachment",
+        "express:lib/utils.js :: exports.compileETag",
+        "express:lib/utils.js :: exports.normalizeType",
+        "express:lib/request.js :: req.accepts",
+        "express:lib/response.js :: res.download",
+        "express:lib/request.js :: req.acceptsEncodings",
+        "express:lib/request.js :: req.acceptsCharsets",
+        "express:examples/content-negotiation/index.js :: format",
+        "express:lib/utils.js :: exports.setCharset",
+        "express:lib/response.js :: res.vary",
+        "express:test/express.raw.js :: express.raw",
+        "express:test/express.urlencoded.js :: express.urlencoded",
+        "express:test/express.text.js :: express.text",
+        "express:test/express.json.js :: express.json",
+        "express:test/utils.js :: utils"
+      ]
+    },
+    {
+      "id": "je018",
+      "question": "Which values of the URL query string parsing option choose between the built-in simple parser and the nested-object one?",
+      "type": "config",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/utils.js",
+          "symbol": "compileQueryParser",
+          "repo": "express",
+          "lines": [
+            154,
+            184
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/utils.js :: exports.compileQueryParser",
+        "express:lib/request.js :: request",
+        "express:lib/utils.js :: parseExtendedQueryString",
+        "express:lib/application.js :: app.set",
+        "express:lib/response.js :: stringify",
+        "express:lib/response.js :: res.cookie",
+        "express:lib/utils.js :: exports.compileTrust",
+        "express:lib/application.js :: app.defaultConfiguration",
+        "express:lib/utils.js :: acceptParams",
+        "express:lib/response.js :: res.jsonp",
+        "express:lib/application.js :: app.init",
+        "express:lib/request.js :: req.range",
+        "express:lib/utils.js :: exports.normalizeType",
+        "express:test/req.query.js :: req.query",
+        "express:test/req.query.js :: createApp",
+        "express:lib/response.js :: res.format",
+        "express:test/support/utils.js :: shouldSkipQuery",
+        "express:examples/params/index.js :: index",
+        "express:lib/application.js :: app.param",
+        "express:lib/request.js :: req.is"
+      ]
+    },
+    {
+      "id": "je019",
+      "question": "How is the reverse-proxy trust option interpreted when given a boolean, a hop count, or a comma-separated list of addresses?",
+      "type": "config",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/utils.js",
+          "symbol": "exports.compileTrust",
+          "repo": "express",
+          "lines": [
+            186,
+            214
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/utils.js :: exports.compileTrust",
+        "express:lib/request.js :: request",
+        "express:lib/application.js :: app.set",
+        "express:lib/application.js :: app.defaultConfiguration",
+        "express:lib/application.js :: application",
+        "express:lib/application.js :: app.enabled",
+        "express:lib/request.js :: req.accepts",
+        "express:test/req.ip.js :: req.ip",
+        "express:test/req.ips.js :: req.ips",
+        "express:test/req.secure.js :: req.secure",
+        "express:test/req.protocol.js :: req.protocol",
+        "express:test/req.host.js :: req.host",
+        "express:lib/request.js :: req.is",
+        "express:test/req.hostname.js :: req.hostname",
+        "express:test/config.js :: config",
+        "express:lib/application.js :: app.enable",
+        "express:test/Router.js :: Router",
+        "express:lib/response.js :: res.vary",
+        "express:examples/web-service/index.js :: index",
+        "express:test/req.subdomains.js :: req.subdomains"
+      ]
+    },
+    {
+      "id": "je020",
+      "question": "Does it raise an error when the reply code given is not a whole number or falls outside three digits?",
+      "type": "test_bait",
+      "holdout": true,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/response.js",
+          "symbol": "res.status",
+          "repo": "express",
+          "lines": [
+            52,
+            77
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/response.js :: res.status",
+        "express:lib/response.js :: res.sendStatus",
+        "express:examples/web-service/index.js :: error",
+        "express:lib/response.js :: res.jsonp",
+        "express:lib/response.js :: res.redirect",
+        "express:lib/utils.js :: exports.compileTrust",
+        "express:lib/response.js :: res.send",
+        "express:test/res.status.js :: res.status",
+        "express:test/res.sendStatus.js :: res.sendStatus",
+        "express:examples/error/index.js :: error",
+        "express:test/express.urlencoded.js :: express.urlencoded",
+        "express:lib/request.js :: req.range",
+        "express:test/req.range.js :: req.range",
+        "express:test/acceptance/params.js :: params",
+        "express:test/res.json.js :: res.json",
+        "express:test/res.send.js :: res.send",
+        "express:test/res.jsonp.js :: res.jsonp",
+        "express:test/acceptance/error-pages.js :: error-pages",
+        "express:test/Route.js :: Route",
+        "express:lib/response.js :: res.vary"
+      ]
+    },
+    {
+      "id": "je021",
+      "question": "Make sure it throws when a renderer for a file extension is registered without being given a function.",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/application.js",
+          "symbol": "app.engine",
+          "repo": "express",
+          "lines": [
+            260,
+            308
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/application.js :: app.engine",
+        "express:lib/view.js :: View",
+        "express:lib/response.js :: res.sendFile",
+        "express:lib/view.js :: View.resolve",
+        "express:lib/application.js :: tryRender",
+        "express:lib/application.js :: app.render",
+        "express:test/app.render.js :: app.render",
+        "express:lib/view.js :: View.render",
+        "express:lib/response.js :: res.attachment",
+        "express:test/view.js :: view",
+        "express:test/res.render.js :: res.render",
+        "express:test/app.engine.js :: app.engine",
+        "express:test/res.type.js :: res.type",
+        "express:test/support/tmpl.js :: module.exports",
+        "express:lib/utils.js :: exports.normalizeType",
+        "express:test/req.is.js :: req.is",
+        "express:lib/response.js :: res.format",
+        "express:test/Router.js :: Router",
+        "express:test/app.render.js :: app.render",
+        "express:test/res.format.js :: res.format"
+      ]
+    },
+    {
+      "id": "je022",
+      "question": "Should it fail when the file location is relative and no base folder is supplied?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/response.js",
+          "symbol": "res.sendFile",
+          "repo": "express",
+          "lines": [
+            334,
+            417
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "express:lib/view.js :: View.resolve",
+        "express:lib/response.js :: res.location",
+        "express:lib/view.js :: View.lookup",
+        "express:lib/response.js :: res.sendFile",
+        "express:examples/static-files/index.js :: index",
+        "express:lib/response.js :: sendfile",
+        "express:lib/view.js :: tryStat",
+        "express:lib/application.js :: app.path",
+        "express:examples/static-files/public/js/app.js :: (file)",
+        "express:test/res.location.js :: res.location",
+        "express:lib/utils.js :: exports.normalizeType",
+        "express:test/express.static.js :: express.static",
+        "express:test/res.location.js :: res.location",
+        "express:test/res.sendFile.js :: res.sendFile",
+        "express:test/express.static.js :: express.static",
+        "express:test/express.static.js :: express.static",
+        "express:test/app.render.js :: app.render",
+        "express:test/res.download.js :: res.download",
+        "express:test/req.baseUrl.js :: req.baseUrl",
+        "express:test/res.render.js :: res.render"
+      ]
+    },
+    {
+      "id": "je023",
+      "question": "Does it reject a call that supplies no callable middleware, only a string or nothing at all?",
+      "type": "test_bait",
+      "holdout": true,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/application.js",
+          "symbol": "app.use",
+          "repo": "express",
+          "lines": [
+            180,
+            244
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "express:examples/web-service/index.js :: index",
+        "express:lib/application.js :: app.use",
+        "express:lib/application.js :: app.all",
+        "express:lib/express.js :: express",
+        "express:examples/route-middleware/index.js :: andRestrictTo",
+        "express:examples/error/index.js :: index",
+        "express:examples/view-locals/index.js :: index",
+        "express:examples/route-middleware/index.js :: index",
+        "express:lib/application.js :: application",
+        "express:lib/request.js :: req.is",
+        "express:lib/application.js :: app.handle",
+        "express:lib/request.js :: req.accepts",
+        "express:test/app.use.js :: app.use",
+        "express:test/app.router.js :: app.router",
+        "express:test/middleware.basic.js :: middleware.basic",
+        "express:test/Router.js :: Router",
+        "express:test/app.use.js :: app.use",
+        "express:test/app.options.js :: app.options",
+        "express:lib/application.js :: app.engine",
+        "express:test/exports.js :: exports"
+      ]
+    },
+    {
+      "id": "je024",
+      "question": "Should it error when asked to sign a cookie but no secret key was configured?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "express",
+      "expected": [
+        {
+          "path": "lib/response.js",
+          "symbol": "res.cookie",
+          "repo": "express",
+          "lines": [
+            724,
+            781
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "express:lib/response.js :: res.cookie",
+        "express:examples/cookies/index.js :: index",
+        "express:lib/response.js :: res.clearCookie",
+        "express:examples/cookie-sessions/index.js :: index",
+        "express:examples/web-service/index.js :: index",
+        "express:examples/auth/index.js :: index",
+        "express:test/req.signedCookies.js :: req.signedCookies",
+        "express:test/res.cookie.js :: res.cookie",
+        "express:test/acceptance/cookies.js :: cookies",
+        "express:test/acceptance/cookie-sessions.js :: cookie-sessions",
+        "express:test/res.clearCookie.js :: res.clearCookie",
+        "express:examples/auth/index.js :: index",
+        "express:test/acceptance/web-service.js :: web-service",
+        "express:test/acceptance/auth.js :: auth",
+        "express:test/acceptance/auth.js :: getCookie",
+        "express:test/acceptance/cookie-sessions.js :: getCookies",
+        "express:test/express.text.js :: express.text",
+        "express:test/express.raw.js :: express.raw",
+        "express:test/express.json.js :: express.json",
+        "express:test/express.urlencoded.js :: express.urlencoded"
+      ]
+    }
+  ]
+}
