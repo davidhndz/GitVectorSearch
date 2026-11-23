@@ -112,9 +112,9 @@ def _named_in_query(row: dict, query: str) -> bool:
     return len(name) > 2 and name in words
 
 
-_TEST_DIR = re.compile(r"(?i)tests?|testfunctions?|__tests__|specs?|conftest")
+_TEST_DIR = re.compile(r"(?i)tests?|testfunctions?|__tests__|specs?|conftest|e2e|cypress|__mocks__")
 _TEST_PREFIX = re.compile(r"Test[A-Z]|test_")          # TestFoo.cs, test_foo.py
-_TEST_SUFFIX = re.compile(r"Tests?$|_tests?$")         # FooTests.cs, foo_test.py
+_TEST_SUFFIX = re.compile(r"Tests?$|_tests?$|\.(?:test|spec)s?$")   # FooTests.cs, foo_test.py, foo.test.ts, foo.spec.tsx
 
 
 def _is_test_path(path: str) -> bool:

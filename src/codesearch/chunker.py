@@ -128,9 +128,15 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
     out: list[Chunk] = []
     def_ranges: list[tuple[int, int]] = []   # rows of every definition chunk (cut out of module chunks)
 
+    stem = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    trivia_re = re.compile(cfg.trivia_text, re.DOTALL) if cfg.trivia_text else None
+
+    def text_of(node) -> str:
+        return src[node.start_byte : node.end_byte].decode("utf-8", "replace")
+
     def name_of(node) -> str:
         n = node.child_by_field_name("name")
-        return src[n.start_byte : n.end_byte].decode("utf-8", "replace") if n else "<anonymous>"
+        return text_of(n) if n else stem        # an unnamed default export is named after its file
 
     def unwrap(node):
         """A decorated definition wraps the function/class it decorates; chunk the inner node
@@ -139,9 +145,61 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
         return (node.child_by_field_name(field) if field else None) or node
 
     def with_docs(row: int) -> int:
-        while row > 0 and lines[row - 1].strip().startswith(cfg.doc_comment_prefix):
-            row -= 1
+        while row > 0:
+            prev = lines[row - 1].strip()
+            if prev.startswith(cfg.doc_comment_prefix):
+                row -= 1
+            elif cfg.doc_block_start and prev.endswith("*/"):
+                r = row - 1                      # a /** ... */ block directly above: find where it opens
+                while r >= 0 and "/*" not in lines[r]:
+                    r -= 1
+                if r < 0 or not lines[r].strip().startswith(cfg.doc_block_start):
+                    break
+                row = r
+            else:
+                break
         return row
+
+    def fn_like(v) -> bool:
+        """A function used as a value: an arrow/function expression, or a call that is handed one
+        (memo(() => ...), useCallback(...), forwardRef(...), createAsyncThunk('x', async () => ...))."""
+        while v is not None and v.type in ("parenthesized_expression", "as_expression", "satisfies_expression",
+                                            "non_null_expression") and v.named_child_count:
+            v = v.named_children[0]
+        if v is None:
+            return False
+        if v.type in cfg.function_values:
+            return True
+        if v.type == "call_expression":
+            args = v.child_by_field_name("arguments")
+            return args is not None and any(fn_like(a) for a in args.named_children)
+        return False
+
+    def bound(node):
+        """(name, function value) when `node` binds a function to a name: `const f = () => ...`,
+        a class field `f = () => ...`, `a.b = function ...` (a.prototype.b is named a.b); else None."""
+        t = node.type
+        if t in cfg.wrapper_nodes and cfg.binding_nodes:     # `export default () => ...` / `export default function () {}`
+            v = node.child_by_field_name("value")
+            return (stem, v) if fn_like(v) else None
+        if t in cfg.binding_nodes:
+            for d in node.named_children:
+                if d.type == "variable_declarator":
+                    n, v = d.child_by_field_name("name"), d.child_by_field_name("value")
+                    if n is not None and n.type == "identifier" and fn_like(v):
+                        return text_of(n), v
+            return None
+        if t in cfg.field_nodes:
+            n = node.child_by_field_name("name") or node.child_by_field_name("property")
+            v = node.child_by_field_name("value")
+            return (text_of(n), v) if n is not None and fn_like(v) else None
+        if t in cfg.assignment_nodes and node.named_child_count == 1:
+            e = node.named_children[0]
+            if e.type == "assignment_expression":
+                left, right = e.child_by_field_name("left"), e.child_by_field_name("right")
+                if left is not None and left.type in ("identifier", "member_expression") and fn_like(right):
+                    return text_of(left).replace(".prototype.", "."), right
+        return None
 
     def emit_rows(symbol, kind, start, end, continued=""):
         """`continued` is put into the embedded text of every window after the first, so a
@@ -167,6 +225,19 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
             continued = "continues " + " ".join(head.split())[:240]
         emit_rows(symbol, kind, with_docs(top.start_point[0]), node.end_point[0], continued)
 
+    def bound_unit(node, name, value, stack, outer=None):
+        """A function bound to a name (const f = () => ..., f = function ..., field = () => ...)."""
+        top = outer or node
+        symbol = ".".join(stack + [name])
+        start = with_docs(top.start_point[0])
+        def_ranges.append((start, node.end_point[0]))
+        continued = ""
+        if cfg.window_signature_context:
+            body = value.child_by_field_name("body") if value.type in cfg.function_values else None
+            head = src[node.start_byte : (body.start_byte if body else node.end_byte)].decode("utf-8", "replace")
+            continued = "continues " + " ".join(head.split())[:240]
+        emit_rows(symbol, "method" if stack else "function", start, node.end_point[0], continued)
+
     def signature(k, inner) -> str:
         body = inner.child_by_field_name("body")
         end = body.start_byte if body else k.end_byte
@@ -187,6 +258,10 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
                 parts.append("    " + signature(k, inner))
             elif inner.type in cfg.container_nodes:
                 parts.append(f"    // nested {cfg.container_nodes[inner.type]}: {name_of(inner)}")
+            elif inner.type in cfg.field_nodes and bound(inner):
+                fn_body = bound(inner)[1].child_by_field_name("body")
+                head = src[k.start_byte : (fn_body.start_byte if fn_body else k.end_byte)].decode("utf-8", "replace")
+                parts.append("    " + head.strip() + cfg.signature_suffix)
             else:
                 parts.append("    " + src[k.start_byte : k.end_byte].decode("utf-8", "replace"))
         if cfg.block_close:
@@ -203,8 +278,15 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
         def_ranges.append((with_docs(start), end))
 
         body = node.child_by_field_name("body")
-        members = [(k, unwrap(k)) for k in (body.children if body else [])]
-        has_members = any(i.type in cfg.unit_nodes or i.type in cfg.container_nodes for _, i in members)
+        members, deco = [], None             # (member, unwrapped member, first decorator sitting before it)
+        for k in (body.children if body else []):
+            if k.type in cfg.decorator_nodes:
+                deco = deco or k
+                continue
+            members.append((k, unwrap(k), deco))
+            deco = None
+        has_members = any(i.type in cfg.unit_nodes or i.type in cfg.container_nodes or bound(i)
+                          for _, i, _ in members)
 
         # small container, or nothing to split (e.g. enum): one chunk
         if (end - start + 1) <= SMALL_CONTAINER_LINES or not has_members:
@@ -212,11 +294,13 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
             return
 
         summary(top, node, body, symbol, kind)
-        for k, inner in members:
+        for k, inner, deco in members:
             if inner.type in cfg.unit_nodes:
-                unit(inner, stack, k)
+                unit(inner, stack, deco or k)
             elif inner.type in cfg.container_nodes:
-                container(inner, stack, k)
+                container(inner, stack, deco or k)
+            elif (b := bound(inner)):
+                bound_unit(inner, b[0], b[1], stack, deco or k)
 
     def walk(node, stack):
         for child in node.children:
@@ -225,8 +309,13 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
                 unit(inner, stack, child)
             elif inner.type in cfg.container_nodes:
                 container(inner, stack, child)
-            elif child.type in cfg.passthrough_nodes:
-                walk(child, stack)
+            elif (b := bound(inner)):
+                bound_unit(inner, b[0], b[1], stack, child)
+            elif child.type in cfg.passthrough_nodes or inner.type in cfg.passthrough_nodes:
+                walk(inner, stack)
+            elif child.type in cfg.assignment_nodes and child.named_child_count == 1 \
+                    and child.named_children[0].type in cfg.passthrough_nodes:
+                walk(child.named_children[0], stack)      # `namespace N { ... }` is an expression statement
 
     def module_level():
         """Top-level code outside any definition (scripts, routes, constants, the module
@@ -237,19 +326,22 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
         runs, run = [], []
         for child in tree.root_node.children:
             inner = unwrap(child)
-            if inner.type in cfg.unit_nodes or inner.type in cfg.container_nodes:
+            if inner.type in cfg.unit_nodes or inner.type in cfg.container_nodes or bound(inner):
                 runs.append(run)
                 run = []
             else:
                 run.append(child)
         runs.append(run)
-        stem = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+
+        def trivial(n) -> bool:
+            return n.type in cfg.trivia_nodes or bool(trivia_re and trivia_re.fullmatch(text_of(n).strip()))
+
         for r in runs:
             while r and r[-1].type == "comment":     # a comment right above a definition belongs to it
                 r = r[:-1]
-            if r and any(n.type not in cfg.trivia_nodes for n in r):
+            if r and not all(trivial(n) for n in r):
                 for a, b in _remainder_rows(r[0].start_point[0], r[-1].end_point[0], def_ranges):
-                    if not _is_glue(lines[a : b + 1]):
+                    if not (cfg.module_glue and _is_glue(lines[a : b + 1])):
                         emit_rows(stem, "module", a, b)
 
     walk(tree.root_node, [])

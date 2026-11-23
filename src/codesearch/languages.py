@@ -18,8 +18,62 @@ class LanguageConfig:
     module_chunks: bool = False         # also chunk top-level code that sits outside any definition
     trivia_nodes: frozenset[str] = frozenset()   # top-level nodes that alone do not justify a module chunk
     window_signature_context: bool = False        # windows after the first of a long function get its signature in the embedded text
+    module_glue: bool = False           # drop module-chunk rows that only hold keyword glue (Python try:/else:) once definitions are cut out
+    # --- JavaScript / TypeScript: functions that are values, not declarations ---
+    function_values: frozenset[str] = frozenset()   # node types of a function used as a value (arrow, function expression)
+    binding_nodes: frozenset[str] = frozenset()     # `const f = () => ...` statements; the function is named after the variable
+    field_nodes: frozenset[str] = frozenset()       # class members that can hold a function: `handle = () => ...`
+    assignment_nodes: frozenset[str] = frozenset()  # statements like `app.use = function ...`; named after the assigned target
+    decorator_nodes: frozenset[str] = frozenset()   # decorators that sit as siblings before a class member
+    doc_block_start: str = ""           # a block comment opening with this (JSDoc `/**`) directly above a definition stays with it
+    trivia_text: str = ""               # regex (DOTALL, fullmatch) for single top-level statements that alone do not justify a module chunk
+
+_ES_TRIVIA = (
+    r"""(?:(?:const|let|var)\s+[^=;]+=\s*require\s*\([^)]*\)(?:\.[\w$]+)*\s*;?"""
+    r"""|['"]use strict['"]\s*;?"""
+    r"""|(?:module\.)?exports(?:\.[\w$]+)?\s*=\s*[\w$.]+\s*;?"""
+    r"""|export\s+default\s+[\w$]+\s*;?"""
+    r"""|export\s+(?:type\s+)?(?:\*(?:\s+as\s+[\w$]+)?|\{[^}]*\})\s*(?:from\s*['"][^'"]*['"])?\s*;?)"""
+)
+
+def _ecmascript(name: str, extensions: tuple[str, ...], module: str, func: str = "language") -> LanguageConfig:
+    """JavaScript / TypeScript / TSX share node names; only the grammar differs. Baseline: declarations,
+    classes, methods, TS types, with `export` unwrapped."""
+    return LanguageConfig(
+        name=name,
+        extensions=extensions,
+        grammar_module=module,
+        grammar_func=func,
+        unit_nodes={"function_declaration": "function",
+                    "generator_function_declaration": "function",
+                    "method_definition": "method"},
+        container_nodes={"class_declaration": "class",
+                         "class": "class",                      # `export default class { ... }`
+                         "abstract_class_declaration": "class",
+                         "interface_declaration": "type",       # not "interface": that kind is hidden from results (C# marker interfaces)
+                         "enum_declaration": "enum",
+                         "type_alias_declaration": "type"},
+        # declare module / namespace blocks are walked so the declarations inside become chunks
+        passthrough_nodes=frozenset({"program", "ambient_declaration", "module", "internal_module", "statement_block"}),
+        doc_comment_prefix="//",
+        doc_block_start="/**",
+        wrapper_nodes={"export_statement": "declaration"},
+        module_chunks=True,
+        trivia_nodes=frozenset({"import_statement", "comment", "hash_bang_line"}),
+        trivia_text=_ES_TRIVIA,
+        window_signature_context=True,
+        function_values=frozenset({"arrow_function", "function_expression", "function", "generator_function"}),
+        binding_nodes=frozenset({"lexical_declaration", "variable_declaration"}),
+        field_nodes=frozenset({"public_field_definition", "field_definition"}),
+        assignment_nodes=frozenset({"expression_statement"}),
+        decorator_nodes=frozenset({"decorator"}),
+    )
+
 
 LANGUAGES: dict[str, LanguageConfig] = {
+    "javascript": _ecmascript("javascript", (".js", ".jsx", ".mjs", ".cjs"), "tree_sitter_javascript"),
+    "typescript": _ecmascript("typescript", (".ts", ".mts", ".cts"), "tree_sitter_typescript", "language_typescript"),
+    "tsx": _ecmascript("typescript", (".tsx",), "tree_sitter_typescript", "language_tsx"),   # reported as typescript
     "csharp" : LanguageConfig(
         name="csharp",
         extensions=(".cs",),
@@ -65,6 +119,7 @@ LANGUAGES: dict[str, LanguageConfig] = {
         trivia_nodes=frozenset({"import_statement", "import_from_statement",
                                 "future_import_statement", "comment"}),
         window_signature_context=True,
+        module_glue=True,
     ),
 }
 

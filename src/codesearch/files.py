@@ -29,6 +29,20 @@ def _matches_any(rel: str, patterns: list[str]) -> bool:
     )
 
 
+_MINIFIABLE = {".js", ".mjs", ".cjs", ".jsx"}
+
+
+def _looks_minified(full: Path) -> bool:
+    """A JS file whose first KB has a line over 1000 characters is a bundle, not source (vendored or
+    built output that is not named .min.js)."""
+    try:
+        with open(full, "rb") as f:
+            head = f.read(4096)
+    except OSError:
+        return False
+    return any(len(line) > 1000 for line in head.split(b"\n"))
+
+
 def collect_files(repo: RepoConfig) -> list[Path]:
     """Return repo-relative paths (forward slashes) worth indexing."""
     allowed_ext = (
@@ -56,6 +70,8 @@ def collect_files(repo: RepoConfig) -> list[Path]:
             if full.stat().st_size > MAX_FILE_BYTES:
                 continue
         except OSError:   # tracked in git but deleted on disk
+            continue
+        if p.suffix in _MINIFIABLE and _looks_minified(full):
             continue
 
         kept.append(Path(rel))

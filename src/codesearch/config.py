@@ -67,8 +67,10 @@ MAX_FILE_BYTES = 1_000_000
 ALWAYS_INCLUDE_EXTENSIONS = {".md", ".json", ".yaml", ".yml", ".csproj"}
 EXCLUDE_DIRS = {"bin", "obj", "Migrations", "node_modules", "dist",
                 "build", "target", "vendor", ".venv", "__pycache__",
-                "migrations", "site-packages", "venv", ".tox", ".mypy_cache", ".pytest_cache"}   # Django migrations, virtualenvs, tool caches
-EXCLUDE_FILE_GLOBS = ["*.g.cs", "*.Designer.cs", "*.min.js",
+                "migrations", "site-packages", "venv", ".tox", ".mypy_cache", ".pytest_cache",   # Django migrations, virtualenvs, tool caches
+                ".next", ".nuxt", ".angular", ".turbo", ".svelte-kit", "coverage", "storybook-static"}   # JS/TS build output and caches
+EXCLUDE_FILE_GLOBS = ["*.g.cs", "*.Designer.cs", "*.min.js", "*.min.mjs", "*.bundle.js", "*.chunk.js",
+                      "*.generated.ts", "*.generated.js",
                       "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "*.lock",
                       "*_pb2.py", "*_pb2_grpc.py"]       # generated protobuf / gRPC code
 
