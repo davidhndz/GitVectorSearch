@@ -76,15 +76,43 @@ scripts/
 
 ## Results in brief
 
-Retrieval is scored on blind questions (written by a model that saw the code but not the search system,
-about 25% held out by hash). Numbers are recall@k and mean reciprocal rank on one search per question,
-no query rewrites:
+### Lower token use: Claude with the MCP tools vs Claude with grep
+
+One continuous chat per arm, the way the tool is used day to day: the same model (Sonnet) was asked 8
+qms-repo questions one after another in a single session, in two different orders (16 answers per arm).
+The grep arm had Grep, Glob and Read over the checked-out repo. The MCP arm had only this tool's four
+tools. An answer counts only if the cited file and symbol match the labeled one.
+
+| | grep + read | code-search MCP | change |
+|---|---|---|---|
+| Correct answers | 13 / 16 (81%) | 14 / 16 (88%) | +1 |
+| Tokens read | 1.53M | 0.94M | **-38%** |
+| Estimated cost | $1.15 | $0.86 | **-26%** |
+| Tool calls | 43 | 21 | **-51%** |
+| Agent time | 220 s | 174 s | -21% |
+
+- **Session start.** A session pays the repo-list call once, not per question. Trials that open a fresh
+  session for every question pay it each time, so they show a smaller gap: -8% tokens on 40 public Python
+  questions and -12% on 19 mes/qms questions.
+- **Context stays smaller.** Search returns the top hit's code in one reply, so there are fewer and smaller
+  tool results. By the 8th question the MCP session started with about 16% less context on average.
+- **Accuracy.** The MCP arm was as accurate or better in every trial, but a one-question difference is
+  within noise.
+- **Caveats.** Eight questions is a short session and one model was used. Cost is Claude Code's
+  API-equivalent estimate. Per-query reports: `evals/results/agent/qms8/report.html` (this trial),
+  `py40/` and `human2/` (fresh session per question).
+
+With an agent writing its own query rewrites, 40 of 40 JS/TS questions were answered correctly in 1 to 2
+tool calls (about $0.04 each); see `evals/results/agent/js40final/report.html`.
+
+### Retrieval quality without an agent
+
+Blind questions (written by a model that saw the code but not the search system, about 25% held out by
+hash), one search per question, no query rewrites:
 
 | Set | Questions | MRR | R@1 | R@5 | R@20 |
 |---|---|---|---|---|---|
 | Python (3 repos) | 90 | 0.62 | 0.49 | 0.82 | 1.00 |
 | JavaScript/TypeScript (4 repos) | 96 | 0.63 | 0.50 | 0.81 | 0.97 |
 
-With an agent using the MCP tools and writing its own rewrites, it answered 40 of 40 JS/TS questions
-correctly in 1 to 2 tool calls (about $0.04 each); see `evals/results/agent/js40final/report.html`.
 Read [docs/HANDOFF.md](docs/HANDOFF.md) for the caveats before quoting any of these.

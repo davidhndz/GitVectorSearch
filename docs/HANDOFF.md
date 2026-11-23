@@ -82,8 +82,19 @@ Agent trials (headless Claude Code using only the MCP tools, each question in a 
 - `js40final`: 40 JS/TS questions, 40 correct, median 1 tool call, about $0.04 each. 21 of 42 first
   attempts had been rejected because `alternatives`/`identifiers` were sent as strings; rewording the tool
   descriptions (per-argument "JSON array of strings" text) took that to 0 of 22 (`js40` vs `js40b`).
-- `py40`, `human1`, `human2`, `qms8`: earlier trials, the last three on the real mes/qms repos
-  (some compare against a grep-and-read agent).
+- Grep-and-read agent vs the MCP tools, same model and prompt (`evals/results/agent/<label>/report.html`):
+  - `qms8` (qms-repo, 8 questions in one continuous session per arm, two orders): correct 13/16 vs 14/16;
+    tokens read -38%, est. cost -26%, tool calls -51%. The headline, since it is how the tool is really used.
+  - `human2` (mes + qms, 19 questions, a fresh session per question): correct 16/19 vs 18/19; tokens -12%,
+    cost about equal, tool calls -31%.
+  - `py40` (3 public Python repos, 40 questions, fresh sessions): correct 38/40 vs 40/40; tokens -8%, est. cost +22%.
+  - Fresh-session trials understate the gap: the MCP agent called `list_repos` at the start of 32 of 40 (py40)
+    and 18 of 19 (human2) sessions even though the repos are in the server instructions, and those runs read
+    about 9k more tokens. A continuous session pays that once.
+  - In `qms8` the saving was front-loaded (grep explored with many calls on the first questions) and
+    the conversation context at question 8 was about 16% smaller with MCP (42k vs 50k, mean of both orders; one
+    order showed no difference). Eight questions cannot show whether the saving compounds in a long session.
+  - `human1` is not used: its grep arm had extra tools attached mid-run, which inflated its token counts.
 
 What the numbers do not prove: the public-repo questions are model-written and the agent trial saturates (an
 agent that retries and reads code gets almost everything), so ranking quality is better judged by the
