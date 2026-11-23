@@ -1,0 +1,372 @@
+# JS/TS adversarial questions for express (NOT human truth). Written blind by a subagent from
+# evals/js/prompt_v1.md. Labels are line ranges (chunker-independent), checked against the source.
+# Holdout = hash of the text, decided before any search was run: never move it, never tune on those misses.
+- id: je001
+  question: Which helper streams a file to the client and reports whether the connection dropped midway,
+    the target was a folder, or it finished cleanly?
+  type: paraphrase
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/response.js
+    symbol: sendfile
+    lines:
+    - 923
+    - 1012
+  note: Private helper that pipes a file stream to the response and normalizes abort/directory/error/end
+    events into one callback; siblings res.sendFile and res.download are the public wrappers, not this.
+- id: je002
+  question: Where is serialized object text produced so that angle brackets and ampersands are replaced
+    with unicode escape sequences?
+  type: paraphrase
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/response.js
+    symbol: stringify
+    lines:
+    - 1014
+    - 1050
+  note: JSON stringify helper with optional escaping of <, > and & to avoid HTML sniffing.
+- id: je003
+  question: Where is a media-type string broken apart into its main value, a preference weight, and any
+    extra key=value pairs?
+  type: paraphrase
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/utils.js
+    symbol: acceptParams
+    lines:
+    - 80
+    - 120
+  note: Parses an accept-style string into value, quality and params; siblings normalizeType/normalizeTypes
+    call it.
+- id: je004
+  question: When looking in a folder for a template, how does it try the exact filename first and then
+    fall back to a same-named subfolder holding a default file?
+  type: paraphrase
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/view.js
+    symbol: View.prototype.resolve
+    lines:
+    - 161
+    - 187
+  note: 'Resolves a file inside one directory: <dir>/<file> else <dir>/<name>/index<ext>; sibling View.prototype.lookup
+    loops over roots.'
+- id: je005
+  question: Which request getter returns the full ordered list of client and proxy addresses from the
+    forwarded chain, farthest first, leaving out the direct connection peer?
+  type: near_duplicate
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/request.js
+    symbol: ips
+    lines:
+    - 345
+    - 366
+  note: 'req.ips (list). Siblings: req.ip (single address) in lib/request.js, req.host, req.hostname.'
+- id: je006
+  question: Which function adds another value to a response header while keeping whatever value is already
+    there, rather than replacing it?
+  type: near_duplicate
+  holdout: true
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/response.js
+    symbol: res.append
+    lines:
+    - 620
+    - 647
+  note: 'res.append merges with previous value. Siblings: res.set/res.header (overwrite), res.links, res.vary
+    in lib/response.js.'
+- id: je007
+  question: Which function sends a file so the browser offers it as a save-to-disk with a suggested name,
+    building on the plain file sender?
+  type: near_duplicate
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/response.js
+    symbol: res.download
+    lines:
+    - 419
+    - 486
+  note: 'res.download sets the attachment disposition and delegates. Siblings: res.sendFile, res.attachment,
+    sendfile helper in lib/response.js.'
+- id: je008
+  question: Which request method checks whether the client's header allows given character encodings such
+    as utf-8, as opposed to compression or language?
+  type: near_duplicate
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/request.js
+    symbol: req.acceptsCharsets
+    lines:
+    - 145
+    - 174
+  note: 'req.acceptsCharsets. Siblings: req.accepts, req.acceptsEncodings, req.acceptsLanguages in lib/request.js.'
+- id: je009
+  question: what happens if the port is already in use when we start the server
+  type: vague
+  holdout: true
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/application.js
+    symbol: app.listen
+    lines:
+    - 577
+    - 606
+  note: Creates an http server, wraps the last callback so it runs once, and also attaches it to the server
+    error event.
+- id: je010
+  question: what do we send back when the client asks for a format we can't produce
+  type: vague
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/response.js
+    symbol: res.format
+    lines:
+    - 516
+    - 599
+  note: 'Content negotiation: picks handler by Accept, falls back to default or passes a 406 error to
+    next.'
+- id: je011
+  question: how do we tell if the request came in over https when we're behind a proxy
+  type: vague
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/request.js
+    symbol: protocol
+    lines:
+    - 283
+    - 315
+  note: req.protocol getter using socket encryption and the trusted forwarded-proto header; sibling req.secure
+    is a one-line shorthand.
+- id: je012
+  question: how does a child app pick up its parent's configuration when it gets plugged in under a path
+  type: vague
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/application.js
+    symbol: onmount
+    lines:
+    - 109
+    - 122
+  note: Listener registered at configuration time that inherits trust proxy and prototypes of request/response/engines/settings
+    from the parent.
+- id: je013
+  question: Where are the ready-made body readers for JSON, raw bytes, plain text and form data, plus
+    the static file server, attached to the main export?
+  type: module
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/express.js
+    symbol: exports.json
+    lines:
+    - 73
+    - 81
+  note: Top-level assignments exposing body-parser middlewares and serve-static on the module export.
+- id: je014
+  question: Where is a route-adding shortcut generated for every supported HTTP verb on the application,
+    with the one-argument form returning a configuration value instead?
+  type: module
+  holdout: true
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/application.js
+    symbol: methods.forEach
+    lines:
+    - 467
+    - 482
+  note: Top-level methods.forEach that defines app.get/post/etc. delegating to a route; sibling app.all
+    handles every verb at once.
+- id: je015
+  question: Where is the list of HTTP verbs built, in lowercase, from the ones the runtime itself knows
+    about?
+  type: module
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/utils.js
+    symbol: exports.methods
+    lines:
+    - 25
+    - 29
+  note: Top-level constant mapping node's METHODS to lowercase.
+- id: je016
+  question: What are the out-of-the-box values a newly created application starts with, like the views
+    folder and caching in production?
+  type: config
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/application.js
+    symbol: app.defaultConfiguration
+    lines:
+    - 85
+    - 141
+  note: Sets default etag, env, query parser, subdomain offset, trust proxy, view, views, jsonp callback
+    name, view cache in production.
+- id: je017
+  question: How do the accepted values for the content fingerprint option map to generator functions,
+    and what is thrown for anything unrecognised?
+  type: config
+  holdout: true
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/utils.js
+    symbol: exports.compileETag
+    lines:
+    - 122
+    - 152
+  note: compileETag; siblings compileQueryParser and compileTrust compile other settings.
+- id: je018
+  question: Which values of the URL query string parsing option choose between the built-in simple parser
+    and the nested-object one?
+  type: config
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/utils.js
+    symbol: compileQueryParser
+    lines:
+    - 154
+    - 184
+  note: compileQueryParser; siblings compileETag, compileTrust.
+- id: je019
+  question: How is the reverse-proxy trust option interpreted when given a boolean, a hop count, or a
+    comma-separated list of addresses?
+  type: config
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/utils.js
+    symbol: exports.compileTrust
+    lines:
+    - 186
+    - 214
+  note: compileTrust turns the setting into a predicate function; siblings compileETag, compileQueryParser.
+- id: je020
+  question: Does it raise an error when the reply code given is not a whole number or falls outside three
+    digits?
+  type: test_bait
+  holdout: true
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/response.js
+    symbol: res.status
+    lines:
+    - 52
+    - 77
+  note: res.status validation with TypeError/RangeError; production code behind the test.
+  bait: test/res.status.js
+- id: je021
+  question: Make sure it throws when a renderer for a file extension is registered without being given
+    a function.
+  type: test_bait
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/application.js
+    symbol: app.engine
+    lines:
+    - 260
+    - 308
+  note: app.engine throws when fn is not a function and normalizes the extension with a leading dot.
+  bait: test/app.engine.js
+- id: je022
+  question: Should it fail when the file location is relative and no base folder is supplied?
+  type: test_bait
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/response.js
+    symbol: res.sendFile
+    lines:
+    - 334
+    - 417
+  note: res.sendFile argument validation and transfer; siblings res.download, sendfile helper.
+  bait: test/res.sendFile.js
+- id: je023
+  question: Does it reject a call that supplies no callable middleware, only a string or nothing at all?
+  type: test_bait
+  holdout: true
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/application.js
+    symbol: app.use
+    lines:
+    - 180
+    - 244
+  note: app.use flattens arguments and throws TypeError when no functions remain; also mounts sub-apps.
+  bait: test/app.use.js
+- id: je024
+  question: Should it error when asked to sign a cookie but no secret key was configured?
+  type: test_bait
+  holdout: false
+  repo: express
+  contributor: claude-js-blind
+  expected:
+  - repo: express
+    path: lib/response.js
+    symbol: res.cookie
+    lines:
+    - 724
+    - 781
+  note: res.cookie throws if signed requested without req.secret; siblings res.clearCookie.
+  bait: test/res.cookie.js
