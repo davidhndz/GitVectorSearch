@@ -262,7 +262,7 @@ def chunk_keys(table) -> list[dict]:
     """repo/path/symbol/kind of every chunk (no code, no vectors): enough to ask what search
     could ever return."""
     return (
-        table.search().select(["repo", "path", "symbol", "kind"])
+        table.search().select(["repo", "path", "symbol", "kind", "start_line", "end_line"])
         .limit(table.count_rows()).to_list()
     )
 

@@ -27,6 +27,7 @@ class Expected:
     path: str | None = None      # repo-relative, forward slashes, case-insensitive
     symbol: str | None = None    # exact, e.g. "OrderService.Create"
     repo: str | None = None      # defaults to the question's repo
+    lines: tuple[int, int] | None = None   # 1-based inclusive answer range; chunker-independent (see _matches)
 
 
 @dataclass
@@ -78,7 +79,8 @@ def load_questions(path: Path | None = None) -> list[Question]:
 
             if not str(raw.get("question") or "").strip():
                 raise EvalFileError(f"{qid}: missing 'question'")
-            expected = [Expected(e.get("path"), e.get("symbol"), e.get("repo"))
+            expected = [Expected(e.get("path"), e.get("symbol"), e.get("repo"),
+                                 tuple(e["lines"]) if e.get("lines") else None)
                         for e in raw.get("expected") or []]
             if not expected or any(not (e.path or e.symbol) for e in expected):
                 raise EvalFileError(f"{qid}: each 'expected' entry needs a path and/or symbol")
@@ -109,6 +111,15 @@ def _matches(r: Result, e: Expected, repo: str | None = None) -> bool:
         return False
     if e.path and _norm(r.path) != _norm(e.path):
         return False
+    if e.lines:
+        # Label is a line range, so it holds whatever way the file is chunked: the chunk counts when
+        # it overlaps at least half of the smaller of (chunk, answer). The symbol is not compared.
+        lo, hi = e.lines
+        c_lo, c_hi = getattr(r, "start_line", None), getattr(r, "end_line", None)
+        if c_lo is None or c_hi is None:
+            return False
+        overlap = min(hi, c_hi) - max(lo, c_lo) + 1
+        return overlap > 0 and overlap * 2 >= min(hi - lo + 1, c_hi - c_lo + 1)
     if e.symbol and r.symbol != e.symbol:
         return False
     return True

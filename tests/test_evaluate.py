@@ -220,3 +220,32 @@ def test_lint_flags_duplicates_leaks_and_unreachable():
     assert "b: duplicate of a" in text
     assert "c: question contains" in text
     assert "d: unreachable" in text
+
+
+# ---- line-range labels (chunker-independent) ----
+
+def span(path, lo, hi, symbol=""):
+    return Result("r", path, symbol, "function", "javascript", lo, hi, 0.5, "code")
+
+
+def test_lines_label_matches_any_overlapping_chunk_shape():
+    e = Expected("a.js", None, None, (10, 29))                 # a 20-line function
+    assert evaluate._matches(span("a.js", 1, 60), e, "r")      # a 60-line window that holds it
+    assert evaluate._matches(span("a.js", 10, 29, "f"), e, "r")   # its own chunk, whatever the symbol
+    assert evaluate._matches(span("A.JS", 5, 40), e, "r")      # path is case-insensitive
+
+
+def test_lines_label_rejects_a_chunk_that_only_touches_the_answer():
+    e = Expected("a.js", None, None, (10, 49))                 # 40 lines
+    assert not evaluate._matches(span("a.js", 40, 99), e, "r")     # 10 shared rows < half of 40
+    assert not evaluate._matches(span("b.js", 10, 49), e, "r")     # other file
+    assert not evaluate._matches(span("a.js", 60, 90), e, "r")     # no overlap
+
+
+def test_lines_label_is_loaded_from_yaml_and_ignores_symbol(tmp_path):
+    f = tmp_path / "q.yaml"
+    f.write_text("- id: a\n  question: hi\n  expected:\n    - {path: a.js, symbol: whatever, lines: [3, 9]}\n",
+                 encoding="utf-8")
+    [one] = load_questions(f)
+    assert one.expected[0].lines == (3, 9)
+    assert evaluate._matches(span("a.js", 1, 12, "other"), one.expected[0], None)
