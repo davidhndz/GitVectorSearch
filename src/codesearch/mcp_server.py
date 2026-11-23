@@ -20,9 +20,10 @@ import re
 import subprocess
 import sys
 import time
-from typing import Any
+from typing import Annotated, Any
 
 from mcp.server import MCPServer
+from pydantic import Field
 
 from codesearch import config, store
 from codesearch.languages import LANGUAGES
@@ -46,13 +47,14 @@ INSTRUCTIONS_BODY = """\
 How to answer a code question:
 1. Call search_code. Pass `repo` when you know it. Write the optional arguments yourself: they are what
    makes search accurate. Code and people use different words, so give 2-4 `alternatives` in the
-   vocabulary code uses, up to 6 guessed `identifiers`, and one short `hypothetical_code` snippet.
+   vocabulary code uses and up to 6 guessed `identifiers` (both are arrays of strings, one item per
+   rewording or name), and one short `hypothetical_code` snippet (a single string).
 2. The first hit comes with its full code. For any other hit you need, call read_code (prefer
    `symbol=<the hit's symbol>`) before explaining it.
 3. Answer from the code you read and cite `repo/path:start-end`. If the results do not answer the
    question, say so and search again with different words instead of guessing.
 
-C# and Python are chunked by function and class; other file types are split into fixed windows.
+C#, Python, JavaScript and TypeScript are chunked by function and class; other file types are split into fixed windows.
 Results can be slightly out of date: the index records the commit it was built from.
 """
 
@@ -217,30 +219,30 @@ def _compact_reply(results) -> str:
 
 @mcp.tool(structured_output=False)
 def search_code(
-    query: str,
-    alternatives: list[str] | None = None,
-    identifiers: list[str] | None = None,
-    hypothetical_code: str = "",
-    repo: str | None = None,
-    language: str | None = None,
-    limit: int | None = None,
-    include_tests: bool = False,
+    query: Annotated[str, Field(description="The user's question in plain words.")],
+    alternatives: Annotated[list[str] | None, Field(description=(
+        "A JSON array of 2-4 strings, each a rewording in the vocabulary the CODE would use (verbs like "
+        'Get/Sync/Validate/Map, domain nouns), not the user\'s wording. One rewording per array item, '
+        'e.g. ["validate order totals before saving", "check line item prices"].'))] = None,
+    identifiers: Annotated[list[str] | None, Field(description=(
+        "A JSON array of up to 6 strings, each one plausible class, method, table or stored-procedure name "
+        '(guesses are fine). One name per array item, e.g. ["GetAccessTokenAsync", "dbo.Update_Status"].'))] = None,
+    hypothetical_code: Annotated[str, Field(description=(
+        "One string: a 3-6 line invented snippet showing what the answer might look like."))] = "",
+    repo: Annotated[str | None, Field(description=(
+        "Restrict to one repo (names are in the instructions). Pass it whenever you know it; "
+        "searching all repos is less accurate."))] = None,
+    language: Annotated[str | None, Field(description="e.g. csharp, python.")] = None,
+    limit: Annotated[int | None, Field(description="Number of hits, default 7.")] = None,
+    include_tests: Annotated[bool, Field(description=(
+        "Test code is ranked lower by default; set true only when the user asks about tests."))] = False,
 ) -> str:
     """Find code that answers a question. Hybrid search: meaning (embeddings) plus keywords, over every
     function, method and class in the indexed repos. Returns hits as `N. repo/path:lines symbol`; the first
     hit includes its full code, the others a short preview (use read_code with symbol= for more).
 
-    Write the optional arguments yourself, they matter:
-    - query: the user's question in plain words.
-    - alternatives: 2-4 rewordings in the vocabulary the CODE would use (verbs like Get/Sync/Validate/Map,
-      domain nouns), not the user's wording.
-    - identifiers: up to 6 plausible class, method, table or stored-procedure names (guesses are fine,
-      e.g. GetAccessTokenAsync, dbo.Update_Status).
-    - hypothetical_code: a 3-6 line invented snippet showing what the answer might look like.
-    - repo: restrict to one repo (names are in the instructions). Pass it whenever you know it; searching all repos is less accurate.
-    - language: e.g. csharp, python.
-    - limit: number of hits, default 7.
-    - include_tests: test code is ranked lower by default; set true only when the user asks about tests.
+    Write the optional arguments yourself, they matter: `alternatives` and `identifiers` are arrays of
+    strings (one item per rewording or name), `hypothetical_code` is a single string.
     """
     limit = max(1, min(int(limit or DEFAULT_LIMIT), MAX_RESULTS))
     ranking = Ranking(test_weight=1.0) if include_tests else Ranking()
