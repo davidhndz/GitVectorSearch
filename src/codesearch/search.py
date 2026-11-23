@@ -45,7 +45,7 @@ class Result:
 class Ranking:
     """How candidate lists are weighted and merged.
 
-    Defaults come from the weight sweep in evals/results/boost_sweep.csv (scripts/boost_eval.py):
+    Defaults come from the weight sweep in evals/results/boost_sweep.csv (scripts/experiments/boost_eval.py):
     keyword lists at half weight and test-folder chunks at half weight both beat 1.0 on the
     tuning and holdout synthetic sets and on the human set. Ranking(keyword_weight=1.0,
     test_weight=1.0) is the earlier, unweighted search that older saved runs measured.

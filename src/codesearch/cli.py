@@ -210,7 +210,7 @@ def eval_diff_cmd(
 @app.command("eval-import")
 def eval_import_cmd(
     csv_file: Path = typer.Argument(..., help="Filled-in question_template.csv."),
-    write: bool = typer.Option(False, "--write", help="Append usable rows to evals/contributed.yaml. Without it, only checks."),
+    write: bool = typer.Option(False, "--write", help="Append usable rows to evals/questions/contributed.yaml. Without it, only checks."),
 ):
     """Check a colleague's question CSV against the index and (with --write) add it to the eval set."""
     try:

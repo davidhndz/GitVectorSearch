@@ -59,8 +59,8 @@ TABLE_NAME = "chunks"
 REGISTRY_PATH = PROJECT_ROOT / os.environ.get("CODESEARCH_REGISTRY", "repos.yaml")
 EMBED_CACHE_PATH = DATA_DIR / "embed_cache.sqlite"   # text-hash -> vector, survives re-chunking
 RUNS_DIR = PROJECT_ROOT / "evals" / "results" / "runs"   # every eval run is saved here
-EVAL_QUESTIONS_PATH = PROJECT_ROOT / "evals" / "questions.yaml"
-EVAL_CONTRIBUTED_PATH = PROJECT_ROOT / "evals" / "contributed.yaml"
+EVAL_QUESTIONS_PATH = PROJECT_ROOT / "evals" / "questions" / "questions.yaml"
+EVAL_CONTRIBUTED_PATH = PROJECT_ROOT / "evals" / "questions" / "contributed.yaml"
 
 # File collection
 MAX_FILE_BYTES = 1_000_000

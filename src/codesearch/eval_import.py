@@ -2,7 +2,7 @@
 
 Colleagues write a question and say where the answer lives in their own words (a file name,
 a class, a method). This module looks those names up in the index and writes exact
-path/symbol answers to evals/contributed.yaml, flagging anything it cannot resolve.
+path/symbol answers to evals/questions/contributed.yaml, flagging anything it cannot resolve.
 """
 import csv
 import hashlib

@@ -1,0 +1,85 @@
+# Python adversarial questions for boltons (NOT human truth). Written blind by a subagent from
+# evals/prompts/python_v1.md; labels checked against the index. Holdout = hash of the text,
+# decided before any search was run: never move it, never tune on those misses.
+- id: ph001
+  question: What stand-in do we use so locking code still works on Python installs compiled with no multithreading
+    support?
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/cacheutils.py
+    symbol: RLock
+  - repo: boltons
+    path: boltons/socketutils.py
+    symbol: RLock
+  note: line 75 in cacheutils.py (class in the except branch of a top-level try) and line 73 in socketutils.py
+    (identical class); both answer equally, either file is acceptable; the no-op lock context manager
+    fallback
+- id: ph002
+  question: How do we mark an open file handle number so that processes spawned later do not inherit it?
+  type: paraphrase
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/fileutils.py
+    symbol: set_cloexec
+  note: line 232; the real implementation in the else branch of the top-level try/except ImportError (the
+    except branch at line 228 is a no-op stub)
+- id: ph003
+  question: On non-Windows systems, how does a file get moved to a new path so it fails if the target
+    already exists, unless clobbering is allowed?
+  type: near_duplicate
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/fileutils.py
+    symbol: atomic_rename
+  note: 'line 315; unix branch of top-level if os.name == ''nt'' / else, hard-links then unlinks when
+    not overwriting. Siblings it is NOT: atomic_rename at line 302 in the same file (Windows branch, uses
+    ReplaceFile via replace), and replace (lines 281 and 311)'
+- id: ph004
+  question: What does the script do when run directly on a list of newline-delimited record files, and
+    how does it report a bad record?
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/jsonutils.py
+    symbol: _main
+  note: line 238; defined inside the top-level if __name__ == '__main__' block; validates JSON Lines files,
+    prints byte position of first bad object, optional verbose progress dots and summary counts
+- id: ph005
+  question: How do we turn a textual IP address into its packed binary form on systems whose socket library
+    lacks that conversion?
+  type: vague
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/urlutils.py
+    symbol: inet_pton
+  note: line 835; fallback defined in the except ImportError branch of a top-level try, calls Windows
+    WSAStringToAddressA through ctypes
+- id: ph006
+  question: What C-compatible structure describes the Windows socket address with separate four-byte and
+    sixteen-byte address slots?
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/urlutils.py
+    symbol: _sockaddr
+  note: line 825; ctypes.Structure subclass (6 lines, one chunk) in the except ImportError branch of the
+    top-level try

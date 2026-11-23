@@ -1,0 +1,365 @@
+# Python adversarial questions for fastapi-template (NOT human truth). Written blind by a subagent from
+# evals/prompts/python_v1.md; labels checked against the index. Holdout = hash of the text,
+# decided before any search was run: never move it, never tune on those misses.
+- id: pf001
+  question: How does the credential check avoid revealing whether an account exists through response speed
+    when the address is unknown?
+  type: paraphrase
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/crud.py
+    symbol: authenticate
+  note: Runs a dummy hash comparison when no account is found, then verifies and optionally upgrades the
+    stored hash.
+- id: pf002
+  question: Where is the signed, time-limited value built that lets someone prove they own an email address
+    for a number of hours?
+  type: paraphrase
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/utils.py
+    symbol: generate_password_reset_token
+  note: Encodes a JWT with exp/nbf/sub=email using the reset expiry hours from settings.
+- id: pf003
+  question: Which helper checks a typed secret against its stored digest and also hands back a fresher
+    digest when the old scheme is outdated?
+  type: paraphrase
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/security.py
+    symbol: verify_password
+  note: Wraps verify_and_update returning (verified, updated_hash).
+- id: pf004
+  question: How can an administrator preview the rendered body of the message sent to someone who forgot
+    their credentials, without actually mailing it?
+  type: paraphrase
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/login.py
+    symbol: recover_password_html_content
+  note: 'Superuser-only route returning HTML response of the reset email; 404 if account missing. Siblings:
+    recover_password (sends mail), reset_password.'
+- id: pf005
+  question: Where do we write a fresh JSON web credential with an expiry time for a given account identifier?
+  type: paraphrase
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/security.py
+    symbol: create_access_token
+  note: Encodes exp and sub with SECRET_KEY and HS256.
+- id: pf006
+  question: Where is the check that rejects a request when the bearer credential is malformed or expired,
+    or when the account it names is switched off or missing?
+  type: paraphrase
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/deps.py
+    symbol: get_current_user
+  note: 'Decodes JWT, builds TokenPayload, loads user, raises 403/404/400. Sibling: get_current_active_superuser.'
+- id: pf007
+  question: Which endpoint lets an administrator remove another account after first wiping everything
+    that account owns?
+  type: near_duplicate
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: delete_user
+  note: Deletes the user's Items then the user, by id. NOT delete_user_me (users.py), NOT delete_item
+    (app/api/routes/items.py).
+- id: pf008
+  question: Which listing endpoint shows an ordinary person only the entries they own, while an administrator
+    sees all of them?
+  type: near_duplicate
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/items.py
+    symbol: read_items
+  note: Branches on is_superuser to filter by owner. NOT read_item (single), NOT read_users (users.py).
+- id: pf009
+  question: Which function saves a new account straight to the database after hashing the supplied password,
+    with no web request handling around it?
+  type: near_duplicate
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/crud.py
+    symbol: create_user
+  note: CRUD helper. NOT create_user in app/api/routes/users.py, NOT create_user in app/api/routes/private.py,
+    NOT register_user.
+- id: pf010
+  question: Which helper stores a new entry for an explicitly passed owner identifier, outside any web
+    handler?
+  type: near_duplicate
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/crud.py
+    symbol: create_item
+  note: CRUD helper taking owner_id. NOT create_item route in app/api/routes/items.py (uses current user),
+    NOT crud.create_user.
+- id: pf011
+  question: Which endpoint lets a signed-in person change only their own name or email, and answers with
+    a conflict if that address belongs to someone else?
+  type: near_duplicate
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: update_user_me
+  note: Self-update. NOT update_user (admin by id, same file), NOT update_password_me, NOT crud.update_user.
+- id: pf012
+  question: Which payload model for self-service sign-up carries only an address, a secret and an optional
+    full name, with no privilege flags?
+  type: near_duplicate
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/models.py
+    symbol: UserRegister
+  note: NOT UserCreate (has flags via base), NOT UserUpdateMe, NOT UserUpdate (all in app/models.py).
+- id: pf013
+  question: Which request model lets an admin change any account attribute, including activity and privilege
+    flags, with every field optional?
+  type: near_duplicate
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/models.py
+    symbol: UserUpdate
+  note: NOT UserUpdateMe (only name/email), NOT UserCreate, NOT ItemUpdate.
+- id: pf014
+  question: Which endpoint actually sends the mail containing the reset link, yet gives the same reply
+    whether or not the address is known?
+  type: near_duplicate
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/login.py
+    symbol: recover_password
+  note: NOT recover_password_html_content (preview, 404), NOT reset_password (consumes token) in same
+    file.
+- id: pf015
+  question: where do we send the welcome mail when a new account is made
+  type: vague
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: create_user
+  note: Admin create route sends new-account email if emails enabled. NOT register_user (no mail), NOT
+    private create_user.
+- id: pf016
+  question: how do we check the emailed link is still good
+  type: vague
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/utils.py
+    symbol: verify_password_reset_token
+  note: Decodes JWT, returns subject or None on invalid/expired.
+- id: pf017
+  question: is there a ping endpoint for the load balancer
+  type: vague
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/utils.py
+    symbol: health_check
+  note: Async route returning True.
+- id: pf018
+  question: how do we make sure there's an admin account when the system first starts
+  type: vague
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/db.py
+    symbol: init_db
+  note: Creates first superuser from settings if not present. NOT initial_data.init / main.
+- id: pf019
+  question: who is allowed to look at someone else's profile
+  type: vague
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: read_user_by_id
+  note: 'Returns own record, otherwise requires superuser; 404 for missing. Sibling: read_user_me.'
+- id: pf020
+  question: Where is the web application object created with cross-origin rules, a custom operation naming
+    scheme and an optional error-reporting hook?
+  type: module
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/main.py
+    symbol: main
+  note: 'Module-level code in app/main.py: sentry init, FastAPI(), CORS middleware, include_router.'
+- id: pf021
+  question: Where is the connection pool to the database created, so that stale connections are tested
+    before reuse?
+  type: module
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/db.py
+    symbol: db
+  note: Module-level engine = create_engine(..., pool_pre_ping=True).
+- id: pf022
+  question: Where are the groups of endpoints combined into one router, with one group only added in a
+    development environment?
+  type: module
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/main.py
+    symbol: main
+  note: Module-level api_router include_router calls plus conditional private router.
+- id: pf023
+  question: Where are plain postgres-style connection strings rewritten so the newer driver gets used?
+  type: config
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/config.py
+    symbol: Settings._use_psycopg_driver
+  note: field_validator on DATABASE_URL replacing postgres:// / postgresql:// scheme.
+- id: pf024
+  question: What stops the app starting in production with a placeholder secret still in place, while
+    only warning during development?
+  type: config
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/config.py
+    symbol: Settings._check_default_secret
+  note: 'Raises ValueError for ''changethis'' unless FASTAPI_ENV is development, where it warns. Related:
+    _enforce_non_default_secrets.'
+- id: pf025
+  question: What condition must hold for outgoing mail to be considered configured?
+  type: config
+  holdout: true
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/config.py
+    symbol: Settings.emails_enabled
+  note: 'Computed property: SMTP host and sender address both set.'
+- id: pf026
+  question: If no sender display name is configured, what gets used instead?
+  type: config
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/core/config.py
+    symbol: Settings._set_default_emails_from
+  note: Model validator defaulting EMAILS_FROM_NAME to PROJECT_NAME.
+- id: pf027
+  question: What happens when a signed-in person tries to set their secret to the very same one they already
+    have?
+  type: test_bait
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: update_password_me
+  note: Returns 400 'New password cannot be the same as the current one'.
+  bait: tests/api/routes/test_users.py::test_update_password_me_same_password_error
+- id: pf028
+  question: What happens when an administrator tries to remove their own account through the self-service
+    endpoint?
+  type: test_bait
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/users.py
+    symbol: delete_user_me
+  note: Superusers get 403 from delete_user_me. Sibling delete_user.
+  bait: tests/api/routes/test_users.py::test_delete_user_me_as_superuser
+- id: pf029
+  question: What does the system reply when someone asks for a reset mail for an address that isn't registered?
+  type: test_bait
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/login.py
+    symbol: recover_password
+  note: Same generic message regardless of account existence; no mail sent.
+  bait: tests/api/routes/test_login.py::test_recovery_password_user_not_exits
+- id: pf030
+  question: Does fetching a single entry belonging to someone else get refused when the caller is not
+    an admin?
+  type: test_bait
+  holdout: false
+  repo: fastapi-template
+  contributor: claude-python-blind
+  expected:
+  - repo: fastapi-template
+    path: app/api/routes/items.py
+    symbol: read_item
+  note: 404 if missing, 403 if not owner and not superuser. Siblings update_item, delete_item.
+  bait: tests/api/routes/test_items.py::test_read_item_not_enough_permissions

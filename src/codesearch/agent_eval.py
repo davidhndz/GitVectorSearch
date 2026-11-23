@@ -1,8 +1,8 @@
 """Head-to-head agent trial: built-in grep/read tools versus the code-search MCP tools, both driven
 through headless Claude Code (`claude -p --output-format stream-json`). This module holds the pure
-logic (prompt, citation scoring, telemetry from the event stream); scripts/agent_trial.py runs it.
+logic (prompt, citation scoring, telemetry from the event stream); scripts/agent/agent_trial.py runs it.
 
-Prompt and scoring rules are frozen in evals/agent/prompt_v1.md.
+Prompt and scoring rules are frozen in evals/prompts/agent_v1.md.
 """
 import json
 import re

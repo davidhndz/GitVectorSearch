@@ -1,0 +1,367 @@
+# JS/TS adversarial questions for angular-realworld (NOT human truth). Written blind by a subagent from
+# evals/prompts/js_v1.md. Labels are line ranges (chunker-independent), checked against the source.
+# Holdout = hash of the text, decided before any search was run: never move it, never tune on those misses.
+- id: ja001
+  question: How does the app wait a bit longer each time before asking the server again for the signed-in
+    user's details, and what is the longest pause?
+  type: paraphrase
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/core/auth/services/user.service.ts
+    symbol: UserService.scheduleRetry
+    lines:
+    - 126
+    - 146
+  note: Schedules a timer with doubling delay 2s,4s,8s capped at 16s to reload the current user when the
+    server is unavailable
+- id: ja002
+  question: Where is the article text converted from its lightweight formatting syntax into sanitized
+    HTML, with the converter library loaded only on demand?
+  type: paraphrase
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/shared/pipes/markdown.pipe.ts
+    symbol: MarkdownPipe
+    lines:
+    - 4
+    - 14
+  note: Pipe that lazily imports marked, parses content and sanitizes the HTML
+- id: ja003
+  question: When a writer types a topic label into the box, how does the form avoid adding blank entries
+    or labels that are already there?
+  type: paraphrase
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/article/pages/editor/editor.component.ts
+    symbol: EditorComponent.addTag
+    lines:
+    - 58
+    - 67
+  note: Adds the typed tag to the list only if non-blank and not already present, then clears the input
+- id: ja004
+  question: How are failed server responses reshaped so the screens always get a list of problems plus
+    the status number, even if the connection dropped?
+  type: paraphrase
+  holdout: true
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/core/interceptors/error.interceptor.ts
+    symbol: errorInterceptor
+    lines:
+    - 7
+    - 54
+  note: 'Global HTTP error handler: purges auth on 401 except /user, normalizes error body to {errors,
+    status} with network fallback message'
+- id: ja005
+  question: Where is an obviously malformed email address rejected before anything is sent to the server
+    on the sign-in and sign-up form?
+  type: paraphrase
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/core/auth/auth.component.ts
+    symbol: AuthComponent.submitForm
+    lines:
+    - 60
+    - 90
+  note: Checks email format locally, sets an 'is invalid' error and returns, otherwise calls login or
+    register
+- id: ja006
+  question: When a visitor who isn't signed in clicks the like button on an article, where are they sent
+    instead?
+  type: near_duplicate
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/article/components/favorite-button.component.ts
+    symbol: FavoriteButtonComponent.toggleFavorite
+    lines:
+    - 50
+    - 78
+  note: Unauthenticated users are redirected to the registration page. NOT FollowButtonComponent.toggleFollowing
+    (src/app/features/profile/components/follow-button.component.ts, redirects to login), nor ArticlePreviewComponent.toggleFavorite
+- id: ja007
+  question: Which tab component builds the list filter for the posts a profile owner has liked rather
+    than the ones they wrote?
+  type: near_duplicate
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/profile/components/profile-favorites.component.ts
+    symbol: ProfileFavoritesComponent.ngOnInit
+    lines:
+    - 27
+    - 42
+  note: Loads profile from the parent route and sets filter favorited=username. NOT ProfileArticlesComponent.ngOnInit
+    (src/app/features/profile/components/profile-articles.component.ts, filter author)
+- id: ja008
+  question: Which call removes a single remark from an article on the server, given the remark's identifier
+    and the article's identifier?
+  type: near_duplicate
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/article/services/comments.service.ts
+    symbol: CommentsService.delete
+    lines:
+    - 23
+    - 25
+  note: HTTP delete of /articles/slug/comments/id. NOT ArticlesService.delete (src/app/features/article/services/articles.service.ts),
+    ArticleComponent.deleteComment
+- id: ja009
+  question: Which call makes the current user stop following another author on the backend?
+  type: near_duplicate
+  holdout: true
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/profile/services/profile.service.ts
+    symbol: ProfileService.unfollow
+    lines:
+    - 31
+    - 35
+  note: HTTP delete on the follow endpoint returning the profile. NOT ProfileService.follow, FollowButtonComponent.toggleFollowing
+- id: ja010
+  question: On the single article page, how is the displayed like count adjusted locally after the like
+    state flips, leaving things alone if no article is loaded?
+  type: near_duplicate
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/article/pages/article/article.component.ts
+    symbol: ArticleComponent.onToggleFavorite
+    lines:
+    - 86
+    - 95
+  note: Updates article signal favorited and favoritesCount. NOT ArticlePreviewComponent.toggleFavorite
+    (src/app/features/article/components/article-preview.component.ts, list card), ArticleComponent.toggleFollowing
+- id: ja011
+  question: where do we stick the user's credentials on outgoing calls
+  type: vague
+  holdout: true
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/core/interceptors/token.interceptor.ts
+    symbol: tokenInterceptor
+    lines:
+    - 5
+    - 14
+  note: Interceptor adding Authorization header with stored JWT when present
+- id: ja012
+  question: what happens when the app starts and there's nothing saved from a previous visit
+  type: vague
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/app.config.ts
+    symbol: initAuth
+    lines:
+    - 47
+    - 67
+  note: 'Startup initializer: no stored token means clear auth state and finish; otherwise validate the
+    user'
+- id: ja013
+  question: where do we point requests at the backend server
+  type: vague
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/core/interceptors/api.interceptor.ts
+    symbol: apiInterceptor
+    lines:
+    - 3
+    - 6
+  note: Interceptor prefixing every request URL with the hard-coded API base address
+- id: ja014
+  question: how do we know if the person looking at a remark is the one who wrote it
+  type: vague
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/article/components/article-comment.component.ts
+    symbol: ArticleCommentComponent
+    lines:
+    - 10
+    - 50
+  note: canModify$ compares current user's username with comment author's
+- id: ja015
+  question: Which pages are loaded on demand, and which of them send a visitor to sign in when they aren't
+    authenticated?
+  type: module
+  holdout: true
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/app.routes.ts
+    symbol: routes
+    lines:
+    - 14
+    - 61
+  note: Top-level route table with lazy loadComponent and requireAuth/guest guards
+- id: ja016
+  question: How are the subpages under a user's page arranged, with one tab shown by default and another
+    for liked posts?
+  type: module
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/profile/profile.routes.ts
+    symbol: routes
+    lines:
+    - 4
+    - 24
+  note: 'Nested route table: :username with default child (articles) and ''favorites'' child'
+- id: ja017
+  question: Where are the global HTTP middlewares and the startup hook registered, and in what order do
+    the middlewares run?
+  type: module
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/app.config.ts
+    symbol: appConfig
+    lines:
+    - 69
+    - 79
+  note: 'ApplicationConfig providers: zoneless, router, http interceptors order, app initializer'
+- id: ja018
+  question: How long does the browser-driven end-to-end test setup wait for the dev server to come up,
+    and when does it reuse one already running?
+  type: config
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: playwright.config.ts
+    symbol: defineConfig
+    lines:
+    - 8
+    - 23
+  note: webServer timeout 120s, reuseExistingServer unless CI, base URL localhost:4200
+- id: ja019
+  question: Which files does the unit test runner pick up, and what simulated browser environment and
+    shortcut for importing from the source folder does it use?
+  type: config
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: vitest.config.ts
+    symbol: defineConfig
+    lines:
+    - 5
+    - 26
+  note: 'Vitest config: jsdom, include src/**/*.spec.ts, setup file, ''@'' alias, coverage'
+- id: ja020
+  question: What picture is shown for a user who hasn't uploaded an avatar?
+  type: config
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/shared/pipes/default-image.pipe.ts
+    symbol: DefaultImagePipe
+    lines:
+    - 3
+    - 8
+  note: Pipe returning the image or the default avatar svg path
+- id: ja021
+  question: Should it clear the session when the lookup of the current user fails with a client-side error
+    status, but not for a server outage?
+  type: test_bait
+  holdout: true
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/core/auth/services/user.service.ts
+    symbol: UserService.handleAuthError
+    lines:
+    - 100
+    - 115
+  note: 4XX purges auth, otherwise sets unavailable state
+  bait: src/app/core/auth/services/user.service.spec.ts
+- id: ja022
+  question: Should it remove the saved credential and reset the signed-in user to nothing when the session
+    ends?
+  type: test_bait
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/core/auth/services/user.service.ts
+    symbol: UserService.purgeAuth
+    lines:
+    - 174
+    - 180
+  note: Cancels retry, destroys token, nulls current user, sets unauthenticated
+  bait: src/app/core/auth/services/user.service.spec.ts
+- id: ja023
+  question: Should it hit the other endpoint for the following-only list instead of the global one?
+  type: test_bait
+  holdout: false
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/article/services/articles.service.ts
+    symbol: ArticlesService.query
+    lines:
+    - 12
+    - 25
+  note: Converts filters to query params and appends /feed when type is feed
+  bait: src/app/features/article/services/articles.service.spec.ts
+- id: ja024
+  question: Make sure the page size and starting position are worked out from the page the reader is on.
+  type: test_bait
+  holdout: true
+  repo: angular-realworld
+  contributor: claude-js-blind
+  expected:
+  - repo: angular-realworld
+    path: src/app/features/article/components/article-list.component.ts
+    symbol: ArticleListComponent.runQuery
+    lines:
+    - 111
+    - 133
+  note: Sets limit and offset filters from page number, fetches, and computes page-number list
+  bait: src/app/features/article/services/articles.service.spec.ts

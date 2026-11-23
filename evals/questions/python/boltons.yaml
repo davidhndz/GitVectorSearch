@@ -1,0 +1,383 @@
+# Python adversarial questions for boltons (NOT human truth). Written blind by a subagent from
+# evals/prompts/python_v1.md; labels checked against the index. Holdout = hash of the text,
+# decided before any search was run: never move it, never tune on those misses.
+- id: pb001
+  question: Which function drops unwanted items from a sequence while calling my costly checker once per
+    group of items instead of once per item?
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: chunked_filter
+  note: Filters in fixed-size groups, calling the predicate once per group; not chunked/chunked_iter/chunk_ranges
+- id: pb002
+  question: Join a handful of words into a natural-reading phrase with commas and a linking word before
+    the last one, with an option to drop the comma before it.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: human_readable_list
+  note: Joins items into a readable list phrase with optional serial comma
+- id: pb003
+  question: Replace the leading home-directory portion of a path with a short placeholder like a tilde.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/pathutils.py
+    symbol: shrinkuser
+  note: Inverse of expanding the home shortcut; not expandpath
+- id: pb004
+  question: Convert a casual written description of a time span, with weeks, days, hours, minutes and
+    seconds spelled out or abbreviated, into a duration value.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/timeutils.py
+    symbol: parse_timedelta
+  note: Parses text like a short duration description into a timedelta
+- id: pb005
+  question: Sort a collection normally, except that a few chosen values must always come first and a few
+    others must always come last.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: soft_sorted
+  note: Pins first/last elements, sorts the rest
+- id: pb006
+  question: Walk through the lines of a file starting from the end, reading it backwards in blocks so
+    the whole file is never loaded.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/jsonutils.py
+    symbol: reverse_iter_lines
+  note: Block-wise backwards line iterator over a file object
+- id: pb007
+  question: Restrict a number so it can never fall below the lowest allowed value or exceed the highest
+    allowed one, complaining if those limits are swapped.
+  type: paraphrase
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/mathutils.py
+    symbol: clamp
+  note: Bounds a value between lower and upper; raises when upper < lower; not ceil/floor
+- id: pb008
+  question: Which helper lazily produces fixed-length slices of a sequence one at a time, rather than
+    building the full list up front, padding the final short slice only if asked?
+  type: near_duplicate
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: chunked_iter
+  note: 'Generator version; siblings: chunked (returns list, has count) and chunked_filter and chunk_ranges
+    in boltons/iterutils.py'
+- id: pb009
+  question: Take a sequence and remove a given value from only its tail end, giving back a finished list
+    rather than a lazy generator.
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: rstrip
+  note: 'Siblings: rstrip_iter (generator), lstrip, strip in boltons/iterutils.py'
+- id: pb010
+  question: Size-limited dictionary where looking up a key counts as using it, so the entry that has gone
+    longest without being read is the one discarded when it is full.
+  type: near_duplicate
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/cacheutils.py
+    symbol: LRU
+  note: Read access refreshes recency; sibling LRI (and LRI.__getitem__) evicts by insertion order only
+- id: pb011
+  question: Which method of the insertion-ordered multi-value dictionary merges in another mapping by
+    replacing every existing value of a shared key instead of appending to them?
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/dictutils.py
+    symbol: OrderedMultiDict.update
+  - repo: boltons
+    path: boltons/urlutils.py
+    symbol: OrderedMultiDict.update
+  note: 'Overwriting merge; siblings: OrderedMultiDict.update_extend (appends), add, addlist. urlutils
+    holds an identical copy of the class'
+- id: pb012
+  question: How do I remove a key from the insertion-ordered multi-value dictionary and get back the complete
+    list of values that were stored under it?
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/dictutils.py
+    symbol: OrderedMultiDict.popall
+  - repo: boltons
+    path: boltons/urlutils.py
+    symbol: OrderedMultiDict.popall
+  note: 'Siblings: OrderedMultiDict.pop (returns only the most recent value) and poplast. urlutils holds
+    an identical copy of the class'
+- id: pb013
+  question: Which task-ordering container keeps all pending entries fully ordered by inserting each new
+    one into its correct position in a list?
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/queueutils.py
+    symbol: SortedPriorityQueue
+  note: 'Bisect-insort backed queue; siblings: HeapPriorityQueue (heap backed), BasePriorityQueue in boltons/queueutils.py'
+- id: pb014
+  question: Read an exact number of bytes from a buffered connection, using leftover buffered data first,
+    and fail if the other side hangs up or time runs out before that many arrive.
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/socketutils.py
+    symbol: BufferedSocket.recv_size
+  note: 'Exact-size read; siblings: BufferedSocket.recv (up to size, single read), recv_until (delimiter),
+    recv_close (until closed), peek'
+- id: pb015
+  question: Which function reports the gap between two datetimes as a numeric amount paired with a unit
+    name, so callers can phrase it their own way, instead of a finished English sentence?
+  type: near_duplicate
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/timeutils.py
+    symbol: decimal_relative_time
+  note: Returns (number, unit) tuple; sibling relative_time returns the formatted ago/from now string
+- id: pb016
+  question: Turn text listing numbers and spans, like what you type in a print dialog, into a tuple of
+    start and end pairs, one for each consecutive run.
+  type: near_duplicate
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: int_ranges_from_int_list
+  note: 'Returns tuple of (start, end) tuples; siblings: parse_int_list (flat sorted list), format_int_list,
+    complement_int_list in boltons/strutils.py'
+- id: pb017
+  question: make sure all the parent folders exist and don't blow up if they're already there
+  type: vague
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/fileutils.py
+    symbol: mkdir_p
+  note: Creates directory tree ignoring EEXIST
+- id: pb018
+  question: get rid of repeats but keep the first of each in original order
+  type: vague
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: unique
+  - repo: boltons
+    path: boltons/iterutils.py
+    symbol: unique_iter
+  note: Order-preserving dedupe; unique returns list, unique_iter is the generator that does the work
+- id: pb019
+  question: can i look at the next few bytes on a connection without actually consuming them
+  type: vague
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/socketutils.py
+    symbol: BufferedSocket.peek
+  note: Peeks at bytes retained in recv buffer; not BufferedSocket.recv/recv_size; unrelated BasePriorityQueue.peek
+    is a queue
+- id: pb020
+  question: cut long text down to a limit without breaking a word in half and stick a trailer on the end
+  type: vague
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: ellipsize
+  note: Truncates at last space before the limit and appends an ellipsis
+- id: pb021
+  question: turn a raw file size count into a short label with a K, M or G suffix
+  type: vague
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: bytes2human
+  note: Formats a byte count with a binary unit suffix
+- id: pb022
+  question: Where is the lookup of well-known network protocols to the port number each one uses by default?
+  type: module
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/urlutils.py
+    symbol: urlutils
+  note: Module-level scheme-to-default-port dictionary and the no-authority scheme set
+- id: pb023
+  question: Where is the table of English nouns with unusual plural forms, such as ones that become completely
+    different words?
+  type: module
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: strutils
+  note: Module-level irregular singular-to-plural map plus its reverse index
+- id: pb024
+  question: When a buffered network wrapper is created without any limits given, how long does it wait
+    on operations and how much data will it hold before complaining?
+  type: config
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/socketutils.py
+    symbol: socketutils
+  - repo: boltons
+    path: boltons/socketutils.py
+    symbol: BufferedSocket.__init__
+  note: 'Defaults: 10 second timeout (module constant, applied in constructor) and 32 KB max size'
+- id: pb025
+  question: How many bytes can the in-memory file-like buffer hold by default before its contents get
+    moved onto a temporary file on disk?
+  type: config
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/ioutils.py
+    symbol: SpooledIOBase.__init__
+  note: Default max_size of 5,000,000 bytes in the spooled IO base constructor
+- id: pb026
+  question: Make sure that when I duplicate a capacity-limited cache, the new one keeps the miss callback
+    and still evicts the oldest entry first.
+  type: test_bait
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/cacheutils.py
+    symbol: LRI.copy
+  note: Builds a same-class cache with same max_size, entries in order and on_miss; inherited by LRU
+  bait: tests/test_cacheutils.py::test_cache_copy
+- id: pb027
+  question: If I only keep one older copy of a file when shifting generations, does the backup I just
+    made survive?
+  type: test_bait
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/fileutils.py
+    symbol: rotate_file
+  note: Renumbers existing generations and drops beyond keep; keep=1 keeps the newest backup
+  bait: tests/test_fileutils.py::test_rotate_file_keep_one
+- id: pb028
+  question: Make sure that a word already ending in a double s is left alone, not trimmed, when I ask
+    for its one-thing form.
+  type: test_bait
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/strutils.py
+    symbol: singularize
+  note: Has an explicit guard for words ending in ss; sibling pluralize does the opposite direction
+  bait: tests/test_strutils.py::test_singularize_double_s
+- id: pb029
+  question: Make sure that adding a one-pass generator of values under a key leaves the ordered multi-value
+    mapping consistent.
+  type: test_bait
+  holdout: false
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/dictutils.py
+    symbol: OrderedMultiDict.addlist
+  - repo: boltons
+    path: boltons/urlutils.py
+    symbol: OrderedMultiDict.addlist
+  note: Materializes the iterable before traversing it twice; sibling add handles a single value. urlutils
+    holds an identical copy of the class
+  bait: tests/test_dictutils.py::test_addlist_iterator
+- id: pb030
+  question: Does stepping through calendar dates with a step that never moves forward raise an error instead
+    of hanging forever?
+  type: test_bait
+  holdout: true
+  repo: boltons
+  contributor: claude-python-blind
+  expected:
+  - repo: boltons
+    path: boltons/timeutils.py
+    symbol: daterange
+  note: Generator with guards that raise ValueError for non-advancing steps
+  bait: tests/test_timeutils.py::test_daterange_step_does_not_advance

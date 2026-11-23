@@ -129,7 +129,7 @@ def test_a_mid_run_tool_change_is_counted():
 
 def test_session_events_are_split_per_prompt():
     import importlib.util
-    spec = importlib.util.spec_from_file_location("agent_trial", "scripts/agent_trial.py")
+    spec = importlib.util.spec_from_file_location("agent_trial", "scripts/agent/agent_trial.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mark = lambda i: {"type": "harness", "subtype": "user_sent", "index": i}

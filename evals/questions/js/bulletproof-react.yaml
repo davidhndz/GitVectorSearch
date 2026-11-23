@@ -1,0 +1,368 @@
+# JS/TS adversarial questions for bulletproof-react (NOT human truth). Written blind by a subagent from
+# evals/prompts/js_v1.md. Labels are line ranges (chunker-independent), checked against the source.
+# Holdout = hash of the text, decided before any search was run: never move it, never tune on those misses.
+- id: jb001
+  question: Which function decides whether a regular member may remove a given reply, depending on who
+    wrote it?
+  type: paraphrase
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/lib/authorization.tsx
+    symbol: POLICIES
+    lines:
+    - 14
+    - 26
+  note: 'Rule table: admins may remove any reply, ordinary users only their own.'
+- id: jb002
+  question: How does the app turn text written in markdown into sanitized HTML before showing it on screen?
+  type: paraphrase
+  holdout: true
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/components/ui/md-preview/md-preview.tsx
+    symbol: MDPreview
+    lines:
+    - 10
+    - 19
+  note: Component that parses markdown and sanitizes the result before injecting it.
+- id: jb003
+  question: Which reusable grid component shows an empty-box placeholder when there is no data and otherwise
+    renders rows plus page links below?
+  type: paraphrase
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/components/ui/table/table.tsx
+    symbol: Table
+    lines:
+    - 138
+    - 177
+  note: Generic Table component with empty state and optional pagination; not the low-level TableElement/TableRow
+    pieces.
+- id: jb004
+  question: How does the fake backend check an email and password and hand back the person plus an encoded
+    session token?
+  type: paraphrase
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/testing/mocks/utils.ts
+    symbol: authenticate
+    lines:
+    - 53
+    - 76
+  note: Looks up user, compares hashed password, returns sanitized user and base64 token or throws.
+- id: jb005
+  question: Which mutation hook, once an existing discussion has been modified, forces a fresh load of
+    just that one discussion instead of marking the whole list outdated?
+  type: near_duplicate
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/features/discussions/api/update-discussion.ts
+    symbol: useUpdateDiscussion
+    lines:
+    - 31
+    - 48
+  note: 'Siblings not chosen: useCreateDiscussion (src/features/discussions/api/create-discussion.ts)
+    and useDeleteDiscussion (delete-discussion.ts) invalidate the list; useUpdateProfile.'
+- id: jb006
+  question: Which mutation hook, after a reply is removed, reloads the paged list of replies belonging
+    to the conversation it was in?
+  type: near_duplicate
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/features/comments/api/delete-comment.ts
+    symbol: useDeleteComment
+    lines:
+    - 17
+    - 35
+  note: 'Siblings: useCreateComment (src/features/comments/api/create-comment.ts, same invalidation but
+    after adding), useDeleteDiscussion (src/features/discussions/api/delete-discussion.ts), useDeleteUser
+    (src/features/users/api/delete-user.ts).'
+- id: jb007
+  question: Which fake server route lets a signed-in team member fetch one specific discussion and answers
+    not-found when it is missing or belongs to another team?
+  type: near_duplicate
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/testing/mocks/handlers/discussions.ts
+    symbol: http.get
+    lines:
+    - 81
+    - 131
+  note: 'Single-discussion GET handler. Siblings in same array: list GET (lines 19-79), POST create, PATCH
+    update, DELETE; also comments GET handler in handlers/comments.ts.'
+- id: jb008
+  question: Which delete control renders nothing at all when the row it is attached to is the person who
+    is currently signed in?
+  type: near_duplicate
+  holdout: true
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/features/users/components/delete-user.tsx
+    symbol: DeleteUser
+    lines:
+    - 12
+    - 46
+  note: 'Hides itself for own account. Siblings: DeleteComment (src/features/comments/components/delete-comment.tsx),
+    DeleteDiscussion (src/features/discussions/components/delete-discussion.tsx).'
+- id: jb009
+  question: where do we make every outgoing server call send the login cookie and ask for JSON
+  type: vague
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/lib/api-client.ts
+    symbol: authRequestInterceptor
+    lines:
+    - 7
+    - 14
+  note: Request interceptor sets Accept header and withCredentials; not the response interceptor.
+- id: jb010
+  question: what happens in the browser when the server tells us the session has expired
+  type: vague
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/lib/api-client.ts
+    symbol: api.interceptors.response.use
+    lines:
+    - 21
+    - 41
+  note: Response interceptor shows an error toast and redirects to the login page on a 401.
+- id: jb011
+  question: how does the thin loading bar at the top of the page know how far along it is
+  type: vague
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/components/layouts/dashboard-layout.tsx
+    symbol: Progress
+    lines:
+    - 39
+    - 77
+  note: Progress component driven by router navigation state with an interval that advances by ten percent.
+- id: jb012
+  question: how do the page number links under a list decide when to show the previous and next ones and
+    the dots
+  type: vague
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/components/ui/table/pagination.tsx
+    symbol: TablePagination
+    lines:
+    - 136
+    - 188
+  note: TablePagination builds the link row based on current page and total pages.
+- id: jb013
+  question: Where are all the URL routes of the application listed in one place, along with helpers that
+    build links to them?
+  type: module
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/config/paths.ts
+    symbol: paths
+    lines:
+    - 1
+    - 46
+  note: Exported constant object of route paths and getHref builders.
+- id: jb014
+  question: Where do the fake endpoints for each resource get merged into a single list together with
+    a simple liveness probe?
+  type: module
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/testing/mocks/handlers/index.ts
+    symbol: handlers
+    lines:
+    - 13
+    - 23
+  note: Spreads auth, comments, discussions, teams and users handlers and adds a healthcheck route.
+- id: jb015
+  question: Where is the layout of the in-memory fake database tables for people, teams, discussions and
+    replies declared?
+  type: module
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/testing/mocks/db.ts
+    symbol: models
+    lines:
+    - 4
+    - 37
+  note: 'Top-level models object for the msw data factory: user, team, discussion, comment.'
+- id: jb016
+  question: Which script boots a standalone express server that lets the browser app call the fake backend
+    with cross-origin cookies?
+  type: module
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: mock-server.ts
+    symbol: express app
+    lines:
+    - 10
+    - 30
+  note: 'Top-level script: cors with credentials, json parser, logger, msw middleware, db init, listen.'
+- id: jb017
+  question: How long is downloaded data treated as fresh by default, and does a failed data fetch get
+    retried or refetch when the window regains focus?
+  type: config
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/lib/react-query.ts
+    symbol: queryConfig
+    lines:
+    - 3
+    - 10
+  note: 'Default query options: no refetch on focus, no retry, one-minute freshness.'
+- id: jb018
+  question: Where are the allowed build-time variables checked, with fallbacks for the local app address
+    and the fake server port?
+  type: config
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/config/env.ts
+    symbol: createEnv
+    lines:
+    - 3
+    - 39
+  note: Zod schema over VITE_APP_ variables with defaults; throws on invalid values.
+- id: jb019
+  question: Which build tool settings choose the dev server port, the browser-like environment for unit
+    tests and the script that runs before them?
+  type: config
+  holdout: true
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: vite.config.ts
+    symbol: defineConfig
+    lines:
+    - 8
+    - 35
+  note: Vite config with server/preview port 3000 and vitest jsdom setup file.
+- id: jb020
+  question: How are the full-browser end-to-end tests set up to retry only on the build machine and to
+    start the dev server beforehand?
+  type: config
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: playwright.config.ts
+    symbol: defineConfig
+    lines:
+    - 14
+    - 56
+  note: 'Playwright config: CI-dependent retries and workers, setup project, webServer command.'
+- id: jb021
+  question: What happens when someone whose role is not on the allowed list tries to see a restricted
+    section, and is a fallback message shown instead?
+  type: test_bait
+  holdout: false
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/lib/authorization.tsx
+    symbol: Authorization
+    lines:
+    - 63
+    - 82
+  note: Authorization component renders children or forbiddenFallback depending on roles or a policy flag.
+  bait: src/lib/__tests__/authorization.test.tsx
+- id: jb022
+  question: Make sure a toast message can be added with a generated identifier and later dismissed by
+    that identifier.
+  type: test_bait
+  holdout: true
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/components/ui/notifications/notifications-store.ts
+    symbol: useNotifications
+    lines:
+    - 17
+    - 32
+  note: Zustand store with addNotification (nanoid id) and dismissNotification.
+  bait: src/components/ui/notifications/__tests__/notifications.test.ts
+- id: jb023
+  question: Does the popup asking for confirmation close by itself once the action it guards has finished?
+  type: test_bait
+  holdout: true
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/components/ui/dialog/confirmation-dialog/confirmation-dialog.tsx
+    symbol: ConfirmationDialog
+    lines:
+    - 27
+    - 87
+  note: ConfirmationDialog closes via effect when isDone becomes true.
+  bait: src/components/ui/dialog/confirmation-dialog/__tests__/confirmation-dialog.test.tsx
+- id: jb024
+  question: Should a form refuse to submit when the entered values break the schema rules, and show errors
+    instead of calling the handler?
+  type: test_bait
+  holdout: true
+  repo: bulletproof-react
+  contributor: claude-js-blind
+  expected:
+  - repo: bulletproof-react
+    path: src/components/ui/form/form.tsx
+    symbol: Form
+    lines:
+    - 182
+    - 205
+  note: Form wires react-hook-form to a zod resolver so handleSubmit only calls onSubmit when valid.
+  bait: src/components/ui/form/__tests__/form.test.tsx
