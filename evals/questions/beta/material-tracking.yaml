@@ -63,7 +63,7 @@
   expected:
   - repo: material-tracking
     path: config.py
-    symbol: ABANDON_TIMEOUT_SEC
+    symbol: config
     lines:
     - 121
     - 123
@@ -78,7 +78,7 @@
   expected:
   - repo: material-tracking
     path: config.py
-    symbol: MIN_READS_FOR_SESSION
+    symbol: config
     lines:
     - 96
     - 104
@@ -236,7 +236,7 @@
   expected:
   - repo: material-tracking
     path: config.py
-    symbol: ENTRY_ANTENNA
+    symbol: config
     lines:
     - 28
     - 32
