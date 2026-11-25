@@ -55,3 +55,51 @@ n=16 on 2 repos, R@10 0.89 vs 0.88: no regression) and 0.48 with no filter.
 - Small n; intervals are wide (Zendesk n=10). Question types are not balanced across repos.
 - This measures one search with no rewrites. Agents rewrite and retry, which on earlier trials lifted results
   to near-saturation; the agent-vs-grep comparison on these repos has not been run.
+
+## Addendum: material-tracking with an agent that rewrites (run `mt21`, 2026-11-25)
+
+Headless Claude Code (Sonnet), only the four code-search tools, a fresh session per question, the 21 questions
+above (three config labels changed to symbol `config` first so the grader accepts the file; retrieval scores are
+unaffected). Per-question telemetry: `evals/results/agent/mt21/summary.jsonl`.
+
+| | Result |
+|---|---|
+| Correct (citation matches label) | **18 / 21 (86%)** |
+| Answered in one tool call | 14 / 21 (median 1 call) |
+| Cost | $1.21 total, $0.057 per question (range $0.037 to $0.156) |
+| Used rewrites on the first search | alternatives 21/21, identifiers 21/21, hypothetical code 0/21; repo named 19/21 |
+| Questions that searched more than once | 3 (27 searches in all); the other extra calls were `read_code` |
+
+Reference (different questions, so only indicative): earlier trials scored 16/19 (human2, mes+qms) and 14/16
+(qms8) for the same tool set.
+
+### Did the rewrites help? Replaying the agent's first search without any LLM
+
+Same search function, same 21 labels, rank of the right chunk:
+
+| | MRR | R@1 | R@5 | in top 7 | R@20 |
+|---|---|---|---|---|---|
+| No rewrites (original wording) | 0.384 | 0.29 | 0.52 | 11 / 21 | 0.67 |
+| Agent's first search (with rewrites) | 0.448 | 0.33 | 0.48 | 14 / 21 | 0.90 |
+
+Rewrites make more answers reachable (R@20 0.67 to 0.90; top 7 is what the agent sees by default) but do not
+sharpen the ranking: the MRR gain is +0.06 with a paired interval of [-0.06, +0.19], i.e. not distinguishable
+from zero. Most of the jump from 0.38 to 86% comes from the agent reading code and choosing between candidates.
+Of the 7 questions that plain search missed in the top 20, the agent got 6 right, but they cost more (mean 2.7
+calls; the config question bk004 took 8 calls and $0.156).
+
+### The three misses (graded strictly, not re-labelled)
+
+- bk002 (filter weak antenna reads): the agent cited `tracking/storage.py` (`_valid_rssi`, `_epc_matches_filter`,
+  `ingest_batch`). The same filtering exists there as well as in the labelled `tracking/listener.py`, so the
+  question has two defensible answers. The label is incomplete.
+- bk006 (station to percent complete): the agent cited `api.py::_station_progress_index` and
+  `station_specs.position_progress`; both also map alias station names to progress. The labelled chunk was rank 1
+  but the agent preferred the others. Defensible alternatives, again duplicated logic in the repo.
+- bk014 (position update message): the agent cited the dispatcher `_handle_message` and `record_position`
+  instead of `parse_position_message` (rank 6). A real near-miss.
+
+Takeaway: with an agent, material-tracking performs close to what mes/qms human trials showed. Retrieval is
+still the weaker part: the raw ranking is poor, duplicated logic in the repo creates ambiguous answers, and
+config questions cost several times more than average because the constants sit in one 7.8k-character chunk.
+Not yet tested: the grep arm on these repos, and a run with a different question writer.
