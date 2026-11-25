@@ -84,3 +84,38 @@ an id suffix, a parent lookup and result collapsing.
 Questions were written by a session that had read the engine (see `beta_compare.md`), n is small, and this is
 retrieval only (one search, no rewrites). Agent runs on index A were not repeated. The thresholds (1,500 / 2,200)
 came from the size distribution of the existing index, not from tuning on these questions.
+
+## Addendum: agent run on the new index (`mt21b`, 2026-11-25)
+
+The 21 Material Tracking questions again, same agent setup and settings as `mt21` (Sonnet, only the four code-search
+tools, a fresh session per question), now on the live index with module blocks. Telemetry:
+`evals/results/agent/mt21b/summary.jsonl`.
+
+| | mt21 (old index) | mt21b (new index) |
+|---|---|---|
+| Correct | 18 / 21 | 19 / 21 |
+| Cost | $1.21 | $1.07 |
+| Tool calls | 43 | 37 |
+| Answered in one call | 14 | 13 |
+| Context tokens read | 662k | 571k |
+| Config questions (bk004, bk005, bk016): cost, calls | $0.301, 13 | $0.253, 13 |
+
+**This is within run-to-run noise, not a measured improvement.** Three questions flipped between the runs:
+bk002 and bk006 went from miss to correct (both are the duplicated-logic questions with more than one defensible
+answer), and bk013 went from correct to miss (the agent cited the dispatcher `_handle_message` instead of
+`parse_zone_message`, the same failure bk014 shows in both runs). Most of the cost drop comes from bk007 (a
+non-config question the chunking did not touch, 5 calls to 2) and bk004 ($0.156 to $0.090).
+
+Controlled check, no LLM: the same 21 first-search queries replayed against both indexes.
+
+| Queries | Index | MRR | top 5 | top 7 | top 20 |
+|---|---|---|---|---|---|
+| mt21 | old | 0.448 | 10/21 | 14/21 | 19/21 |
+| mt21 | new | 0.452 | 11/21 | 13/21 | 19/21 |
+| mt21b (the agent's own, second run) | new | 0.519 | 15/21 | 17/21 | 20/21 |
+
+With an agent's rewrites the new index changes retrieval by essentially nothing (MRR 0.448 to 0.452). The agent's
+rewrites had already compensated for the large config chunk, so the gain that shows up on plain search (config MRR
+0.08 to 0.46) mostly disappears. How the agent words its queries moves the numbers more than the index does (0.452
+vs 0.519 on the same index). Module blocks stay: they fix plain search, cost almost nothing, and do no harm. To
+measure a difference of one or two questions in agent runs would need repeated runs of each question.
