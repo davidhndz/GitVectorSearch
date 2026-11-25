@@ -14,6 +14,7 @@ goes to stderr.
     python -m codesearch.mcp_server            # serve over stdio
     python -m codesearch.mcp_server --check    # print what is indexed and whether Ollama answers
 """
+import argparse
 import hashlib
 import logging
 import re
@@ -23,6 +24,8 @@ import time
 from typing import Annotated, Any
 
 from mcp.server import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from codesearch import config, store
@@ -89,6 +92,10 @@ def _instructions() -> str:
 
 mcp = MCPServer("code-search", instructions=_instructions())
 
+# Every tool only reads the index and the checked-out files. Clients such as ChatGPT treat a tool without this
+# marker as a write action and ask for confirmation on every call.
+_READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+
 
 # ---------- helpers ----------
 
@@ -150,7 +157,7 @@ def _read_indexed_version(repo_path, rel: str, want_hash: str, commit: str | Non
 
 # ---------- tools ----------
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 def list_repos() -> dict[str, Any]:
     """List the repositories that can be searched: name, what it is, when it was indexed (and from
     which commit) and which languages it holds. The repos are already listed in the server instructions,
@@ -217,7 +224,7 @@ def _compact_reply(results) -> str:
     return "\n".join(out)
 
 
-@mcp.tool(structured_output=False)
+@mcp.tool(structured_output=False, annotations=_READ_ONLY)
 def search_code(
     query: Annotated[str, Field(description="The user's question in plain words.")],
     alternatives: Annotated[list[str] | None, Field(description=(
@@ -260,7 +267,7 @@ def search_code(
     return _compact_reply(results)
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 def read_code(
     repo: str, path: str, start_line: int = 1, end_line: int | None = None, symbol: str | None = None,
 ) -> dict[str, Any]:
@@ -323,7 +330,7 @@ def read_code(
     return out
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 def get_outline(repo: str, path: str, symbol: str | None = None) -> dict[str, Any]:
     """Outline of one indexed file: every function, method and class with its line range, plus the
     signature summary of large classes (their fields and method signatures without bodies). Use it to see
@@ -385,11 +392,65 @@ def check() -> int:
     return 0 if ok else 1
 
 
-def main() -> None:
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+
+
+def transport_security(allowed_hosts=(), allowed_origins=()) -> TransportSecuritySettings:
+    """DNS-rebinding protection for HTTP mode: localhost is always allowed, anything else (a tunnel's hostname)
+    only when named with --allowed-host. A bare hostname is allowed with and without a port."""
+    hosts = ["127.0.0.1:*", "localhost:*", "[::1]:*"]
+    origins = ["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"]
+    for h in allowed_hosts:
+        hosts += [h, f"{h}:*"]
+    for o in allowed_origins:
+        origins.append(o.rstrip("/"))
+    return TransportSecuritySettings(enable_dns_rebinding_protection=True, allowed_hosts=hosts, allowed_origins=origins)
+
+
+def parse_args(argv=None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(
+        prog="codesearch-mcp",
+        description="code-search MCP server. Default: stdio, for a local client such as Claude Desktop.")
+    ap.add_argument("--check", action="store_true", help="print what is indexed and whether the embedder answers, then exit")
+    ap.add_argument("--http", action="store_true", help="serve over streamable HTTP instead of stdio (for remote clients such as ChatGPT)")
+    ap.add_argument("--host", default="127.0.0.1", help="HTTP bind address (default 127.0.0.1: only this computer; a tunnel connects to it locally)")
+    ap.add_argument("--port", type=int, default=8000, help="HTTP port (default 8000)")
+    ap.add_argument("--path", default="/mcp", help="HTTP path of the MCP endpoint (default /mcp)")
+    ap.add_argument("--allowed-host", action="append", default=[], metavar="HOSTNAME",
+                    help="extra Host header to accept, e.g. the tunnel's hostname (repeatable)")
+    ap.add_argument("--allowed-origin", action="append", default=[], metavar="ORIGIN",
+                    help="extra Origin header to accept, e.g. https://chatgpt.com (repeatable)")
+    ap.add_argument("--stateless", action="store_true", help="HTTP: keep no per-client session (survives restarts and tunnel reconnects)")
+    ap.add_argument("--no-auth", action="store_true",
+                    help="required with --http: there is no authentication yet, so anyone who can reach the URL can read the indexed code. "
+                         "Use only with an index of public code.")
+    return ap.parse_args(argv)
+
+
+def serve_http(args: argparse.Namespace) -> None:
+    repos = [r["name"] for r in list_repos().get("repos", [])]
+    print(f"code-search MCP over HTTP at http://{args.host}:{args.port}{args.path}\n"
+          f"  repos served (no authentication): {', '.join(repos) or '(none)'}\n"
+          f"  index: {config.DATA_DIR}", file=sys.stderr)
+    if args.host not in LOOPBACK_HOSTS:
+        print(f"WARNING: bound to {args.host}: reachable from other machines without any login.", file=sys.stderr)
+    mcp.run("streamable-http", host=args.host, port=args.port, streamable_http_path=args.path,
+            stateless_http=args.stateless,
+            transport_security=transport_security(args.allowed_host, args.allowed_origin))
+
+
+def main(argv=None) -> None:
     logging.basicConfig(level=logging.WARNING, stream=sys.stderr, format="%(levelname)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)       # one INFO line per embedding request is noise
-    if "--check" in sys.argv[1:]:
+    args = parse_args(argv)
+    if args.check:
         raise SystemExit(check())
+    if args.http:
+        if not args.no_auth:
+            raise SystemExit("HTTP mode has no authentication yet: anyone who can reach the URL can read the indexed code.\n"
+                             "Re-run with --no-auth only when the index holds public code (e.g. CODESEARCH_DATA_DIR=data-js).")
+        serve_http(args)
+        return
     mcp.run()          # stdio
 
 

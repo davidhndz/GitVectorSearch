@@ -310,3 +310,79 @@ def test_tools_write_nothing_to_stdout(env, capsys):
 
 def test_tool_names():
     assert {"list_repos", "search_code", "read_code", "get_outline"} <= set(dir(srv))
+
+
+# ---- HTTP mode (for remote clients such as ChatGPT) ----
+
+import asyncio  # noqa: E402
+import json  # noqa: E402
+
+
+def test_every_tool_is_marked_read_only():
+    tools = asyncio.run(srv.mcp.list_tools())
+    assert {t.name for t in tools} == {"list_repos", "search_code", "read_code", "get_outline"}
+    for t in tools:
+        a = t.annotations
+        assert a is not None and a.read_only_hint is True and a.destructive_hint is False and a.open_world_hint is False, t.name
+
+
+def test_stdio_stays_the_default():
+    a = srv.parse_args([])
+    assert not a.http and not a.check and a.host == "127.0.0.1" and a.port == 8000 and a.path == "/mcp"
+
+
+def test_http_mode_refuses_to_start_without_no_auth(monkeypatch):
+    started = []
+    monkeypatch.setattr(srv, "serve_http", lambda args: started.append(args))
+    with pytest.raises(SystemExit) as e:
+        srv.main(["--http"])
+    assert "no authentication" in str(e.value).lower() and not started
+    srv.main(["--http", "--no-auth", "--port", "9001"])
+    assert started and started[0].port == 9001
+
+
+def test_transport_security_allows_localhost_and_named_tunnel_hosts_only():
+    from mcp.server.transport_security import TransportSecurityMiddleware
+    mw = TransportSecurityMiddleware(srv.transport_security(["abc.tunnel.example"], ["https://chatgpt.com"]))
+    for ok in ("localhost:8000", "127.0.0.1:8000", "abc.tunnel.example", "abc.tunnel.example:443"):
+        assert mw._validate_host(ok), ok
+    for bad in ("evil.example", "evil.example:8000", "tunnel.example", "abc.tunnel.example.evil.example"):
+        assert not mw._validate_host(bad), bad
+    assert mw._validate_origin("https://chatgpt.com") and mw._validate_origin("http://localhost:3000")
+    assert not mw._validate_origin("https://evil.example")
+
+
+def _rpc(client, body, session=None):
+    headers = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+    if session:
+        headers["mcp-session-id"] = session
+    r = client.post("/mcp", content=json.dumps(body), headers=headers)
+    payload = None
+    for line in r.text.splitlines():
+        if line.startswith("data:"):
+            payload = json.loads(line[5:])
+    if payload is None and r.text.strip().startswith("{"):
+        payload = r.json()
+    return r, payload
+
+
+def test_http_endpoint_lists_tools_with_read_only_markers_and_rejects_unknown_hosts(env):
+    from starlette.testclient import TestClient
+    app = srv.mcp.streamable_http_app(transport_security=srv.transport_security(["abc.tunnel.example"]), stateless_http=True)
+    init = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+            "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}}}
+    with TestClient(app, base_url="http://abc.tunnel.example") as c:
+        r, payload = _rpc(c, init)
+        assert r.status_code == 200 and payload["result"]["serverInfo"]["name"] == "code-search"
+        assert "indexed source repositories" in payload["result"]["instructions"]   # built at import from the real registry
+        r, payload = _rpc(c, {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+        tools = payload["result"]["tools"]
+        assert {t["name"] for t in tools} == {"list_repos", "search_code", "read_code", "get_outline"}
+        assert all(t["annotations"]["readOnlyHint"] is True for t in tools)
+        r, payload = _rpc(c, {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                              "params": {"name": "search_code", "arguments": {"query": "retry failed sync", "repo": "shop"}}})
+        assert "RetryHandler" in json.dumps(payload)
+        # same app, but the request claims to be for a host that was never allowed (the SDK allows one run per server)
+        r = c.post("/mcp", content=json.dumps(init), headers={
+            "Accept": "application/json, text/event-stream", "Content-Type": "application/json", "Host": "evil.example"})
+        assert r.status_code in (400, 403, 421)

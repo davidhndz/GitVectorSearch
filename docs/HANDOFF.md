@@ -38,7 +38,7 @@ See the README for setup. Common tasks:
 ```powershell
 .venv\Scripts\codesearch.exe index --all            # incremental; --force after a chunker change
 .venv\Scripts\codesearch.exe search "how do we get a token" --repo mes-repo
-.venv\Scripts\python.exe -m pytest -q               # 208 tests, no Ollama needed
+.venv\Scripts\python.exe -m pytest -q               # 213 tests, no Ollama needed
 .venv\Scripts\python.exe scripts\mcp_smoke.py "your question"   # real stdio MCP round trip
 ```
 

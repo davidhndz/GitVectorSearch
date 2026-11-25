@@ -59,3 +59,34 @@ To exercise the same stdio path without Desktop: `python scripts/mcp_smoke.py "y
 - Agent trial: `scripts/agent/agent_trial.py` drives headless Claude Code against these tools and
   `scripts/agent/js_agent_report.py` builds the per-query report (see `docs/HANDOFF.md`).
 - Not built yet: shared hosting with per-repo access control, HTML/CSS/SQL chunking.
+
+## HTTP mode, for remote clients such as ChatGPT (proof of concept, public code only)
+
+ChatGPT connects to a remote MCP server over HTTPS (SSE or streamable HTTP), on ChatGPT web, and supports OAuth or
+no authentication only (OpenAI's docs list no bearer-token or custom-header option). It cannot start a local stdio
+server. HTTP mode exists for that; stdio stays the default for Claude Desktop.
+
+**There is no authentication yet.** Anyone who can reach the URL can read the indexed code, so the server refuses to
+start with `--http` unless you also pass `--no-auth`. Use it only with an index of public code, such as the JS/TS
+experiment index (express, axios, bulletproof-react, angular-realworld):
+
+```powershell
+$env:CODESEARCH_DATA_DIR = "data-js"; $env:CODESEARCH_REGISTRY = "evals/registries/js.yaml"
+.venv\Scripts\python.exe -m codesearch.mcp_server --http --no-auth --port 8765
+# serves http://127.0.0.1:8765/mcp (this computer only); the repos and the index are printed on start
+```
+
+Options: `--host` (default `127.0.0.1`), `--port`, `--path`, `--stateless`, `--allowed-host HOSTNAME` and
+`--allowed-origin ORIGIN` (repeatable). DNS-rebinding protection is on: only localhost is accepted until the
+tunnel's hostname is named with `--allowed-host`. All four tools are marked read-only, which stops ChatGPT treating
+them as write actions that need confirmation.
+
+Reaching it from ChatGPT needs a public HTTPS URL (or OpenAI's Secure MCP Tunnel, which needs an OpenAI Platform
+account, a runtime API key and OpenAI's `tunnel-client` run on your side, linked to your ChatGPT workspace; setup is in
+OpenAI's "Secure MCP Tunnel" developer guide). With a public tunnel, start the server with the tunnel's hostname, e.g.
+`--allowed-host abc.example-tunnel.com`. In ChatGPT (web): Plugins, plus button, **Add custom MCP server**, enter the
+URL ending in `/mcp`, authentication **No authentication**, then **Create as a plugin** and install it; start a new chat
+and type `@` to pick the plugin. Which plans can do this: Business and Enterprise/Edu have full support, Pro is limited
+to read/fetch tools (our tools are all read-only), Plus is not mentioned in OpenAI's pages.
+
+Check the server without ChatGPT: `scripts/mcp_http_check.py [URL]` runs a real MCP client against it.
