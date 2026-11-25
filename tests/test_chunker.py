@@ -235,7 +235,7 @@ def _long_py() -> str:
 
 def test_long_python_function_continuation_windows_carry_the_signature():
     from codesearch.embed import build_embed_text
-    parts = [c for c in chunk_file("r", "big.py", _long_py()) if c.symbol == "big"]
+    parts = [c for c in chunk_file("r", "big.py", _long_py()) if c.symbol == "big" and c.kind == "function"]
     assert len(parts) >= 3
     assert parts[0].context == ""                                    # first window has the def line itself
     assert all(p.context == "continues def big(a, b=2, c=3):" for p in parts[1:])
@@ -248,3 +248,76 @@ def test_long_python_function_continuation_windows_carry_the_signature():
 def test_short_python_functions_and_csharp_have_no_continuation_context():
     assert all(c.context == "" for c in chunk_file("r", "a.py", "def f(a):\n    return a\n") if c.kind == "function")
     assert all(c.context == "" for c in chunk_file("r", "a.cs", SMALL))
+
+
+# ---------- oversized chunks: module blocks and function parts ----------
+
+from codesearch import chunker  # noqa: E402
+
+
+def _constants_module(n: int = 60) -> str:
+    out = []
+    for i in range(n):
+        if i % 6 == 0:
+            out.append(f"# group {i // 6}: settings that belong together")
+        out.append(f"SETTING_{i} = int(os.getenv('SETTING_{i}', '{i}'))   # what setting {i} does")
+        if i % 6 == 5:
+            out.append("")
+    return "import os\n\n" + "\n".join(out) + "\n"
+
+
+def test_big_module_is_cut_into_blocks_at_blank_lines_and_comments():
+    text = _constants_module()
+    mods = [c for c in chunk_file("r", "cfg.py", text) if c.kind == "module"]
+    assert len(mods) >= 3
+    assert all(m.symbol == "cfg" for m in mods)
+    assert all(len(m.code) < 3 * chunker.BLOCK_TARGET_CHARS for m in mods)
+    assert all(m.code.lstrip().startswith(("SETTING_", "#", "import")) for m in mods)      # never starts mid-statement
+    rows = text.split("\n")
+    for m in mods:
+        assert m.code == "\n".join(rows[m.start_line - 1 : m.end_line])                   # displayed code is the file's lines
+    assert all(a.end_line < b.start_line for a, b in zip(mods, mods[1:]))                  # no overlap
+    covered = "\n".join(m.code for m in mods)
+    assert all(f"SETTING_{i} =" in covered for i in range(60))                             # nothing lost
+
+
+def test_small_module_stays_one_chunk():
+    mods = [c for c in chunk_file("r", "cfg.py", _constants_module(8)) if c.kind == "module"]
+    assert len(mods) == 1
+
+
+def test_module_block_splitting_switch(monkeypatch):
+    monkeypatch.setattr(chunker, "SPLIT_MODULES", False)
+    assert len([c for c in chunk_file("r", "cfg.py", _constants_module()) if c.kind == "module"]) == 1
+
+
+def _long_fn_with_steps() -> str:
+    steps = "".join(f"    # step {i}: combine the readings gathered for this stage\n    value_{i} = compute({i})\n    total += value_{i}\n\n" for i in range(60))
+    return "def pipeline(a, b):\n    total = 0\n\n" + steps + "    return total\n"
+
+
+def test_very_long_function_keeps_its_chunk_and_gets_parts_with_the_signature():
+    text = _long_fn_with_steps()
+    chunks = chunk_file("r", "p.py", text)
+    whole = [c for c in chunks if c.symbol == "pipeline" and c.kind == "function"]
+    parts = [c for c in chunks if c.symbol == "pipeline" and c.kind == "function_part"]
+    assert len(whole) == 1 and whole[0].context == ""
+    assert len(parts) >= 3
+    assert parts[0].context == "" and all(p.context == "continues def pipeline(a, b):" for p in parts[1:])
+    rows = text.split("\n")
+    for p in parts:
+        assert p.code == "\n".join(rows[p.start_line - 1 : p.end_line])
+        assert whole[0].start_line <= p.start_line and p.end_line <= whole[0].end_line
+
+
+def test_short_function_has_no_parts_and_parts_switch(monkeypatch):
+    assert not [c for c in chunk_file("r", "s.py", "def small():\n    return 1\n") if c.kind.endswith("_part")]
+    monkeypatch.setattr(chunker, "SPLIT_FUNCTIONS", False)
+    assert not [c for c in chunk_file("r", "p.py", _long_fn_with_steps()) if c.kind.endswith("_part")]
+
+
+def test_javascript_long_function_gets_parts_and_csharp_does_not():
+    js = "function run() {\n" + "".join(f"  // step {i}\n  doThing({i});\n  more({i});\n\n" for i in range(160)) + "}\n"
+    assert [c for c in chunk_file("r", "a.js", js) if c.kind == "function_part"]
+    cs = "class A {\n  void Run() {\n" + "".join(f"    // step {i}\n    DoThing({i});\n\n" for i in range(200)) + "  }\n}\n"
+    assert not [c for c in chunk_file("r", "A.cs", cs) if c.kind.endswith("_part")]

@@ -162,6 +162,26 @@ def _identifier_query(names: Sequence[str]) -> str:
     return " ".join(words)
 
 
+def _collapse_parts(table, scored: list[tuple[dict, float]]) -> list[tuple[dict, float]]:
+    """A sub-chunk of a very long function ("_part") stands for the whole function: show the parent,
+    keep the best score, and list each chunk once."""
+    if not any(r["kind"].endswith(config.PART_KIND_SUFFIX) for r, _ in scored):
+        return scored
+    parents: dict[tuple, list[dict]] = {}
+    out, seen = [], set()
+    for row, score in scored:
+        if row["kind"].endswith(config.PART_KIND_SUFFIX):
+            key = (row["repo"], row["path"], row["symbol"])
+            if key not in parents:
+                parents[key] = store.get_parents(table, *key)
+            row = next((p for p in parents[key] if p["start_line"] <= row["start_line"] <= p["end_line"]), row)
+        if row["id"] in seen:
+            continue
+        seen.add(row["id"])
+        out.append((row, score))
+    return out
+
+
 def search(
     query: str,
     repo: str | None = None,
@@ -238,7 +258,7 @@ def search(
             w = 1.0
         scored.append((row, score * w))
     scored.sort(key=lambda t: -t[1])
-    merged = scored[:limit]
+    merged = _collapse_parts(table, scored)[:limit]
 
     summaries: dict[tuple[str, str], dict[str, str]] = {}
     for r, _ in merged:

@@ -287,3 +287,42 @@ def test_extras_are_capped(registry, monkeypatch):
 def test_blank_alternatives_and_identifiers_are_ignored(registry):
     assert search("retry", alternatives=["", "  "], identifiers=[""], registry=registry) == \
         search("retry", registry=registry)
+
+
+# ---- parts of very long functions stand for their parent ----
+
+def _long_fn_repo_files() -> dict:
+    steps = "".join(f"    # step {i}: combine the readings gathered for this stage\n    value_{i} = compute({i})\n    total += value_{i}\n\n" for i in range(60))
+    return {"pipeline.py": "def pipeline(a, b):\n    total = 0\n\n" + steps + "    return total\n"}
+
+
+@pytest.fixture
+def parts_registry(tmp_path):
+    d = make_repo(tmp_path, "repoP", _long_fn_repo_files())
+    reg = {"P": RepoConfig("P", d)}
+    indexer.index_repo("P", reg, progress=lambda s: None)
+    return reg
+
+
+def test_parts_are_indexed_but_results_show_the_whole_function(parts_registry):
+    from codesearch import store
+    table = store.open_table()
+    kinds = {r["kind"] for r in table.to_arrow().to_pylist()}
+    assert "function_part" in kinds
+    res = search("compute value total step", limit=20, registry=parts_registry)
+    assert res and not any(r.kind.endswith("_part") for r in res)
+    pipeline = [r for r in res if r.symbol == "pipeline"]
+    assert len(pipeline) == 1                                    # parts collapse into one parent result
+    assert pipeline[0].start_line == 1 and "def pipeline" in pipeline[0].code
+
+
+def test_part_ids_do_not_collide_with_the_parent(parts_registry):
+    from codesearch import store
+    ids = [r["id"] for r in store.open_table().to_arrow().to_pylist()]
+    assert len(ids) == len(set(ids))
+
+
+def test_outline_and_read_by_symbol_ignore_parts(parts_registry):
+    from codesearch import store
+    outline = store.file_outline(store.open_table(), "P", "pipeline.py")
+    assert [r["kind"] for r in outline if r["symbol"] == "pipeline"] == ["function"]

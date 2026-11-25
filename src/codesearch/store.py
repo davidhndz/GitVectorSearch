@@ -53,7 +53,8 @@ def _schema(dim: int) -> pa.Schema:
 
 def make_row(chunk, embed_text: str, vector: list[float], file_hash: str, commit_sha: str) -> dict:
     return {
-        "id": f"{chunk.repo}:{chunk.path}:{chunk.start_line}",
+        # a part may start on the same line as its parent function: the kind suffix keeps the ids apart
+        "id": f"{chunk.repo}:{chunk.path}:{chunk.start_line}" + (":part" if chunk.kind.endswith(config.PART_KIND_SUFFIX) else ""),
         "repo": chunk.repo,
         "path": chunk.path,
         "language": chunk.language,
@@ -228,6 +229,16 @@ def get_summaries(table, repo: str, path: str) -> dict[str, str]:
     return {r["symbol"]: r["code"] for r in rows}
 
 
+def get_parents(table, repo: str, path: str, symbol: str) -> list[dict]:
+    """The whole-function chunk(s) of a symbol (several when a very long function was cut into windows)."""
+    rows = (
+        table.search()
+        .where(f"repo = {_q(repo)} AND path = {_q(path)} AND symbol = {_q(symbol)} AND kind IN ('function', 'method')")
+        .select(_RESULT_COLS).limit(20).to_list()
+    )
+    return sorted(rows, key=lambda r: r["start_line"])
+
+
 def file_hash_of(table, repo: str, path: str) -> str | None:
     """Hash the indexer recorded for one file, or None if the file is not in the index."""
     rows = (
@@ -240,7 +251,7 @@ def file_hash_of(table, repo: str, path: str) -> str | None:
 def file_outline(table, repo: str, path: str) -> list[dict]:
     """Every chunk of one file as {symbol, kind, start_line, end_line}, in file order."""
     rows = (
-        table.search().where(f"repo = {_q(repo)} AND path = {_q(path)}")
+        table.search().where(f"repo = {_q(repo)} AND path = {_q(path)} AND kind NOT LIKE '%{config.PART_KIND_SUFFIX}'")
         .select(["symbol", "kind", "start_line", "end_line"]).limit(5000).to_list()
     )
     return sorted(rows, key=lambda r: (r["start_line"], r["end_line"]))
