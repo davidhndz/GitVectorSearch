@@ -187,6 +187,34 @@ def delete_by_path(table, repo: str, paths: list[str]) -> None:
     table.delete(f"repo = {_q(repo)} AND path IN ({in_list})")
 
 
+_BATCH = 200   # values per IN (...) list
+
+
+def delete_ids(table, ids) -> None:
+    ids = sorted(ids)
+    for i in range(0, len(ids), _BATCH):
+        table.delete(f"id IN ({', '.join(_q(x) for x in ids[i:i + _BATCH])})")
+
+
+def replace_files(table, repo: str, paths: list[str], rows: list[dict]) -> None:
+    """Swap the stored chunks of `paths` for `rows` without ever leaving a file empty: the new rows are
+    written first (rows with the same id are overwritten) and only the old rows that the new set does not
+    contain are removed afterwards. A crash in between leaves old and new rows side by side, which
+    get_file_hashes reports as a mismatch so the next run redoes the file. `rows` may be empty for a file
+    that now has no chunks (its old rows are removed)."""
+    if not paths and not rows:
+        return
+    existing: set[str] = set()
+    for i in range(0, len(paths), _BATCH):
+        in_list = ", ".join(_q(p) for p in paths[i:i + _BATCH])
+        where = f"repo = {_q(repo)} AND path IN ({in_list})"
+        n = table.count_rows(where)
+        if n:
+            existing.update(r["id"] for r in table.search().where(where).select(["id"]).limit(n).to_list())
+    upsert_chunks(table, rows)
+    delete_ids(table, existing - {r["id"] for r in rows})
+
+
 def build_fts_index(table) -> None:
     """Keyword index over fts_text (symbol + path + code + split identifier words).
 
@@ -202,6 +230,9 @@ def build_fts_index(table) -> None:
 
 # ---------- reads (all take a repo, or an optional repo filter) ----------
 
+MIXED_HASH = "<mixed>"
+
+
 def get_file_hashes(table, repo: str) -> dict[str, str]:
     n = table.count_rows(f"repo = {_q(repo)}")
     if n == 0:
@@ -213,7 +244,12 @@ def get_file_hashes(table, repo: str) -> dict[str, str]:
         .limit(n)
         .to_list()
     )
-    return {r["path"]: r["file_hash"] for r in rows}
+    out: dict[str, str] = {}
+    for r in rows:
+        h = r["file_hash"]
+        # old and new rows of one file side by side (a run was killed mid-swap): never equal to a real hash
+        out[r["path"]] = h if out.get(r["path"], h) == h else MIXED_HASH
+    return out
 
 
 def get_summaries(table, repo: str, path: str) -> dict[str, str]:

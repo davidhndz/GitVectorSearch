@@ -53,7 +53,10 @@ def _commit_sha(repo_path) -> str:
 
 def index_repo(repo_name: str, registry=None, progress=print, force: bool = False) -> IndexSummary:
     """force=True re-chunks and re-embeds every file even if its hash is unchanged
-    (needed after a chunker change)."""
+    (needed after a chunker change).
+
+    A changed file keeps its old chunks until its new chunks are embedded and stored, so a failed or
+    interrupted run never leaves a file unsearchable (see store.replace_files)."""
     t0 = time.time()
     repo = get_repo(repo_name, registry)
     summary = IndexSummary(repo.name)
@@ -82,39 +85,45 @@ def index_repo(repo_name: str, registry=None, progress=print, force: bool = Fals
     todo = new + changed
     summary.files_deleted = len(deleted)
 
-    # 4. drop old chunks first so removed methods don't linger
-    store.delete_by_path(table, repo.name, deleted + changed)
+    # 4. files that no longer exist can go now; a changed file keeps its old chunks until step 5 replaces them
+    store.delete_by_path(table, repo.name, deleted)
 
-    # 5. chunk + embed + store
+    # 5. chunk + embed (nothing is written yet), then swap the file's chunks in batches
     commit = _commit_sha(repo.path)
     pending: list[dict] = []
+    pending_paths: list[str] = []
+
+    def flush() -> None:
+        nonlocal pending, pending_paths
+        store.replace_files(table, repo.name, pending_paths, pending)
+        pending, pending_paths = [], []
+
     try:
         for i, p in enumerate(todo, 1):
             try:
                 text = (repo.path / p).read_bytes().decode("utf-8-sig", errors="replace")
                 chunks = chunk_file(repo.name, p, text)
-                if not chunks:
-                    continue
                 texts = [build_embed_text(c) for c in chunks]
-                vectors = embed_documents(texts)
+                vectors = embed_documents(texts) if chunks else []
             except (OSError, EmbeddingError) as e:
-                log.error("skipping %s: %s", p, e)
+                log.error("skipping %s (its previous chunks, if any, are kept): %s", p, e)
                 summary.failed.append(p)
                 continue
 
+            pending_paths.append(p)       # with no chunks this removes whatever the file had before
             for c, t, v in zip(chunks, texts, vectors):
                 pending.append(store.make_row(c, t, v, hashes[p], commit))
-            summary.files_reindexed += 1
-            summary.chunks_written += len(chunks)
-            summary.languages.update(c.language for c in chunks)
+            if chunks:
+                summary.files_reindexed += 1
+                summary.chunks_written += len(chunks)
+                summary.languages.update(c.language for c in chunks)
 
             if len(pending) >= FLUSH_ROWS:
-                store.upsert_chunks(table, pending)
-                pending = []
+                flush()
             if i % 10 == 0 or i == len(todo):
                 progress(f"  [{i}/{len(todo)}] {p}")
     finally:
-        store.upsert_chunks(table, pending)
+        flush()
 
     # 6. keyword index + repo metadata
     if (todo or deleted) and store.count_chunks(table) > 0:
