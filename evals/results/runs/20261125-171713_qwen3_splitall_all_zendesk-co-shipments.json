@@ -1,0 +1,571 @@
+{
+  "created_at": "2026-11-25T17:17:14+00:00",
+  "label": "splitall_all_zendesk-co-shipments",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": false,
+  "run": {
+    "git_sha": "58bc103c2d680cd85b6bae32ea4ef5d226e8fe15",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-split-all"
+    },
+    "question_files": {
+      "zendesk-co-shipments.yaml": "2dd6ea39cea0"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 10,
+      "mrr": 0.3821428571428572,
+      "mrr_ci": [
+        0.13214285714285715,
+        0.6571428571428571
+      ],
+      "recall": {
+        "1": 0.3,
+        "3": 0.4,
+        "5": 0.5,
+        "10": 0.5,
+        "20": 0.6
+      }
+    },
+    "type=config": {
+      "n": 1,
+      "mrr": 0.0,
+      "mrr_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0
+      }
+    },
+    "type=module": {
+      "n": 1,
+      "mrr": 0.5,
+      "mrr_ci": [
+        0.5,
+        0.5
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 1,
+      "mrr": 0.0,
+      "mrr_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 6,
+      "mrr": 0.5535714285714286,
+      "mrr_ci": [
+        0.20238095238095236,
+        0.875
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.6666666666666666,
+        "10": 0.6666666666666666,
+        "20": 0.8333333333333334
+      }
+    },
+    "type=vague": {
+      "n": 1,
+      "mrr": 0.0,
+      "mrr_ci": [
+        0.0,
+        0.0
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0
+      }
+    },
+    "tuning set": {
+      "n": 7,
+      "mrr": 0.4387755102040817,
+      "mrr_ci": [
+        0.14285714285714285,
+        0.8571428571428571
+      ],
+      "recall": {
+        "1": 0.42857142857142855,
+        "3": 0.42857142857142855,
+        "5": 0.42857142857142855,
+        "10": 0.42857142857142855,
+        "20": 0.5714285714285714
+      }
+    },
+    "holdout set": {
+      "n": 3,
+      "mrr": 0.25,
+      "mrr_ci": [
+        0.0,
+        0.5
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.3333333333333333,
+        "5": 0.6666666666666666,
+        "10": 0.6666666666666666,
+        "20": 0.6666666666666666
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "bz001",
+      "question": "How do we decide whether a customer's order counts as shipped in full or only partly shipped?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "CsiToZendeskMapper.Map",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            24,
+            139
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SmartsheetOrderCatalog.cs :: SmartsheetOrderCatalog.ListAsync",
+        "material-tracking:api.py :: _build_ibus_order_analytics",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "material-tracking:r41/ingest.py :: ingest_order",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: looksComplete",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "material-tracking:tracking/storage.py :: DwellTracker.try_complete_ibus_order",
+        "material-tracking:api.py :: analytics_order_detail",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: orderPartCount",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "material-tracking:api.py :: _attach_order_time_estimates",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: OrderPartsDetail"
+      ]
+    },
+    {
+      "id": "bz002",
+      "question": "Where do we convert the ERP's month/day/year date text into year-month-day?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "ToIsoDate",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            191,
+            204
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: formatFieldMeasurementDate",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: shortDate",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: formatDateShort",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatDate",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: formatDateTime",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekKey",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: formatWhen",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: parseDateValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: parseDateOnly",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: parseDateOnly",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekLabel",
+        "material-tracking:api.py :: _parse_trends_range",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: getMonday",
+        "material-tracking:api.py :: _local_date",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: formatDateInput",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: getMonday",
+        "softco-integration:CSI/IDO Custom Assemblies/ue_SoftCoGLExport/ue_SoftCoGLExport.cs :: ue_SoftCoGLExport.FormatIsoDate",
+        "softco-integration:CSI/IDO Custom Assemblies/ue_SoftcoAPI/ue_SoftCoSupplierExport.cs :: ue_SoftCoSupplierExport.FormatIsoDate"
+      ]
+    },
+    {
+      "id": "bz003",
+      "question": "What timeout and accepted content type do we configure for the outgoing web client used to call the ERP gateway?",
+      "type": "module",
+      "holdout": true,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Program.cs",
+          "symbol": "AddHttpClient csi",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            11,
+            16
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SendRequestAsync",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/Properties/ServiceDependencies/DrawingRendererLoadTest - Web Deploy/apis1.arm.json :: (file)",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "material-tracking:sim/seed_test_wo.py :: _notify",
+        "material-tracking:sim/simulate_line.py :: _post",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/Properties/ServiceDependencies/bobrick-drawingrenderer - Web Deploy1/apis1.arm.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SendAsync",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/Properties/ServiceDependencies/bobrick-drawingrenderer - Web Deploy/apis1.arm.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SendAsync",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/appsettings.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SendAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "material-tracking:sim/run.py :: _notify_dashboard",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Properties/launchSettings.json :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/appsettings.Production.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SendAsync",
+        "mes-repo:MES Post/Properties/launchSettings.json :: (file)",
+        "qms-repo:qms-api-functions/Properties/launchSettings.json :: (file)",
+        "qms-repo:qms-api-functions/host.json :: (file)"
+      ]
+    },
+    {
+      "id": "bz004",
+      "question": "What does the lookup do when the gateway settings are not present in the environment?",
+      "type": "config",
+      "holdout": true,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "GetShipmentStatusFunction.cs",
+          "symbol": "Run",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            21,
+            109
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "ai-coding-templates:Internal-OT-Integration-Template/src/Bobrick.OtIntegration.Worker/Properties/launchSettings.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Properties/launchSettings.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Properties/launchSettings.json :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Properties/launchSettings.json :: (file)",
+        "material-tracking:tracking/storage.py :: DwellTracker._lookup_station",
+        "material-tracking:config.py :: config",
+        "material-tracking:tracking/rtls_lookup.py :: operator_names",
+        "material-tracking:tracking/rtls_lookup.py :: zone_names",
+        "material-tracking:tracking/rtls_lookup.py :: _load_json",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: defaultsForStation",
+        "material-tracking:tracking/storage.py :: DwellTracker._lookup_reader",
+        "material-tracking:config.py :: _env_bool",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/Properties/launchSettings.json :: (file)",
+        "material-tracking:tracking/rtls_lookup.py :: rtls_lookup",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/config.py :: Settings",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/config.py :: load_settings",
+        "recollect:src/Thrislington.Quoting.Web/appsettings.Production.json :: (file)",
+        "qms-repo:qms-api-functions/Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getPort"
+      ]
+    },
+    {
+      "id": "bz005",
+      "question": "what happens when the order number doesn't exist",
+      "type": "vague",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "GetShipmentStatusFunction.cs",
+          "symbol": "Run",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            21,
+            109
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "material-tracking:sim/simulate_ibus478623.py :: _ingest_order",
+        "material-tracking:api.py :: _ibus_order_key",
+        "material-tracking:api.py :: get_work_order",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/OrderSearch.cs :: OrderSearch",
+        "material-tracking:r41/ingest.py :: ingest_order",
+        "material-tracking:sim/simulate_line.py :: _ingest_fixture",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "material-tracking:api.py :: analytics_order_detail",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "material-tracking:api.py :: _work_order_components_by_ibus",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "material-tracking:api.py :: list_work_order_components",
+        "material-tracking:api.py :: _build_attention_items",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "material-tracking:api.py :: _work_order_parts_by_ibus",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: ibusLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeOrderNumber",
+        "material-tracking:dashboard/src/utils/ibusOrder.js :: ibusOrderKey"
+      ]
+    },
+    {
+      "id": "bz006",
+      "question": "Where do we attach the API key to the call that fetches shipment data from the gateway?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "GetShipmentStatusFunction.cs",
+          "symbol": "Run",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            21,
+            109
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "recollect:docs/BACKENDS.md :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/docs/BACKENDS.md :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SetPricingAdminHeader",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "recollect:docs/API-CONTRACT.md :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SetPricingAdminHeader",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/docs/API-CONTRACT.md :: (file)",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/appsettings.json :: (file)",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.AddApimHeaders",
+        "ai-coding-templates:External-Web-Portal-Template/README.md :: (file)"
+      ]
+    },
+    {
+      "id": "bz007",
+      "question": "Where do we build the reply for an order that has nothing shipped yet?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "Pending",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            141,
+            146
+          ]
+        }
+      ],
+      "rank": 14,
+      "top": [
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "material-tracking:api.py :: analytics_order_detail",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getTrackingStages",
+        "material-tracking:api.py :: _build_attention_items",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "material-tracking:sim/simulate_ibus478623.py :: _build_order",
+        "material-tracking:sim/simulate_ibus478623.py :: _ingest_order",
+        "material-tracking:r41/ingest.py :: ingest_order",
+        "material-tracking:sim/seed_test_wo.py :: _build_epc",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: OrderPartsDetail",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SmartsheetOrderCatalog.cs :: SmartsheetOrderCatalog.ListAsync",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MaterialSummary.jsx :: MaterialsSummary",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "material-tracking:api.py :: ibus_journeys",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary"
+      ]
+    },
+    {
+      "id": "bz008",
+      "question": "How do we turn the ERP's rows of name and value pairs into something we can look up by field name?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "ToDictionary",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            148,
+            179
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: convertRows",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: getColumnValue",
+        "material-tracking:tracking/station_specs.py :: fetch_specs_by_name",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SmartsheetOrderCatalog.cs :: SmartsheetOrderCatalog.Field",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "material-tracking:api.py :: _session_dict",
+        "material-tracking:tracking/rtls_storage.py :: rtls_storage",
+        "material-tracking:api.py :: _drawings_by_epc",
+        "material-tracking:tracking/rtls_lookup.py :: zone_mes_map",
+        "material-tracking:dashboard/src/utils/antennaPlacements.js :: placementsToPayload",
+        "material-tracking:tracking/storage.py :: DwellTracker._load_station_names",
+        "material-tracking:api.py :: _work_order_components_by_ibus",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: normalizeRow",
+        "material-tracking:tracking/rtls_lookup.py :: _load_json",
+        "material-tracking:tracking/rtls_lookup.py :: zone_station_map",
+        "material-tracking:dashboard/src/utils/stationPlacements.js :: stationPlacementsToPayload",
+        "material-tracking:RTLS/zoneMappings.json :: (file)"
+      ]
+    },
+    {
+      "id": "bz009",
+      "question": "Where do we read a quantity from the ERP text so the machine's regional settings don't change how it is parsed?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "GetDecimal",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            184,
+            189
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "material-tracking:r41/parse_r41.py :: parse_r41_text",
+        "material-tracking:dashboard/src/utils/parseEpc.js :: parseEpc",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.Dimension",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.StandardRate",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.Dimension",
+        "material-tracking:r41/parse_r41.py :: _build_epc",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.StandardRate",
+        "recollect:docs/BACKENDS.md :: (file)",
+        "material-tracking:sim/run.py :: _load_parts",
+        "recollect:AGENTS.md :: (file)",
+        "material-tracking:r41/parse_r41.py :: _parse_istk",
+        "material-tracking:dashboard/src/utils/machineRegions.js :: mesToStation",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "material-tracking:r41/parse_r41.py :: parse_r41_file",
+        "recollect:CLAUDE.md :: (file)",
+        "material-tracking:sim/seed_test_wo.py :: _build_epc",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.ToCents",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.Money",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.ToDollars",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.ToDollars"
+      ]
+    },
+    {
+      "id": "bz010",
+      "question": "What fields does the shipment information we send back to the support desk contain?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Models/ZendeskModels.cs",
+          "symbol": "ZendeskShipment",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            5,
+            24
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/appsettings.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "recollect:docs/BACKENDS.md :: (file)",
+        "material-tracking:RTLS/zoneMappings.json :: (file)",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "material-tracking:r41/parse_r41.py :: _parse_istk",
+        "material-tracking:RTLS/zoneNames.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation"
+      ]
+    }
+  ]
+}

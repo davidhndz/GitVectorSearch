@@ -1,0 +1,770 @@
+{
+  "created_at": "2026-11-25T17:16:57+00:00",
+  "label": "splitall_all_qms-repo",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": false,
+  "run": {
+    "git_sha": "58bc103c2d680cd85b6bae32ea4ef5d226e8fe15",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-split-all"
+    },
+    "question_files": {
+      "qms-repo.yaml": "902b1319131c"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 15,
+      "mrr": 0.7555555555555556,
+      "mrr_ci": [
+        0.5888888888888889,
+        0.9
+      ],
+      "recall": {
+        "1": 0.6,
+        "3": 0.9333333333333333,
+        "5": 0.9333333333333333,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=config": {
+      "n": 1,
+      "mrr": 0.5,
+      "mrr_ci": [
+        0.5,
+        0.5
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 5,
+      "mrr": 0.7666666666666667,
+      "mrr_ci": [
+        0.5,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 8,
+      "mrr": 0.75,
+      "mrr_ci": [
+        0.5208333333333334,
+        0.9375
+      ],
+      "recall": {
+        "1": 0.625,
+        "3": 0.875,
+        "5": 0.875,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 1,
+      "mrr": 1.0,
+      "mrr_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 11,
+      "mrr": 0.7727272727272727,
+      "mrr_ci": [
+        0.5909090909090909,
+        0.9545454545454546
+      ],
+      "recall": {
+        "1": 0.6363636363636364,
+        "3": 0.9090909090909091,
+        "5": 0.9090909090909091,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 4,
+      "mrr": 0.7083333333333334,
+      "mrr_ci": [
+        0.41666666666666663,
+        1.0
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "bq001",
+      "question": "How do we get a sign-in token from the CRM using our client id and secret?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Clients/SalesforceAuthClient.cs",
+          "symbol": "GetAccessTokenAsync",
+          "repo": "qms-repo",
+          "lines": [
+            46,
+            119
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/Clients/SalesforceAuthClient.cs :: SalesforceAuthClient.GetAccessTokenAsync",
+        "mes-repo:MES Post/Clients/ProManageAuthClient.cs :: ProManageAuthClient.GetAccessTokenAsync",
+        "drawing-renderer:DrawingEngine/ForgePublisher/Publisher.cs :: Publisher.getBearer",
+        "recollect:docs/BACKENDS.md :: (file)",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/security.py :: AccessTokenValidator",
+        "mes-repo:MES Post/Domain/Models.cs :: AuthToken",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/docs/BACKENDS.md :: (file)",
+        "mes-repo:MES Post/Clients/ProManageAuthClient.cs :: ProManageAuthClient.ProManageAuthClient",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: AuthToken",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.GetJobAsync",
+        "ai-coding-templates:External-Web-Portal-Template/docs/SECURITY.md :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/docs/BACKENDS.md :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Security/CustomerAccess.cs :: SqlCustomerAccess",
+        "ai-coding-templates:External-Web-Portal-Template/README.md :: (file)",
+        "softco-integration:CSI/IDO Custom Assemblies/ue_SoftcoAPI/ue_SoftcoAPI.cs :: ue_SoftcoAPI.Login",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.StartJobAsync",
+        "softco-integration:CSI/IDO Custom Assemblies/ue_SoftcoAPI/ue_SoftcoAPI.cs :: ue_SoftcoAPI.APILogin",
+        "softco-integration:Custom Assembly Testing Framework/Custom Assembly Testing Framework/ue_SoftcoAPI.cs :: ue_SoftcoAPI.Login",
+        "qms-repo:qms-api-functions/Options/SalesforceOptions.cs :: SalesforceOptions",
+        "softco-integration:CSI/IDO Custom Assemblies/ue_SoftcoAPI/ue_SoftcoAPI.cs :: ue_SoftcoAPI.ue_Login"
+      ]
+    },
+    {
+      "id": "bq002",
+      "question": "How long do we wait between checks on a running upload job, and what is the longest wait?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Services/SalesforceBulkJobMonitor.cs",
+          "symbol": "GetDelay",
+          "repo": "qms-repo",
+          "lines": [
+            345,
+            356
+          ]
+        },
+        {
+          "path": "qms-api-functions/Services/SalesforceBulkJobMonitor.cs",
+          "symbol": "PollSchedule",
+          "repo": "qms-repo",
+          "lines": [
+            24,
+            32
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.GetDelay",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.WaitForCompletionAsync",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.UploadCsvAsync",
+        "material-tracking:sim/run.py :: _auto_run",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.StartJobAsync",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.StartJobAsync",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.UploadCsvAsync",
+        "material-tracking:api.py :: analytics",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkService.cs :: SalesforceBulkUpsertService.RunUpsertAsync",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/DrawingJobQueue.cs :: DrawingJobQueue",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.GetJobWithRetryAsync",
+        "qms-repo:qms-api-functions/host.json :: (file)",
+        "ai-coding-templates:Internal-OT-Integration-Template/src/Bobrick.OtIntegration.Worker/Health/IntegrationHealthCheck.cs :: IntegrationHealthCheck",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: SalesforceBulkJob",
+        "material-tracking:sim/operator_move.py :: _worker",
+        "material-tracking:tracking/storage.py :: DwellTracker._sweep_once",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "material-tracking:config.py :: config",
+        "material-tracking:api.py :: _demo_ibus478623_estimate"
+      ]
+    },
+    {
+      "id": "bq003",
+      "question": "Where do we decide whether a finished upload counts as a success and fetch the failure details when some rows failed?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Services/SalesforceBulkJobMonitor.cs",
+          "symbol": "EvaluateCompletionAsync",
+          "repo": "qms-repo",
+          "lines": [
+            280,
+            343
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.EvaluateCompletionAsync",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: BulkJobResult",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkService.cs :: SalesforceBulkUpsertService.RunUpsertAsync",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.GetFailedResultsAsync",
+        "drawing-renderer:DrawingEngine/ForgePublisher/DAReturnStatus.cs :: DAReturnStatus",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: SalesforceBulkJob",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.UploadCsvAsync",
+        "qms-repo:qms-api-functions/Services/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.WaitForCompletionAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.GetFailedResultsAsync",
+        "qms-repo:README.md :: (file)",
+        "ai-coding-templates:Internal-OT-Integration-Template/src/Bobrick.OtIntegration.Worker/Health/IntegrationHealthState.cs :: IntegrationHealthState.MarkPollSucceeded",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.StartJobAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.UploadCsvAsync",
+        "ai-coding-templates:Internal-OT-Integration-Template/src/Bobrick.OtIntegration.Worker/Health/IntegrationHealthState.cs :: IntegrationHealthState.MarkPollFailed"
+      ]
+    },
+    {
+      "id": "bq004",
+      "question": "Where do we try again when asking the CRM for a job's current state fails?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Services/SalesforceBulkJobMonitor.cs",
+          "symbol": "GetJobWithRetryAsync",
+          "repo": "qms-repo",
+          "lines": [
+            217,
+            278
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.GetJobWithRetryAsync",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: SalesforceBulkJob",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.GetJobAsync",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.EvaluateCompletionAsync",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.WaitForCompletionAsync",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.GetJobAsync",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: BulkJobResult",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.StartJobAsync",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.CreateJobAsync",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.GetFailedResultsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.GetFailedResultsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.StartJobAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync"
+      ]
+    },
+    {
+      "id": "bq005",
+      "question": "Where do we split one line of comma-separated text into fields without breaking quoted commas?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Clients/SalesforceBulkClient.cs",
+          "symbol": "SplitCsvLine",
+          "repo": "qms-repo",
+          "lines": [
+            397,
+            423
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "qms-repo:qms-api-functions/CsvMapper/CsvUtils.cs :: CsvUtils",
+        "material-tracking:r41/parse_r41.py :: _kv_block",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.SplitCsvLine",
+        "material-tracking:r41/parse_r41.py :: _parse_istk",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.WrapAscii",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.WrapAscii",
+        "material-tracking:r41/parse_r41.py :: _split_semi",
+        "material-tracking:r41/parse_r41.py :: parse_r41_text",
+        "material-tracking:api.py :: _drawing_label",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.Normalize",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.Dimension",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.Normalize",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.Dimension",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: formatSpecialMaterials",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: csvEscape",
+        "recollect:src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.CellValue",
+        "material-tracking:r41/parse_r41.py :: parse_r41",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.CellValue",
+        "material-tracking:r41/parse_r41.py :: parse_r41_file"
+      ]
+    },
+    {
+      "id": "bq006",
+      "question": "How do we boil many row error messages down to one short line, merging repeats and cutting it to a maximum length?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Clients/SalesforceBulkClient.cs",
+          "symbol": "BuildErrorSummary",
+          "repo": "qms-repo",
+          "lines": [
+            425,
+            445
+          ]
+        }
+      ],
+      "rank": 6,
+      "top": [
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: shortDrawingLabel",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: collapseTennonerMachines",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: StationSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "material-tracking:tracking/listener.py :: _group_reads",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.BuildErrorSummary",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: shortStation",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: normalizeRow",
+        "mes-repo:MES Post/Domain/Models.cs :: ErrorDetail",
+        "material-tracking:api.py :: _build_attention_items",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: csvEscape",
+        "material-tracking:tracking/rtls_viewer.py :: divider",
+        "material-tracking:api.py :: _build_drawing_analytics",
+        "material-tracking:api.py :: _drawing_label",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/ai_adapter.py :: AIExplanationResponse",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: StationSettingsPage",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: formatSpecialMaterials",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "material-tracking:r41/parse_r41.py :: _format_tag",
+        "material-tracking:api.py :: _build_parts_summary"
+      ]
+    },
+    {
+      "id": "bq007",
+      "question": "Where do we wrap values in quotes and double any quote characters to make a line of upload text?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/CsvMapper/CsvUtils.cs",
+          "symbol": "Csv",
+          "repo": "qms-repo",
+          "lines": [
+            14,
+            21
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/CsvMapper/CsvUtils.cs :: CsvUtils",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.WrapAscii",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.WrapAscii",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.BasicPdf",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.BasicPdf",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/docs/API-CONTRACT.md :: (file)",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: csvEscape",
+        "recollect:docs/API-CONTRACT.md :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.XmlEscape",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.XmlEscape",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.SplitCsvLine",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SaveUpliftAsync",
+        "recollect:src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SaveUpliftAsync",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.Add",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.UploadCsvAsync",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.Add",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SendAsync",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteRules.cs :: QuoteRules.Normalize",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/DbQuoteService.cs :: DbQuoteService.ResolveUplift",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/DbQuoteService.cs :: DbQuoteService.SaveUpliftAsync"
+      ]
+    },
+    {
+      "id": "bq008",
+      "question": "Where do we build the list of unique product families to upload, leaving out obsolete items and always adding a generic one?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs",
+          "symbol": "Build",
+          "repo": "qms-repo",
+          "lines": [
+            11,
+            45
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs :: PartFamilyCsvBuilder",
+        "qms-repo:qms-api-functions/CsvMapper/PartCsvBuilder.cs :: PartCsvBuilder",
+        "material-tracking:api.py :: _work_order_components_by_ibus",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary",
+        "material-tracking:sim/simulate_ibus478623.py :: _build_order",
+        "material-tracking:RTLS/zoneMappings.json :: (file)",
+        "mes-repo:MES Post/JsonMapper/ItemJsonBuilder.cs :: ItemJsonBuilder",
+        "material-tracking:RTLS/zoneNames.json :: (file)",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: IbusOrdersSidebar",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "material-tracking:dashboard/src/utils/machineRegions.js :: machineRegions",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder.BuildJobs",
+        "material-tracking:api.py :: api",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: collectMachines"
+      ]
+    },
+    {
+      "id": "bq009",
+      "question": "Where do we write a record of each sync's outcome, counts and errors to the database?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Repository/AzureRepository.cs",
+          "symbol": "InsertLogAsync",
+          "repo": "qms-repo",
+          "lines": [
+            27,
+            136
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "material-tracking:tracking/rtls_storage.py :: record_zone_event",
+        "qms-repo:qms-api-functions/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "material-tracking:tracking/rtls_storage.py :: sync_zone_presence_from_db",
+        "material-tracking:database/migrate.py :: _m016_tenoner_return_count",
+        "material-tracking:api.py :: reset_sessions",
+        "material-tracking:database/migrate.py :: _m009_operator_current_zone",
+        "material-tracking:tracking/storage.py :: DwellTracker._maybe_increment_tenoner_return",
+        "ai-coding-templates:Internal-OT-Integration-Template/src/Bobrick.OtIntegration.Worker/Storage/SqlEventStore.cs :: SqlEventStore.SaveBatchAsync",
+        "qms-repo:qms-api-functions/Services/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.LogSkippedAsync",
+        "material-tracking:api.py :: _direct_emit",
+        "mes-repo:README.md :: (file)",
+        "material-tracking:tracking/rtls_live.py :: hydrate_zone_presence",
+        "material-tracking:api.py :: _background_poll",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "ai-coding-templates:Internal-OT-Integration-Template/README.md :: (file)",
+        "qms-repo:README.md :: (file)",
+        "material-tracking:tracking/rtls_storage.py :: _conn",
+        "material-tracking:api.py :: api",
+        "material-tracking:database/migrate.py :: _m011_assignment_zone_snapshot",
+        "material-tracking:tracking/storage.py :: DwellTracker.__init__"
+      ]
+    },
+    {
+      "id": "bq010",
+      "question": "What do we record when there turned out to be nothing to send for a record type?",
+      "type": "vague",
+      "holdout": true,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Services/BulkUpsertPipelineService.cs",
+          "symbol": "LogSkippedAsync",
+          "repo": "qms-repo",
+          "lines": [
+            278,
+            308
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/Services/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.LogSkippedAsync",
+        "material-tracking:tracking/rtls_storage.py :: record_zone_event",
+        "material-tracking:tracking/sewio_client.py :: _handle_message",
+        "material-tracking:tracking/rtls_live.py :: record_zone_event",
+        "mes-repo:MES Post/Domain/Models.cs :: ErrorDetail",
+        "material-tracking:tracking/rtls_storage.py :: record_position",
+        "material-tracking:api.py :: _build_attention_items",
+        "material-tracking:sim/simulate_line.py :: _evict_other_operators",
+        "material-tracking:sim/simulate_ibus478623.py :: _evict_other_operators",
+        "material-tracking:api.py :: _direct_emit",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "material-tracking:tracking/rtls_live.py :: record_position",
+        "material-tracking:tracking/storage.py :: DwellTracker._maybe_increment_tenoner_return",
+        "material-tracking:tracking/rtls_live.py :: hydrate_zone_presence",
+        "material-tracking:tracking/storage.py :: DwellTracker.ingest_batch",
+        "material-tracking:r41/parse_r41.py :: _build_epc",
+        "material-tracking:sim/run.py :: _inject",
+        "zendesk-co-shipments:host.json :: (file)",
+        "material-tracking:dashboard/src/utils/machineRegions.js :: operatorRecord",
+        "material-tracking:sim/seed_test_wo.py :: _notify"
+      ]
+    },
+    {
+      "id": "bq011",
+      "question": "What rules apply to the look-back hours, number of status checks and number of retries for uploads?",
+      "type": "config",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Options/BulkUpsertOptionsValidator.cs",
+          "symbol": "Validate",
+          "repo": "qms-repo",
+          "lines": [
+            13,
+            40
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "qms-repo:qms-api-functions/Options/BulkUpsertOptions.cs :: BulkUpsertOptions",
+        "qms-repo:qms-api-functions/Options/BulkUpsertOptionsValidator.cs :: BulkUpsertOptionsValidator",
+        "material-tracking:sim/simulate_ibus478623.py :: _post",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.GetJobWithRetryAsync",
+        "material-tracking:dashboard/src/api.js :: apiFetch",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/security.py :: RateLimitExceeded",
+        "qms-repo:qms-api-functions/host.json :: (file)",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/appsettings.Development.json :: (file)",
+        "material-tracking:api.py :: analytics",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "material-tracking:tracking/listener.py :: run_health_check",
+        "ai-coding-templates:Internal-OT-Integration-Template/src/Bobrick.OtIntegration.Worker/appsettings.json :: (file)",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/appsettings.json :: (file)",
+        "ai-coding-templates:Internal-OT-Integration-Template/README.md :: (file)",
+        "material-tracking:api.py :: api",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheckHttp",
+        "mes-repo:MES Post/Domain/Models.cs :: StatusCheckSummary",
+        "material-tracking:tracking/rtls_viewer.py :: run_health_check",
+        "drawing-renderer:DrawingEngine/DrawingRendererWorker/appsettings.json :: (file)"
+      ]
+    },
+    {
+      "id": "bq012",
+      "question": "Which entry point takes a web request, puts a run on a queue and hands the caller an identifier in the response header?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Functions/BulkUpsertOnDemand.cs",
+          "symbol": "BulkUpsertHttp",
+          "repo": "qms-repo",
+          "lines": [
+            43,
+            111
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.QueueMessage",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.RunQueue",
+        "material-tracking:tracking/listener.py :: listener",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "qms-repo:qms-api-functions/host.json :: (file)",
+        "material-tracking:tracking/listener.py :: run_http",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.QueueMessage",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheckHttp",
+        "material-tracking:sim/simulate_ibus478623.py :: _post_async",
+        "material-tracking:sim/simulate_line.py :: _post_async",
+        "material-tracking:sim/seed_test_wo.py :: _notify",
+        "material-tracking:tracking/sewio_client.py :: _run_loop",
+        "material-tracking:api.py :: notify_clients",
+        "material-tracking:sim/run.py :: _notify_dashboard",
+        "material-tracking:sim/simulate_line.py :: _post",
+        "material-tracking:tracking/sewio_client.py :: _thread_main",
+        "material-tracking:sim/simulate_ibus478623.py :: _notify_dashboard_async"
+      ]
+    },
+    {
+      "id": "bq013",
+      "question": "Which function picks a queued message up and starts the sync, logging how many times it has been retried?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Functions/BulkUpsertOnDemand.cs",
+          "symbol": "RunQueue",
+          "repo": "qms-repo",
+          "lines": [
+            113,
+            212
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "material-tracking:sim/simulate_ibus478623.py :: _post",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.RunQueue",
+        "qms-repo:qms-api-functions/host.json :: (file)",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.GetJobWithRetryAsync",
+        "material-tracking:sim/simulate_ibus478623.py :: _post_async",
+        "material-tracking:sim/simulate_line.py :: _post_async",
+        "material-tracking:tracking/sewio_client.py :: _run_loop",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.RunAsync",
+        "material-tracking:dashboard/src/api.js :: apiFetch",
+        "mes-repo:README.md :: (file)",
+        "material-tracking:sim/seed_test_wo.py :: _notify",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.QueueMessage",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "material-tracking:tracking/sewio_client.py :: start",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks"
+      ]
+    },
+    {
+      "id": "bq014",
+      "question": "Which function starts the sync on a timer and logs success or failure with the elapsed time?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Functions/BulkUpsertScheduled.cs",
+          "symbol": "RunAsync",
+          "repo": "qms-repo",
+          "lines": [
+            21,
+            75
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.RunAsync",
+        "material-tracking:sim/run.py :: _auto_run",
+        "mes-repo:README.md :: (file)",
+        "material-tracking:dashboard/src/components/DwellTimer.jsx :: DwellTimer",
+        "material-tracking:api.py :: _direct_emit",
+        "drawing-renderer:DrawingEngine/ForgePublisher/Publisher.cs :: Publisher.timerCallback",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.Run",
+        "material-tracking:sim/simulate_line.py :: _post_async",
+        "material-tracking:tracking/rtls_storage.py :: sync_zone_presence_from_db",
+        "material-tracking:sim/simulate_ibus478623.py :: _post_async",
+        "material-tracking:sim/seed_test_wo.py :: _notify",
+        "qms-repo:qms-api-functions/Functions/readme.md :: (file)",
+        "material-tracking:sim/simulate_ibus478623.py :: _post",
+        "material-tracking:sim/simulate_ibus478623.py :: _zone_event",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkJobMonitor.cs :: SalesforceBulkJobMonitor.GetDelay",
+        "material-tracking:api.py :: _background_poll",
+        "material-tracking:tracking/sewio_client.py :: start",
+        "material-tracking:sim/simulate_ibus478623.py :: simulate_ibus478623",
+        "material-tracking:api.py :: api"
+      ]
+    },
+    {
+      "id": "bq015",
+      "question": "Where do we send the prepared upload text to the CRM and reject it when it is empty?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "qms-repo",
+      "expected": [
+        {
+          "path": "qms-api-functions/Clients/SalesforceBulkClient.cs",
+          "symbol": "UploadCsvAsync",
+          "repo": "qms-repo",
+          "lines": [
+            147,
+            215
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.UploadCsvAsync",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.UploadCsvAsync",
+        "recollect:src/Thrislington.Quoting.Web/Pages/Admin/Pricing.cshtml.cs :: PricingModel",
+        "qms-repo:qms-api-functions/Services/SalesforceBulkService.cs :: SalesforceBulkUpsertService.RunUpsertAsync",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Pages/Admin/Pricing.cshtml.cs :: PricingModel",
+        "qms-repo:qms-api-functions/Clients/SalesforceBulkClient.cs :: SalesforceBulkClient.StartJobAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "ai-coding-templates:Internal-AI-Engineering-Template/CLAUDE.md :: (file)",
+        "qms-repo:qms-api-functions/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "recollect:src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SendAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "qms-repo:qms-api-functions/Contracts/ISalesforceBulkClient.cs :: ISalesforceBulkClient.StartJobAsync",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/docs/API-CONTRACT.md :: (file)",
+        "drawing-renderer:DrawingEngine/ForgePublisher/Publisher.cs :: Publisher.PostToBucketAsync",
+        "recollect:docs/API-CONTRACT.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/ai_adapter.py :: AIExplanationResponse",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse"
+      ]
+    }
+  ]
+}

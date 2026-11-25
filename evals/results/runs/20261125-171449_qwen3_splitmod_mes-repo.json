@@ -1,0 +1,867 @@
+{
+  "created_at": "2026-11-25T17:14:49+00:00",
+  "label": "splitmod_mes-repo",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": true,
+  "run": {
+    "git_sha": "58bc103c2d680cd85b6bae32ea4ef5d226e8fe15",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-split-mod"
+    },
+    "question_files": {
+      "mes-repo.yaml": "ba0d30df007e"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 17,
+      "mrr": 0.6916221033868093,
+      "mrr_ci": [
+        0.5499108734402851,
+        0.8431372549019608
+      ],
+      "recall": {
+        "1": 0.47058823529411764,
+        "3": 0.9411764705882353,
+        "5": 0.9411764705882353,
+        "10": 0.9411764705882353,
+        "20": 1.0
+      }
+    },
+    "type=config": {
+      "n": 1,
+      "mrr": 0.5,
+      "mrr_ci": [
+        0.5,
+        0.5
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 1,
+      "mrr": 0.09090909090909091,
+      "mrr_ci": [
+        0.09090909090909091,
+        0.09090909090909091
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 5,
+      "mrr": 0.6666666666666667,
+      "mrr_ci": [
+        0.4333333333333333,
+        0.9
+      ],
+      "recall": {
+        "1": 0.4,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 9,
+      "mrr": 0.7592592592592592,
+      "mrr_ci": [
+        0.5740740740740741,
+        0.9444444444444444
+      ],
+      "recall": {
+        "1": 0.5555555555555556,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 1,
+      "mrr": 1.0,
+      "mrr_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 12,
+      "mrr": 0.702020202020202,
+      "mrr_ci": [
+        0.5214646464646465,
+        0.875
+      ],
+      "recall": {
+        "1": 0.5,
+        "3": 0.9166666666666666,
+        "5": 0.9166666666666666,
+        "10": 0.9166666666666666,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 5,
+      "mrr": 0.6666666666666667,
+      "mrr_ci": [
+        0.4333333333333333,
+        0.9
+      ],
+      "recall": {
+        "1": 0.4,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "bm001",
+      "question": "How do we get a permission token from the manufacturing system by first discovering its sign-in endpoint?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Clients/ProManageAuthClient.cs",
+          "symbol": "GetAccessTokenAsync",
+          "repo": "mes-repo",
+          "lines": [
+            36,
+            80
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Clients/ProManageAuthClient.cs :: ProManageAuthClient.GetAccessTokenAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Domain/Models.cs :: AuthToken",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SendRequestAsync",
+        "mes-repo:MES Post/Clients/ProManageAuthClient.cs :: ProManageAuthClient.ProManageAuthClient",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.ProManageIntegrationClient",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.BulkUpsertPipelineService",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SytelineRepository",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync"
+      ]
+    },
+    {
+      "id": "bm002",
+      "question": "How do we check that the manufacturing system is reachable without creating any real records?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Clients/ProManageIntegrationClient.cs",
+          "symbol": "CheckHealthAsync",
+          "repo": "mes-repo",
+          "lines": [
+            266,
+            354
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Domain/Models.cs :: MesRunRecord",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetActiveJobsAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheckHttp",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: StatusCheckSummary"
+      ]
+    },
+    {
+      "id": "bm003",
+      "question": "Where do we ask the manufacturing system how a previously queued submission is getting on?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Clients/ProManageIntegrationClient.cs",
+          "symbol": "GetStatusAsync",
+          "repo": "mes-repo",
+          "lines": [
+            191,
+            261
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetActiveJobsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SendRequestAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync"
+      ]
+    },
+    {
+      "id": "bm004",
+      "question": "Where do we store the new state and the number of processed records for a run in the database?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Repository/AzureRepository.cs",
+          "symbol": "UpdateMesStatusAsync",
+          "repo": "mes-repo",
+          "lines": [
+            37,
+            122
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Domain/Models.cs :: MesRunRecord",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetActiveJobsAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.QueueMessage",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse",
+        "mes-repo:MES Post/Domain/Models.cs :: StatusCheckSummary",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync"
+      ]
+    },
+    {
+      "id": "bm005",
+      "question": "Where do we load the runs that have not finished yet from the database?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Repository/AzureRepository.cs",
+          "symbol": "GetActiveJobsAsync",
+          "repo": "mes-repo",
+          "lines": [
+            124,
+            177
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "mes-repo:MES Post/Domain/Models.cs :: MesRunRecord",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetActiveJobsAsync",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.Run",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Domain/Models.cs :: StatusCheckSummary",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheckHttp",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertOnDemand",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp"
+      ]
+    },
+    {
+      "id": "bm006",
+      "question": "Where do we load the list that maps operations to shop-floor stations?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Repository/AzureRepository.cs",
+          "symbol": "GetStationsAsync",
+          "repo": "mes-repo",
+          "lines": [
+            280,
+            343
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder.BuildJobs",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Settings/SytelineOptions.cs :: SytelineOptions",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/JsonMapper/ItemJsonBuilder.cs :: ItemJsonBuilder",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Program.cs :: (file)",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetActiveJobsAsync",
+        "mes-repo:MES Post/Settings/ProManageOptions.cs :: ProManageOptions",
+        "mes-repo:MES Post/Settings/SytelineOptionsValidator.cs :: SytelineOptionsValidator.Validate",
+        "mes-repo:MES Post/Domain/MESJobStation.cs :: MESJobStation",
+        "mes-repo:MES Post/Program.cs :: (file)",
+        "mes-repo:MES Post/Properties/ServiceDependencies/integr8-mes-post-v1 - Zip Deploy/profile.arm.json :: (file)",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Domain/Models.cs :: Operation",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse"
+      ]
+    },
+    {
+      "id": "bm007",
+      "question": "Where do we write a row describing the outcome of each batch we send to the database log?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Repository/AzureRepository.cs",
+          "symbol": "InsertLogAsync",
+          "repo": "mes-repo",
+          "lines": [
+            179,
+            278
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.BulkUpsertPipelineService",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Domain/Models.cs :: MesRunRecord",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.QueueMessage",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder.BuildJobs"
+      ]
+    },
+    {
+      "id": "bm008",
+      "question": "Where do we pick up recently changed parts from the ERP, convert them and submit them to the manufacturing system?",
+      "type": "near_duplicate",
+      "holdout": true,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Service/BulkUpsertPipelineService.cs",
+          "symbol": "ProcessItems",
+          "repo": "mes-repo",
+          "lines": [
+            95,
+            188
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetLastUpdateTimestamp",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.BulkUpsertPipelineService",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Domain/Models.cs :: JobDto",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: Job",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SendRequestAsync"
+      ]
+    },
+    {
+      "id": "bm009",
+      "question": "Where do we gather changed jobs together with their operations and station mappings and submit them?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Service/BulkUpsertPipelineService.cs",
+          "symbol": "ProcessJobs",
+          "repo": "mes-repo",
+          "lines": [
+            193,
+            299
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder.BuildJobs",
+        "mes-repo:MES Post/Domain/MESJobStation.cs :: MESJobStation",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.BulkUpsertPipelineService",
+        "mes-repo:MES Post/Domain/Models.cs :: JobDto",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertOnDemand",
+        "mes-repo:MES Post/Properties/serviceDependencies.json :: (file)",
+        "mes-repo:MES Post/Properties/serviceDependencies.local.json :: (file)",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Settings/SytelineOptions.cs :: SytelineOptions",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetActiveJobsAsync",
+        "mes-repo:MES Post/Properties/ServiceDependencies/integr8-mes-post-v1 - Zip Deploy/profile.arm.json :: (file)",
+        "mes-repo:MES Post/Domain/Models.cs :: Operation",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse"
+      ]
+    },
+    {
+      "id": "bm010",
+      "question": "How do we go through every unfinished run and ask what its current processing state is?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Functions/CheckStatus.cs",
+          "symbol": "ProcessStatusChecks",
+          "repo": "mes-repo",
+          "lines": [
+            87,
+            305
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Domain/Models.cs :: MesRunRecord",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.Run",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetActiveJobsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Domain/Models.cs :: StatusCheckSummary",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.QueueMessage",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync"
+      ]
+    },
+    {
+      "id": "bm011",
+      "question": "Which entry point lets someone run the status check on demand over the web instead of waiting for the schedule?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Functions/CheckStatus.cs",
+          "symbol": "StatusCheckHttp",
+          "repo": "mes-repo",
+          "lines": [
+            42,
+            65
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.Run",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheckHttp",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: StatusCheckSummary",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Domain/Models.cs :: MesRunRecord",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SendRequestAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Properties/serviceDependencies.json :: (file)",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertOnDemand",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack"
+      ]
+    },
+    {
+      "id": "bm012",
+      "question": "Which function kicks off the sync automatically at a configured time and logs how long it took?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Functions/BulkUpsertScheduled.cs",
+          "symbol": "BulkUpsertTimer",
+          "repo": "mes-repo",
+          "lines": [
+            19,
+            88
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetLastUpdateTimestamp",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertScheduled",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertOnDemand",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.Run",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.QueueMessage",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheckHttp",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Properties/ServiceDependencies/integr8-mes-post-v1 - Zip Deploy/profile.arm.json :: (file)"
+      ]
+    },
+    {
+      "id": "bm013",
+      "question": "Where do we link each job to its operations and each operation to the station it runs on?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/JsonMapper/JobJsonBuilder.cs",
+          "symbol": "BuildJobs",
+          "repo": "mes-repo",
+          "lines": [
+            6,
+            91
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/JsonMapper/JobJsonBuilder.cs :: JobJsonBuilder.BuildJobs",
+        "mes-repo:MES Post/Domain/MESJobStation.cs :: MESJobStation",
+        "mes-repo:MES Post/Domain/Models.cs :: Operation",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Domain/Models.cs :: JobDto",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetStationsAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: Job",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.BulkUpsertPipelineService",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.ProcessStatusChecks",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.GetActiveJobsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Settings/SytelineOptions.cs :: SytelineOptions",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertOnDemand",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertQueue"
+      ]
+    },
+    {
+      "id": "bm014",
+      "question": "What rule applies to the number of hours we look back when fetching recent ERP changes?",
+      "type": "config",
+      "holdout": true,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Settings/SytelineOptionsValidator.cs",
+          "symbol": "ValidateUpdateWindowHours",
+          "repo": "mes-repo",
+          "lines": [
+            87,
+            109
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetLastUpdateTimestamp",
+        "mes-repo:MES Post/Settings/SytelineOptionsValidator.cs :: SytelineOptionsValidator.ValidateUpdateWindowHours",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:MES Post/Settings/SytelineOptions.cs :: SytelineOptions",
+        "mes-repo:MES Post/Domain/Models.cs :: ProManageJobResponse",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SytelineRepository",
+        "mes-repo:MES Post/Domain/Models.cs :: ErrorDetail",
+        "mes-repo:MES Post/Settings/SytelineOptionsValidator.cs :: SytelineOptionsValidator.Validate",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/host.json :: (file)",
+        "mes-repo:MES Post/Domain/Models.cs :: Job",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SendRequestAsync"
+      ]
+    },
+    {
+      "id": "bm015",
+      "question": "How do we compute the earliest change time to query from, expressed in Pacific time?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Repository/SytelineRepository.cs",
+          "symbol": "GetLastUpdateTimestamp",
+          "repo": "mes-repo",
+          "lines": [
+            82,
+            87
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetJobsAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetLastUpdateTimestamp",
+        "mes-repo:MES Post/Domain/Models.cs :: DorukStatusResponse",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetItemsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetOperationsAsync",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertScheduled.cs :: BulkUpsertScheduled.BulkUpsertTimer",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Functions/CheckStatus.cs :: StatusCheck.StatusCheck",
+        "mes-repo:MES Post/Domain/Models.cs :: Job",
+        "mes-repo:MES Post/Domain/Models.cs :: JobDto",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.QueueMessage",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "mes-repo:MES Post/Domain/Models.cs :: StatusCheckSummary",
+        "mes-repo:MES Post/Settings/SytelineOptionsValidator.cs :: SytelineOptionsValidator.ValidateUpdateWindowHours"
+      ]
+    },
+    {
+      "id": "bm016",
+      "question": "Where does the app refuse to start when the manufacturing system connection settings are wrong?",
+      "type": "module",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Program.cs",
+          "symbol": "ProManageOptions validation",
+          "repo": "mes-repo",
+          "lines": [
+            47,
+            52
+          ]
+        },
+        {
+          "path": "MES Post/Settings/ProManageOptionsValidator.cs",
+          "symbol": "Validate",
+          "repo": "mes-repo",
+          "lines": [
+            14,
+            73
+          ]
+        }
+      ],
+      "rank": 11,
+      "top": [
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Properties/serviceDependencies.local.json :: (file)",
+        "mes-repo:MES Post/Properties/serviceDependencies.json :: (file)",
+        "mes-repo:MES Post/Properties/launchSettings.json :: (file)",
+        "mes-repo:MES Post/Domain/ProManageApiException.cs :: ProManageConnectionException",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.AzureRepository",
+        "mes-repo:MES Post/host.json :: (file)",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SendRequestAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.ProManageIntegrationClient",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Program.cs :: (file)",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SytelineRepository",
+        "mes-repo:MES Post/Settings/SqlOptions.cs :: SqlOptions",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessItems",
+        "mes-repo:MES Post/Clients/ProManageAuthClient.cs :: ProManageAuthClient.ProManageAuthClient",
+        "mes-repo:MES Post/Settings/SytelineOptionsValidator.cs :: SytelineOptionsValidator.AddRequired",
+        "mes-repo:README.md :: (file)",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.ProcessJobs",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.GetStatusAsync"
+      ]
+    },
+    {
+      "id": "bm017",
+      "question": "Where do we add the gateway subscription key to requests sent to the ERP?",
+      "type": "vague",
+      "holdout": false,
+      "repo": "mes-repo",
+      "expected": [
+        {
+          "path": "MES Post/Repository/SytelineRepository.cs",
+          "symbol": "AddApimHeaders",
+          "repo": "mes-repo",
+          "lines": [
+            461,
+            465
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.AddApimHeaders",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SendRequestAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.SendAndTrack",
+        "mes-repo:MES Post/Properties/ServiceDependencies/integr8-mes-post-v1 - Zip Deploy/profile.arm.json :: (file)",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.SytelineRepository",
+        "mes-repo:MES Post/Properties/ServiceDependencies/integr8-mes-post-v1 - Zip Deploy/profile.arm.json :: (file)",
+        "mes-repo:MES Post/Settings/SytelineOptions.cs :: SytelineOptions",
+        "mes-repo:MES Post/Service/BulkUpsertPipelineService.cs :: BulkUpsertPipelineService.RunAsync",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.ProManageIntegrationClient",
+        "mes-repo:MES Post/Clients/ProManageAuthClient.cs :: ProManageAuthClient.ProManageAuthClient",
+        "mes-repo:MES Post/Clients/ProManageIntegrationClient.cs :: ProManageIntegrationClient.CheckHealthAsync",
+        "mes-repo:MES Post/Settings/ProManageOptionsValidator.cs :: ProManageOptionsValidator.AddRequired",
+        "mes-repo:MES Post/Functions/BulkUpsertOnDemand.cs :: BulkUpsertOnDemand.BulkUpsertHttp",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.UpdateMesStatusAsync",
+        "mes-repo:MES Post/Settings/SytelineOptionsValidator.cs :: SytelineOptionsValidator.AddRequired",
+        "mes-repo:MES Post/Properties/serviceDependencies.local.json :: (file)",
+        "mes-repo:MES Post/Domain/MESJobStation.cs :: MESJobStation",
+        "mes-repo:MES Post/Properties/serviceDependencies.json :: (file)",
+        "mes-repo:MES Post/Repository/AzureRepository.cs :: AzureRepository.InsertLogAsync",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.GetLastUpdateTimestamp"
+      ]
+    }
+  ]
+}
