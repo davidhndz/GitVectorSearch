@@ -7,3 +7,34 @@ repos:
     path: 'C:\Users\david.hernandez\source\repos\InteGr8_QMS'
     description: "C# Azure Functions service syncing Syteline (CSI) data to the QMS (ComplianceQuest on Salesforce) with bulk upserts, logging runs to Azure SQL."
     exclude: []
+  # Added 2026-11-23. Descriptions are drafts written from each repo's README and layout: review them.
+  - name: drawing-renderer
+    path: 'C:\Users\david.hernandez\source\repos\DrawingRenderer'
+    description: "C# rendering engine that takes a JSON payload and produces DXF and/or PDF drawings, using Autodesk RealDWG and CadLib."
+    exclude: []
+  # DrawingRendererContent is deliberately not indexed: its only indexable files are 22 test payload JSONs
+  # (about 590 chunks of data, 945k characters); the real content is .dwg/.docx/.pdf, which are not indexed.
+  - name: zendesk-co-shipments
+    path: 'C:\Users\david.hernandez\source\repos\Zendesk_COShipments'
+    description: "C# Azure Function (GetShipmentStatusFunction) that looks up customer-order shipment status for Zendesk, with mapping and model classes."
+    exclude: []
+  - name: ai-coding-templates
+    path: 'C:\Users\david.hernandez\source\repos\AI-Assisted-Coding-Templates'
+    description: "Starter templates for new apps: external web portal, internal AI engineering (Python), internal OT integration, and internal ASP.NET data-entry app, plus guidance docs."
+    exclude: []
+  - name: thrs-customer-portal
+    path: 'C:\Users\david.hernandez\source\repos\THRS_Customer_Portal'
+    description: "React (JSX) customer portal front end for Thrislington, including order tracking search components."
+    exclude: []
+  - name: material-tracking
+    path: 'C:\Users\david.hernandez\source\repos\material_tracking'
+    description: "Python API and React dashboard (proof of concept) tracking RFID-tagged parts and operator badges through production stations: Zebra RFID reader, Sewio RTLS, Cut Rite .R41 work orders, dwell-time analytics."
+    exclude: []
+  - name: recollect
+    path: 'C:\Users\david.hernandez\source\repos\ReCollect'
+    description: "C# ASP.NET internal web app starter for collecting manufacturing rework data; still contains template demo code and is not approved for production."
+    exclude: []
+  - name: softco-integration
+    path: 'C:\Users\david.hernandez\source\repos\SoftCo-Integration'
+    description: "C# CSI (SyteLine) custom assembly testing framework for the SoftCo integration, with XML config and referenced DLLs."
+    exclude: []
