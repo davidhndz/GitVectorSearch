@@ -38,7 +38,7 @@ See the README for setup. Common tasks:
 ```powershell
 .venv\Scripts\codesearch.exe index --all            # incremental; --force after a chunker change
 .venv\Scripts\codesearch.exe search "how do we get a token" --repo mes-repo
-.venv\Scripts\python.exe -m pytest -q               # 192 tests, no Ollama needed
+.venv\Scripts\python.exe -m pytest -q               # 198 tests, no Ollama needed
 .venv\Scripts\python.exe scripts\mcp_smoke.py "your question"   # real stdio MCP round trip
 ```
 
@@ -116,6 +116,10 @@ about 5 points. Do not quote a gain smaller than the bootstrap interval (about p
 - **JS/TS first-class idioms** (arrow-function bindings, `X.prototype.f = function`, wrapper calls such as
   `memo(...)`, JSDoc, decorators) are handled generally, not per framework; `*.d.ts` is not excluded
   because some libraries' public API lives there.
+- **Oversized module code is cut into ~1.5k-character blocks** (Python and JS/TS, `CODESEARCH_SPLIT_MODULES=0`
+  turns it off): it fixed the Material Tracking config questions (0.08 to 0.46 MRR) and lifted THRS, with C# and
+  all other chunks byte-identical. Sub-chunks for very long functions were tried and rejected (no gain over
+  modules alone, worse when no repo is named). See `evals/results/chunk_split.md`.
 - Tuning-run results from these experiments were deleted in the 2026-11 cleanup (they are in git history);
   the table in `docs/eval-plan.md` and `evals/results/boost_sweep.csv` keep the conclusions.
 

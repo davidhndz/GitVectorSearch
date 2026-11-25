@@ -8,10 +8,13 @@ from tree_sitter import Language, Parser
 from typing import Any, cast
 
 from codesearch.config import (
+    BLOCK_TARGET_CHARS,
     FALLBACK_CHUNK_LINES,
     FALLBACK_OVERLAP_LINES,
     MAX_CHUNK_LINES,
+    MODULE_SPLIT_MIN_CHARS,
     SMALL_CONTAINER_LINES,
+    SPLIT_MODULES,
     SUMMARY_KIND_SUFFIX,
     SPLIT_OVERLAP_LINES,
 )
@@ -94,6 +97,51 @@ def _windows(lines, start, end):
         if e >= end:
             return
         s = max(e + 1 - SPLIT_OVERLAP_LINES, s + 1)
+
+
+_COMMENT_ROW = re.compile(r"^\s*(#|//|/\*|\*)")
+
+
+def _chars(lines, start, end) -> int:
+    return sum(len(lines[r]) + 1 for r in range(start, end + 1))
+
+
+def _split_blocks(lines, start, end, target=BLOCK_TARGET_CHARS):
+    """Row ranges (0-based, inclusive) that cover rows start..end in blocks of about `target` characters.
+    A block starts only where a reader would pause: on the first row after blank lines, or on a comment
+    that follows code. When no such row turns up before the block reaches twice the target it is cut
+    at the last one seen (or, with none, at the row itself). Trailing blank rows are left out of a block,
+    and a tail under a third of the target joins the block before it."""
+    def starts_block(i: int) -> bool:
+        cur, prev = lines[i], lines[i - 1]
+        if not cur.strip():
+            return False
+        return not prev.strip() or (bool(_COMMENT_ROW.match(cur)) and not _COMMENT_ROW.match(prev))
+
+    spans: list[tuple[int, int]] = []
+    s, size, last_cut = start, 0, None
+    for i in range(start, end + 1):
+        if i > s and starts_block(i):
+            if size >= target:
+                spans.append((s, i - 1))
+                s, size, last_cut = i, 0, None
+            else:
+                last_cut = i
+        elif i > s and size >= 2 * target:
+            cut = last_cut if last_cut is not None else i
+            spans.append((s, cut - 1))
+            size = _chars(lines, cut, i - 1)
+            s, last_cut = cut, None
+        size += len(lines[i]) + 1
+    spans.append((s, end))
+    if len(spans) > 1 and _chars(lines, *spans[-1]) < target // 3:
+        spans[-2:] = [(spans[-2][0], spans[-1][1])]
+    out = []
+    for a, b in spans:
+        while b > a and not lines[b].strip():
+            b -= 1
+        out.append((a, b))
+    return out
 
 
 _GLUE = re.compile(r"^\s*(import\s.*|from\s+\S+\s+import\s.*|try:|except\b.*:|else:|finally:|if\s.*:|elif\s.*:|with\s.*:|pass|#.*)?\s*$")
@@ -205,6 +253,13 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
         """`continued` is put into the embedded text of every window after the first, so a
         function cut at MAX_CHUNK_LINES still carries its signature there (display code and line
         numbers are not touched)."""
+        if kind == "module" and cfg.split_module_blocks and SPLIT_MODULES and _chars(lines, start, end) > MODULE_SPLIT_MIN_CHARS:
+            # constants, routes and scripts: blocks of about BLOCK_TARGET_CHARS, one vector each
+            for s, e in _split_blocks(lines, start, end):
+                code = "\n".join(lines[s : e + 1])
+                if code.strip():
+                    out.append(Chunk(repo, path, cfg.name, symbol, kind, s + 1, e + 1, code))
+            return
         for s, e in _windows(lines, start, end):
             code = "\n".join(lines[s : e + 1])
             if code.strip():

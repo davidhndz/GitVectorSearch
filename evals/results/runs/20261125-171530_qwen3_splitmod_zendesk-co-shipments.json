@@ -1,0 +1,551 @@
+{
+  "created_at": "2026-11-25T17:15:30+00:00",
+  "label": "splitmod_zendesk-co-shipments",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": true,
+  "run": {
+    "git_sha": "58bc103c2d680cd85b6bae32ea4ef5d226e8fe15",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-split-mod"
+    },
+    "question_files": {
+      "zendesk-co-shipments.yaml": "2dd6ea39cea0"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 10,
+      "mrr": 0.8333333333333334,
+      "mrr_ci": [
+        0.6666666666666667,
+        0.95
+      ],
+      "recall": {
+        "1": 0.7,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=config": {
+      "n": 1,
+      "mrr": 0.3333333333333333,
+      "mrr_ci": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 1,
+      "mrr": 1.0,
+      "mrr_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 1,
+      "mrr": 1.0,
+      "mrr_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 6,
+      "mrr": 0.8333333333333334,
+      "mrr_ci": [
+        0.6666666666666666,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6666666666666666,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 1,
+      "mrr": 1.0,
+      "mrr_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 7,
+      "mrr": 0.8571428571428571,
+      "mrr_ci": [
+        0.7142857142857143,
+        1.0
+      ],
+      "recall": {
+        "1": 0.7142857142857143,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 3,
+      "mrr": 0.7777777777777778,
+      "mrr_ci": [
+        0.3333333333333333,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6666666666666666,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "bz001",
+      "question": "How do we decide whether a customer's order counts as shipped in full or only partly shipped?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "CsiToZendeskMapper.Map",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            24,
+            139
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)"
+      ]
+    },
+    {
+      "id": "bz002",
+      "question": "Where do we convert the ERP's month/day/year date text into year-month-day?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "ToIsoDate",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            191,
+            204
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)"
+      ]
+    },
+    {
+      "id": "bz003",
+      "question": "What timeout and accepted content type do we configure for the outgoing web client used to call the ERP gateway?",
+      "type": "module",
+      "holdout": true,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Program.cs",
+          "symbol": "AddHttpClient csi",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            11,
+            16
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary"
+      ]
+    },
+    {
+      "id": "bz004",
+      "question": "What does the lookup do when the gateway settings are not present in the environment?",
+      "type": "config",
+      "holdout": true,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "GetShipmentStatusFunction.cs",
+          "symbol": "Run",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            21,
+            109
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse"
+      ]
+    },
+    {
+      "id": "bz005",
+      "question": "what happens when the order number doesn't exist",
+      "type": "vague",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "GetShipmentStatusFunction.cs",
+          "symbol": "Run",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            21,
+            109
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)"
+      ]
+    },
+    {
+      "id": "bz006",
+      "question": "Where do we attach the API key to the call that fetches shipment data from the gateway?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "GetShipmentStatusFunction.cs",
+          "symbol": "Run",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            21,
+            109
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate"
+      ]
+    },
+    {
+      "id": "bz007",
+      "question": "Where do we build the reply for an order that has nothing shipped yet?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "Pending",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            141,
+            146
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary"
+      ]
+    },
+    {
+      "id": "bz008",
+      "question": "How do we turn the ERP's rows of name and value pairs into something we can look up by field name?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "ToDictionary",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            148,
+            179
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)"
+      ]
+    },
+    {
+      "id": "bz009",
+      "question": "Where do we read a quantity from the ERP text so the machine's regional settings don't change how it is parsed?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Mapping/CsiToZendeskMapper.cs",
+          "symbol": "GetDecimal",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            184,
+            189
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)"
+      ]
+    },
+    {
+      "id": "bz010",
+      "question": "What fields does the shipment information we send back to the support desk contain?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "zendesk-co-shipments",
+      "expected": [
+        {
+          "path": "Models/ZendeskModels.cs",
+          "symbol": "ZendeskShipment",
+          "repo": "zendesk-co-shipments",
+          "lines": [
+            5,
+            24
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskShipment",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Map",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.Run",
+        "zendesk-co-shipments:GetShipmentStatusFunction.cs :: GetShipmentStatusFunction.GetShipmentStatusFunction",
+        "zendesk-co-shipments:Models/ZendeskModels.cs :: ZendeskOrderShipmentsResponse",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.Pending",
+        "zendesk-co-shipments:host.json :: (file)",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.json :: (file)",
+        "zendesk-co-shipments:Program.cs :: (file)",
+        "zendesk-co-shipments:Properties/serviceDependencies.local.json :: (file)",
+        "zendesk-co-shipments:Zendesk_COShipments.csproj :: (file)",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetString",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.GetDecimal",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToIsoDate",
+        "zendesk-co-shipments:.github/workflows/main_big8-prod-zendesk-co.yml :: (file)",
+        "zendesk-co-shipments:.github/workflows/dev-deploy_big8-dev-zendesk-co.yml :: (file)"
+      ]
+    }
+  ]
+}

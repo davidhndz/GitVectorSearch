@@ -248,3 +248,67 @@ def test_long_python_function_continuation_windows_carry_the_signature():
 def test_short_python_functions_and_csharp_have_no_continuation_context():
     assert all(c.context == "" for c in chunk_file("r", "a.py", "def f(a):\n    return a\n") if c.kind == "function")
     assert all(c.context == "" for c in chunk_file("r", "a.cs", SMALL))
+
+
+# ---------- oversized module code is cut into blocks ----------
+
+from codesearch import chunker  # noqa: E402
+
+
+def _constants_module(n: int = 60) -> str:
+    out = []
+    for i in range(n):
+        if i % 6 == 0:
+            out.append(f"# group {i // 6}: settings that belong together")
+        out.append(f"SETTING_{i} = int(os.getenv('SETTING_{i}', '{i}'))   # what setting {i} does")
+        if i % 6 == 5:
+            out.append("")
+    return "import os\n\n" + "\n".join(out) + "\n"
+
+
+def test_big_module_is_cut_into_blocks_at_blank_lines_and_comments():
+    text = _constants_module()
+    mods = [c for c in chunk_file("r", "cfg.py", text) if c.kind == "module"]
+    assert len(mods) >= 3
+    assert all(m.symbol == "cfg" for m in mods)
+    assert all(len(m.code) < 3 * chunker.BLOCK_TARGET_CHARS for m in mods)
+    assert all(m.code.lstrip().startswith(("SETTING_", "#", "import")) for m in mods)      # never starts mid-statement
+    rows = text.split("\n")
+    for m in mods:
+        assert m.code == "\n".join(rows[m.start_line - 1 : m.end_line])                   # displayed code is the file's lines
+    assert all(a.end_line < b.start_line for a, b in zip(mods, mods[1:]))                  # no overlap
+    covered = "\n".join(m.code for m in mods)
+    assert all(f"SETTING_{i} =" in covered for i in range(60))                             # nothing lost
+
+
+def test_small_module_stays_one_chunk():
+    mods = [c for c in chunk_file("r", "cfg.py", _constants_module(8)) if c.kind == "module"]
+    assert len(mods) == 1
+
+
+def test_module_block_splitting_switch(monkeypatch):
+    monkeypatch.setattr(chunker, "SPLIT_MODULES", False)
+    assert len([c for c in chunk_file("r", "cfg.py", _constants_module()) if c.kind == "module"]) == 1
+
+
+def test_block_without_any_boundary_is_still_cut():
+    text = "TABLE = {\n" + "".join(f"    'key_{i}': {i},\n" for i in range(400)) + "}\n"
+    mods = [c for c in chunk_file("r", "tbl.py", text) if c.kind == "module"]
+    assert len(mods) >= 2 and all(len(m.code) < 4 * chunker.BLOCK_TARGET_CHARS for m in mods)
+
+
+def test_javascript_route_table_is_cut_into_blocks():
+    routes = "".join(
+        f"// route {i}\napp.get('/api/item{i}', (req, res) => {{\n  res.json({{ id: {i}, name: 'item {i}' }});\n}});\n\n"
+        for i in range(60))
+    mods = [c for c in chunk_file("r", "server.js", "const app = express();\n\n" + routes) if c.kind == "module"]
+    assert len(mods) >= 3
+    assert all(m.code.lstrip().startswith(("//", "const app")) for m in mods)
+
+
+def test_csharp_chunks_ignore_module_block_splitting(monkeypatch):
+    cs = "class A {\n" + "".join(f"  // note {i}\n  void M{i}() {{ }}\n\n" for i in range(150)) + "}\n"
+    before = chunk_file("r", "A.cs", cs)
+    monkeypatch.setattr(chunker, "SPLIT_MODULES", False)
+    assert [(c.start_line, c.end_line, c.kind) for c in before] == \
+        [(c.start_line, c.end_line, c.kind) for c in chunk_file("r", "A.cs", cs)]

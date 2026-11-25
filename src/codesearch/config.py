@@ -100,4 +100,14 @@ CONTEXT_ONLY_SUMMARIES = True
 CONTEXT_ONLY_INTERFACES = True
 SUMMARY_KIND_SUFFIX = "_summary"   # chunker marks summary chunks as e.g. "class_summary"
 
+# Oversized module code (Python and JS/TS only, see LanguageConfig.split_module_blocks). Constants, route tables
+# and scripts at the top level of a file become `module` chunks; one 8k-character chunk of 30 settings is a
+# single blurry vector, so a question about one setting loses to smaller chunks about the same topic. A module
+# chunk over MODULE_SPLIT_MIN_CHARS is cut at blank-line / comment boundaries into blocks of about
+# BLOCK_TARGET_CHARS; smaller module chunks stay whole. CODESEARCH_SPLIT_MODULES=0 switches it off.
+# (Sub-chunks for very long functions were tried and rejected: evals/results/chunk_split.md.)
+BLOCK_TARGET_CHARS = 1500
+MODULE_SPLIT_MIN_CHARS = 2200
+SPLIT_MODULES = os.environ.get("CODESEARCH_SPLIT_MODULES", "1") != "0"
+
 EMBED_NUM_CTX = 8192   # context window; low defaults can silently cut long chunks

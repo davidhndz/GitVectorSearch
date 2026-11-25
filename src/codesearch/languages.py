@@ -18,6 +18,7 @@ class LanguageConfig:
     module_chunks: bool = False         # also chunk top-level code that sits outside any definition
     trivia_nodes: frozenset[str] = frozenset()   # top-level nodes that alone do not justify a module chunk
     window_signature_context: bool = False        # windows after the first of a long function get its signature in the embedded text
+    split_module_blocks: bool = False   # cut oversized module chunks into blocks of about BLOCK_TARGET_CHARS (config.py)
     module_glue: bool = False           # drop module-chunk rows that only hold keyword glue (Python try:/else:) once definitions are cut out
     # --- JavaScript / TypeScript: functions that are values, not declarations ---
     function_values: frozenset[str] = frozenset()   # node types of a function used as a value (arrow, function expression)
@@ -62,6 +63,7 @@ def _ecmascript(name: str, extensions: tuple[str, ...], module: str, func: str =
         trivia_nodes=frozenset({"import_statement", "comment", "hash_bang_line"}),
         trivia_text=_ES_TRIVIA,
         window_signature_context=True,
+        split_module_blocks=True,
         function_values=frozenset({"arrow_function", "function_expression", "function", "generator_function"}),
         binding_nodes=frozenset({"lexical_declaration", "variable_declaration"}),
         field_nodes=frozenset({"public_field_definition", "field_definition"}),
@@ -119,6 +121,7 @@ LANGUAGES: dict[str, LanguageConfig] = {
         trivia_nodes=frozenset({"import_statement", "import_from_statement",
                                 "future_import_statement", "comment"}),
         window_signature_context=True,
+        split_module_blocks=True,
         module_glue=True,
     ),
 }

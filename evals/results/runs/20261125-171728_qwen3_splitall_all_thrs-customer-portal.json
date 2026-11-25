@@ -1,0 +1,885 @@
+{
+  "created_at": "2026-11-25T17:17:28+00:00",
+  "label": "splitall_all_thrs-customer-portal",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": false,
+  "run": {
+    "git_sha": "58bc103c2d680cd85b6bae32ea4ef5d226e8fe15",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data-split-all"
+    },
+    "question_files": {
+      "thrs-customer-portal.yaml": "bc47eb940d73"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 17,
+      "mrr": 0.788235294117647,
+      "mrr_ci": [
+        0.6294117647058823,
+        0.9411764705882353
+      ],
+      "recall": {
+        "1": 0.6470588235294118,
+        "3": 0.8823529411764706,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=config": {
+      "n": 3,
+      "mrr": 0.5666666666666667,
+      "mrr_ci": [
+        0.3,
+        1.0
+      ],
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 1,
+      "mrr": 0.5,
+      "mrr_ci": [
+        0.5,
+        0.5
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 6,
+      "mrr": 0.9166666666666666,
+      "mrr_ci": [
+        0.75,
+        1.0
+      ],
+      "recall": {
+        "1": 0.8333333333333334,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 5,
+      "mrr": 0.74,
+      "mrr_ci": [
+        0.42000000000000004,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6,
+        "3": 0.8,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 2,
+      "mrr": 1.0,
+      "mrr_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 12,
+      "mrr": 0.8916666666666666,
+      "mrr_ci": [
+        0.7416666666666667,
+        1.0
+      ],
+      "recall": {
+        "1": 0.8333333333333334,
+        "3": 0.9166666666666666,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 5,
+      "mrr": 0.54,
+      "mrr_ci": [
+        0.32,
+        0.8
+      ],
+      "recall": {
+        "1": 0.2,
+        "3": 0.8,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "bt001",
+      "question": "How do we make an order number typed by a customer still match when it has stray spaces, different capitalisation or a trailing decimal zero?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/helpers.js",
+          "symbol": "normalizeOrderNumber",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            44,
+            50
+          ]
+        },
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/orderProcessing.js",
+          "symbol": "normalizeOrderNumber",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            144,
+            150
+          ]
+        },
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/helpers.js",
+          "symbol": "normalizeOrderNumber",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            41,
+            47
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: normalizeOrderNumber",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/OrderSearch.cs :: OrderSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "material-tracking:dashboard/src/utils/ibusOrder.js :: ibusOrderKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "material-tracking:r41/ingest.py :: ingest_order",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "material-tracking:api.py :: _build_attention_items",
+        "material-tracking:r41/parse_r41.py :: _work_order_digits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "material-tracking:api.py :: _normalize_ibus_key",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "material-tracking:api.py :: _ibus_order_key",
+        "material-tracking:r41/parse_r41.py :: _format_tag",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: woNumber",
+        "material-tracking:tracking/storage.py :: _wo_digits_from_epc"
+      ]
+    },
+    {
+      "id": "bt002",
+      "question": "Where do we convert the raw response from the spreadsheet service into plain records keyed by column title?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/smartsheet.js",
+          "symbol": "convertRows",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            100,
+            141
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: convertRows",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: getColumnValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.SheetXml",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.SheetXml",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SmartsheetOrderCatalog.cs :: SmartsheetOrderCatalog.FetchRowsAsync",
+        "recollect:src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.ParseXlsx",
+        "material-tracking:dashboard/src/utils/parseEpc.js :: parseEpc",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.ParseXlsx",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: downloadCsv",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: getSmartsheetSheet",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: normalizeRow"
+      ]
+    },
+    {
+      "id": "bt003",
+      "question": "Where is the access token for the spreadsheet service checked and turned into request headers?",
+      "type": "config",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/config.js",
+          "symbol": "getHeaders",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            19,
+            28
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getHeaders",
+        "qms-repo:qms-api-functions/Clients/SalesforceAuthClient.cs :: SalesforceAuthClient.GetAccessTokenAsync",
+        "mes-repo:MES Post/Clients/ProManageAuthClient.cs :: ProManageAuthClient.GetAccessTokenAsync",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheetRequest",
+        "ai-coding-templates:External-Web-Portal-Template/docs/SECURITY.md :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/README.md :: (file)",
+        "mes-repo:MES Post/Domain/Models.cs :: AuthToken",
+        "qms-repo:qms-api-functions/Contracts/Domain/Models.cs :: AuthToken",
+        "qms-repo:qms-api-functions/Repository/SytelineRepository.cs :: SytelineRepository.AddApimHeaders",
+        "ai-coding-templates:External-Web-Portal-Template/docs/ARCHITECTURE.md :: (file)",
+        "mes-repo:MES Post/Repository/SytelineRepository.cs :: SytelineRepository.AddApimHeaders",
+        "recollect:src/Thrislington.Quoting.Web/Security/QuoteApiKeyAuthenticationHandler.cs :: QuoteApiKeyAuthenticationHandler",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Security/QuoteApiKeyAuthenticationHandler.cs :: QuoteApiKeyAuthenticationHandler",
+        "recollect:src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SetPricingAdminHeader",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheet",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/ApiQuoteService.cs :: ApiQuoteService.SetPricingAdminHeader",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: getSmartsheetSheet",
+        "ai-coding-templates:External-Web-Portal-Template/docs/VALIDATION.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/appsettings.json :: (file)"
+      ]
+    },
+    {
+      "id": "bt004",
+      "question": "What happens to a support request when no mail account is set up on the server?",
+      "type": "config",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "support-request route",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            373,
+            502
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SupportSinks.cs :: GraphSupportSink",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SupportSinks.cs :: DemoSupportSink",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Pages/Support/Index.cshtml.cs :: SupportForm",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Pages/Support/Index.cshtml.cs :: IndexModel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: submitSupportRequest",
+        "ai-coding-templates:External-Web-Portal-Template/README.md :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SupportSinks.cs :: SqlSupportSink",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Models/PortalModels.cs :: SupportSubmission",
+        "material-tracking:sim/seed_test_wo.py :: _notify",
+        "softco-integration:CSI/IDO Custom Assemblies/ue_SoftCoSupplierExport/ue_SoftCoSupplierExport.cs :: ue_SoftCoSupplierExport.ParseEmail",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Models/PortalModels.cs :: SupportResult"
+      ]
+    },
+    {
+      "id": "bt005",
+      "question": "Which endpoint finds one specific order from the customer's name, code and their own order number rather than listing everything they have?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "search-order route",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            109,
+            192
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/OrderSearch.cs :: OrderSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getCustomerOrders",
+        "ai-coding-templates:External-Web-Portal-Template/docs/SOURCE-MAPPING.md :: (file)",
+        "material-tracking:dashboard/src/utils/ibusOrder.js :: ibusOrderKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "material-tracking:r41/ingest.py :: ingest_order",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: OrdersPanel",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SqlOrderCatalog.cs :: SqlOrderCatalog",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "material-tracking:api.py :: get_work_order",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: CompletedIbusPage"
+      ]
+    },
+    {
+      "id": "bt006",
+      "question": "Where do we load both the scheduled and the to-be-confirmed lists at the same time and keep only the rows for one customer?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "customer-orders route",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            194,
+            371
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SmartsheetOrderCatalog.cs :: SmartsheetOrderCatalog.ListAsync",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "material-tracking:tracking/rtls_storage.py :: _confirm_ready_presences",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: CompletedIbusPage",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "ai-coding-templates:External-Web-Portal-Template/docs/SOURCE-MAPPING.md :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/AGENTS.md :: (file)",
+        "material-tracking:api.py :: _build_operator_analytics_extended",
+        "material-tracking:tracking/rtls_storage.py :: finalize_session_operators",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:External-Web-Portal-Template/docs/BACKENDS.md :: (file)",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: collectCustomers",
+        "material-tracking:api.py :: _attach_operators",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Security/CustomerAccess.cs :: ConfigurationCustomerAccess",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: IbusOrdersSidebar",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "material-tracking:api.py :: _build_attention_items",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: SessionHistory"
+      ]
+    },
+    {
+      "id": "bt007",
+      "question": "How do we total the units coming through each production week and keep only the next few weeks?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/orderProcessing.js",
+          "symbol": "calculateWeeklyCapacity",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            98,
+            133
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: WeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: ProductionDashboardChart",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "material-tracking:api.py :: _build_ibus_journeys",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDateWeeksBefore",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getWeeklyCapacity",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:api.py :: _build_drawing_analytics",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:tracking/station_specs.py :: part_weighted_progress",
+        "material-tracking:api.py :: _build_trend_series",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: TodayTab",
+        "material-tracking:api.py :: analytics_drawing_detail",
+        "material-tracking:api.py :: _demo_ibus478623_estimate",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:api.py :: _build_drawing_analytics",
+        "material-tracking:api.py :: _build_machine_analytics",
+        "material-tracking:api.py :: _build_attention_items",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: TrendsTab"
+      ]
+    },
+    {
+      "id": "bt008",
+      "question": "Where do we add up an index figure per planned date for the capacity chart and cap each total at one hundred?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "weekly-capacity route",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            514,
+            576
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: WeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: ProductionDashboardChart",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "material-tracking:api.py :: analytics_drawing_detail",
+        "material-tracking:api.py :: _demo_ibus478623_estimate",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/planner.py :: evaluate",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: DrawingsTab",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: StationSettingsPage",
+        "material-tracking:api.py :: _attach_order_time_estimates",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getWeeklyCapacity",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: TrendsTab",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: TodayTab",
+        "material-tracking:api.py :: _build_drawing_analytics",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: AnalyticsPage",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: AnalyticsPage",
+        "material-tracking:dashboard/src/components/charts.jsx :: HorizontalBars",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/domain.py :: PlanningResult",
+        "material-tracking:dashboard/src/pages/OperatorAnalyticsPage.jsx :: OperatorDetailView"
+      ]
+    },
+    {
+      "id": "bt009",
+      "question": "How do we say how far away an estimated delivery is, such as expected tomorrow or days past the estimate?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/dateHelpers.js",
+          "symbol": "calculateDaysUntil",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            205,
+            242
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDaysUntil",
+        "material-tracking:api.py :: _attach_order_time_estimates",
+        "material-tracking:api.py :: _demo_ibus478623_estimate",
+        "material-tracking:tracking/station_specs.py :: estimate_order_pipeline",
+        "material-tracking:api.py :: api",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: onTimeStatus",
+        "material-tracking:api.py :: _variance_display",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: looksComplete",
+        "material-tracking:api.py :: analytics_order_detail",
+        "material-tracking:tracking/station_specs.py :: station_part_dwell_estimate",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: orderPartCount",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: OrderPartsDetail",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:api.py :: _build_attention_items",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: formatFieldMeasurementDate",
+        "material-tracking:api.py :: _in_previous_period",
+        "material-tracking:api.py :: api",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/domain.py :: PlanningResult",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/ai_adapter.py :: AIExplanationRequest",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: formatWhen"
+      ]
+    },
+    {
+      "id": "bt010",
+      "question": "how do we get the monday of a week",
+      "type": "vague",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/dateHelpers.js",
+          "symbol": "getMonday",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            84,
+            94
+          ]
+        },
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/dateHelpers.js",
+          "symbol": "getMonday",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            56,
+            66
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: getMonday",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: getMonday",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: WeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:api.py :: api",
+        "material-tracking:dashboard/src/pages/OperatorAnalyticsPage.jsx :: OperatorAnalyticsPage",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDateWeeksBefore",
+        "material-tracking:api.py :: _local_day_utc_iso_bounds",
+        "material-tracking:api.py :: _in_previous_period",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: shortDate",
+        "material-tracking:api.py :: _local_date",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: formatWhen",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: formatDateShort",
+        "material-tracking:api.py :: _in_analytics_period"
+      ]
+    },
+    {
+      "id": "bt011",
+      "question": "Where do we pull the extra weeks of lead time out of a material description that has a figure in brackets?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/helpers.js",
+          "symbol": "getAdditionalLeadTime",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            180,
+            199
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getAdditionalLeadTime",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MaterialSummary.jsx :: MaterialsSummary",
+        "material-tracking:api.py :: _demo_ibus478623_estimate",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SmartsheetOrderCatalog.cs :: SmartsheetOrderCatalog.GetLeadTimeAsync",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Models/PortalModels.cs :: LeadTimeInfo",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "material-tracking:r41/parse_r41.py :: _parse_istk",
+        "material-tracking:api.py :: _attach_order_time_estimates",
+        "recollect:src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "material-tracking:r41/parse_r41.py :: parse_r41_text",
+        "recollect:src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Assets/pricing_seed.json :: (file)"
+      ]
+    },
+    {
+      "id": "bt012",
+      "question": "what counts as a yes answer",
+      "type": "vague",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/helpers.js",
+          "symbol": "isYes",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            85,
+            93
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: isYes",
+        "material-tracking:config.py :: _env_bool",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/ai_adapter.py :: AIExplanationStatus",
+        "material-tracking:api.py :: _is_hidden_ibus",
+        "ai-coding-templates:Internal-AI-Engineering-Template/docs/AI-BOUNDARY.md :: (file)",
+        "material-tracking:api.py :: _sample_confidence",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/ai_adapter.py :: AIExplanationSource",
+        "material-tracking:api.py :: api",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: hasSpecialMaterials",
+        "material-tracking:tracking/rtls_storage.py :: _session_has_operator",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/ai_adapter.py :: AIProviderRefused",
+        "recollect:docs/BACKENDS.md :: (file)",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/ai_adapter.py :: StructuredAIExplanationProvider",
+        "material-tracking:api.py :: api",
+        "ai-coding-templates:Internal-AI-Engineering-Template/docs/STATIC-QA.md :: (file)",
+        "material-tracking:tracking/rtls_storage.py :: _confirm_ready_presences",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/ai_adapter.py :: AIExplanationResponse",
+        "softco-integration:CSI/IDO Custom Assemblies/ue_SoftcoAPI/ue_SoftCoCurrencyExport.cs :: ue_SoftCoCurrencyExport.IsTrue",
+        "material-tracking:tracking/rtls_storage.py :: _active_presence_count",
+        "softco-integration:CSI/IDO Custom Assemblies/ue_SoftcoAPI/ue_SoftCoSupplierExport.cs :: ue_SoftCoSupplierExport.IsTrue"
+      ]
+    },
+    {
+      "id": "bt013",
+      "question": "How does the local development server pass calls through to the back end?",
+      "type": "config",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/vite.config.js",
+          "symbol": "vite config",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            12,
+            24
+          ]
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "recollect:docs/BACKENDS.md :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/README.md :: (file)",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/docs/BACKENDS.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/vite.config.js :: vite.config",
+        "recollect:docs/BACKENDS.md :: (file)",
+        "ai-coding-templates:Internal-AI-Engineering-Template/docs/DEPLOYMENT.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/docs/BACKENDS.md :: (file)",
+        "material-tracking:README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: api",
+        "recollect:docs/BACKENDS.md :: (file)",
+        "ai-coding-templates:Internal-AI-Engineering-Template/.vscode/launch.json :: (file)",
+        "material-tracking:dashboard/src/api.js :: api",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/README.md :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "material-tracking:api.py :: notify_clients",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Properties/launchSettings.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: healthCheck"
+      ]
+    },
+    {
+      "id": "bt014",
+      "question": "Which screen component draws the row of numbered steps showing how far an order has got, with a tick on finished steps?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/components/OrderProgress.jsx",
+          "symbol": "OrderProgress",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            1,
+            53
+          ]
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "material-tracking:api.py :: analytics_order_detail",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: StationSettingsPage",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: SessionHistory",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/Schema/PayloadSchema.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderProgress.jsx :: OrderProgress",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: IbusOrdersSidebar",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: progressPct",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: CompletedIbusPage",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: OrderPartsView",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: looksComplete",
+        "material-tracking:dashboard/src/pages/LiveDashboard.jsx :: LiveDashboard",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: OrderPartsDetail",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: TodayTab",
+        "material-tracking:dashboard/src/pages/LiveDashboard.jsx :: LiveDashboard",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: IbusOrdersSidebar",
+        "material-tracking:api.py :: _build_ibus_order_analytics",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: StationSettingsPage",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "material-tracking:r41/show_parts.py :: _print_order",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: DrawingsTab"
+      ]
+    },
+    {
+      "id": "bt015",
+      "question": "Where does the browser side send the customer's name, code and order number to look up one order?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/services/api.js",
+          "symbol": "searchOrder",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            11,
+            44
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "ai-coding-templates:External-Web-Portal-Template/docs/SOURCE-MAPPING.md :: (file)",
+        "material-tracking:dashboard/src/utils/ibusOrder.js :: ibusOrderKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "material-tracking:api.py :: _ibus_order_key",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Pages/Orders/Track.cshtml.cs :: TrackModel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getCustomerOrders",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SmartsheetOrderCatalog.cs :: SmartsheetOrderCatalog.ListAsync",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "material-tracking:r41/ingest.py :: ingest_order",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/OrderSearch.cs :: OrderSearch",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: ibusLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server"
+      ]
+    },
+    {
+      "id": "bt016",
+      "question": "Where do we look up a value in a spreadsheet row when the column titles may differ in spacing and punctuation as well as case?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/helpers.js",
+          "symbol": "getColumnValue",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            63,
+            72
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: getColumnValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: convertRows",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeColumnName",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: normalizeColumnName",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: normalizeRow",
+        "recollect:src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.ParseXlsx",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getFirstOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.ParseXlsx",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Services/SmartsheetOrderCatalog.cs :: SmartsheetOrderCatalog.FetchRowsAsync",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "recollect:src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.ColumnName",
+        "zendesk-co-shipments:Mapping/CsiToZendeskMapper.cs :: CsiToZendeskMapper.ToDictionary",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/QuoteDocumentService.cs :: QuoteDocumentService.ColumnName",
+        "recollect:src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.ColumnNumber",
+        "recollect:src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.CellValue",
+        "ai-coding-templates:Internal-Only-DataEntry-ASPNet-Template/src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.ColumnNumber"
+      ]
+    },
+    {
+      "id": "bt017",
+      "question": "Where does the server decide which port to listen on so the hosting platform can override it?",
+      "type": "module",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "port and listen",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            30,
+            37
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getPort",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "material-tracking:tracking/listener.py :: _antenna_role",
+        "material-tracking:tracking/listener.py :: _antenna_label",
+        "material-tracking:tracking/listener.py :: listener",
+        "material-tracking:dashboard/vite.config.js :: vite.config",
+        "mes-repo:MES Post/Properties/launchSettings.json :: (file)",
+        "qms-repo:qms-api-functions/Properties/launchSettings.json :: (file)",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/Properties/launchSettings.json :: (file)",
+        "zendesk-co-shipments:Properties/launchSettings.json :: (file)",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/Properties/launchSettings.json :: (file)",
+        "material-tracking:tracking/listener.py :: _local_post_urls",
+        "material-tracking:dashboard/src/api.js :: api",
+        "material-tracking:tracking/listener.py :: _all_antenna_ports",
+        "ai-coding-templates:External-Web-Portal-Template/src/Bobrick.ExternalPortal.Web/appsettings.Production.json :: (file)",
+        "drawing-renderer:DrawingEngine/Bobrick.RendererAPI/DrawingWorkerProcess.cs :: DrawingWorkerProcess.DrawingWorkerProcess",
+        "ai-coding-templates:Internal-AI-Engineering-Template/src/bobrick_engineering/config.py :: Settings.host_list",
+        "recollect:src/Thrislington.Quoting.Web/Properties/launchSettings.json :: (file)",
+        "material-tracking:tracking/listener.py :: run_http",
+        "recollect:src/Thrislington.Quoting.Web/appsettings.Production.json :: (file)"
+      ]
+    }
+  ]
+}
