@@ -1,0 +1,147 @@
+# Adversarial questions for zendesk-co-shipments (NOT human truth). Written from evals/prompts/blind_v1.md by the
+# same Claude Code session that read the engine's source, so not fully blind (see the prompt file).
+# Labels are line ranges (chunker-independent), checked against the source.
+# Holdout = hash of the text, decided before any search was run: never move it, never tune on those misses.
+- id: bz001
+  question: How do we decide whether a customer's order counts as shipped in full or only partly shipped?
+  type: paraphrase
+  holdout: false
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: Mapping/CsiToZendeskMapper.cs
+    symbol: CsiToZendeskMapper.Map
+    lines:
+    - 24
+    - 139
+  note: Map holds the status rules; siblings are the small helpers in the same class.
+- id: bz002
+  question: Where do we convert the ERP's month/day/year date text into year-month-day?
+  type: paraphrase
+  holdout: false
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: Mapping/CsiToZendeskMapper.cs
+    symbol: ToIsoDate
+    lines:
+    - 191
+    - 204
+  note: ToIsoDate; not Map, which calls it.
+- id: bz003
+  question: What timeout and accepted content type do we configure for the outgoing web client used to
+    call the ERP gateway?
+  type: module
+  holdout: true
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: Program.cs
+    symbol: AddHttpClient csi
+    lines:
+    - 11
+    - 16
+  note: Startup wiring in Program.cs.
+- id: bz004
+  question: What does the lookup do when the gateway settings are not present in the environment?
+  type: config
+  holdout: true
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: GetShipmentStatusFunction.cs
+    symbol: Run
+    lines:
+    - 21
+    - 109
+  note: Missing base URL or path returns a server configuration error; part of Run.
+- id: bz005
+  question: what happens when the order number doesn't exist
+  type: vague
+  holdout: false
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: GetShipmentStatusFunction.cs
+    symbol: Run
+    lines:
+    - 21
+    - 109
+  note: Run treats a 200 with an empty Items array as not found (404).
+- id: bz006
+  question: Where do we attach the API key to the call that fetches shipment data from the gateway?
+  type: paraphrase
+  holdout: false
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: GetShipmentStatusFunction.cs
+    symbol: Run
+    lines:
+    - 21
+    - 109
+  note: Subscription key headers are added inside Run.
+- id: bz007
+  question: Where do we build the reply for an order that has nothing shipped yet?
+  type: paraphrase
+  holdout: false
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: Mapping/CsiToZendeskMapper.cs
+    symbol: Pending
+    lines:
+    - 141
+    - 146
+  note: Pending helper; Map decides when to call it.
+- id: bz008
+  question: How do we turn the ERP's rows of name and value pairs into something we can look up by field
+    name?
+  type: paraphrase
+  holdout: true
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: Mapping/CsiToZendeskMapper.cs
+    symbol: ToDictionary
+    lines:
+    - 148
+    - 179
+  note: ToDictionary; siblings GetString and GetDecimal read from the result.
+- id: bz009
+  question: Where do we read a quantity from the ERP text so the machine's regional settings don't change
+    how it is parsed?
+  type: near_duplicate
+  holdout: false
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: Mapping/CsiToZendeskMapper.cs
+    symbol: GetDecimal
+    lines:
+    - 184
+    - 189
+  note: GetDecimal; siblings GetString (text) and ToIsoDate (dates).
+- id: bz010
+  question: What fields does the shipment information we send back to the support desk contain?
+  type: paraphrase
+  holdout: false
+  repo: zendesk-co-shipments
+  contributor: claude-blind-v1
+  expected:
+  - repo: zendesk-co-shipments
+    path: Models/ZendeskModels.cs
+    symbol: ZendeskShipment
+    lines:
+    - 5
+    - 24
+  note: The two response records.

@@ -1,0 +1,253 @@
+# Adversarial questions for mes-repo (NOT human truth). Written from evals/prompts/blind_v1.md by the
+# same Claude Code session that read the engine's source, so not fully blind (see the prompt file).
+# Labels are line ranges (chunker-independent), checked against the source.
+# Holdout = hash of the text, decided before any search was run: never move it, never tune on those misses.
+- id: bm001
+  question: How do we get a permission token from the manufacturing system by first discovering its sign-in
+    endpoint?
+  type: paraphrase
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Clients/ProManageAuthClient.cs
+    symbol: GetAccessTokenAsync
+    lines:
+    - 36
+    - 80
+  note: Client-credentials token request after OIDC discovery.
+- id: bm002
+  question: How do we check that the manufacturing system is reachable without creating any real records?
+  type: paraphrase
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Clients/ProManageIntegrationClient.cs
+    symbol: CheckHealthAsync
+    lines:
+    - 266
+    - 354
+  note: Posts a deliberately bad request to a real endpoint and reads 400 vs 503.
+- id: bm003
+  question: Where do we ask the manufacturing system how a previously queued submission is getting on?
+  type: paraphrase
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Clients/ProManageIntegrationClient.cs
+    symbol: GetStatusAsync
+    lines:
+    - 191
+    - 261
+  note: GetStatusAsync; sibling SendAndTrack submits.
+- id: bm004
+  question: Where do we store the new state and the number of processed records for a run in the database?
+  type: paraphrase
+  holdout: true
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Repository/AzureRepository.cs
+    symbol: UpdateMesStatusAsync
+    lines:
+    - 37
+    - 122
+  note: Calls the status stored procedure; siblings GetActiveJobsAsync and InsertLogAsync.
+- id: bm005
+  question: Where do we load the runs that have not finished yet from the database?
+  type: near_duplicate
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Repository/AzureRepository.cs
+    symbol: GetActiveJobsAsync
+    lines:
+    - 124
+    - 177
+  note: 'Sibling: UpdateMesStatusAsync updates a run.'
+- id: bm006
+  question: Where do we load the list that maps operations to shop-floor stations?
+  type: paraphrase
+  holdout: true
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Repository/AzureRepository.cs
+    symbol: GetStationsAsync
+    lines:
+    - 280
+    - 343
+  note: Calls the station list stored procedure.
+- id: bm007
+  question: Where do we write a row describing the outcome of each batch we send to the database log?
+  type: paraphrase
+  holdout: true
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Repository/AzureRepository.cs
+    symbol: InsertLogAsync
+    lines:
+    - 179
+    - 278
+  note: InsertLogAsync.
+- id: bm008
+  question: Where do we pick up recently changed parts from the ERP, convert them and submit them to the
+    manufacturing system?
+  type: near_duplicate
+  holdout: true
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Service/BulkUpsertPipelineService.cs
+    symbol: ProcessItems
+    lines:
+    - 95
+    - 188
+  note: 'Sibling: ProcessJobs does the same for jobs, with operations and stations.'
+- id: bm009
+  question: Where do we gather changed jobs together with their operations and station mappings and submit
+    them?
+  type: near_duplicate
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Service/BulkUpsertPipelineService.cs
+    symbol: ProcessJobs
+    lines:
+    - 193
+    - 299
+  note: 'Sibling: ProcessItems (parts only).'
+- id: bm010
+  question: How do we go through every unfinished run and ask what its current processing state is?
+  type: paraphrase
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Functions/CheckStatus.cs
+    symbol: ProcessStatusChecks
+    lines:
+    - 87
+    - 305
+  note: Private worker shared by the HTTP and timer entry points.
+- id: bm011
+  question: Which entry point lets someone run the status check on demand over the web instead of waiting
+    for the schedule?
+  type: near_duplicate
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Functions/CheckStatus.cs
+    symbol: StatusCheckHttp
+    lines:
+    - 42
+    - 65
+  note: 'Sibling: Run is the timer-triggered entry point.'
+- id: bm012
+  question: Which function kicks off the sync automatically at a configured time and logs how long it
+    took?
+  type: near_duplicate
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Functions/BulkUpsertScheduled.cs
+    symbol: BulkUpsertTimer
+    lines:
+    - 19
+    - 88
+  note: 'Siblings: BulkUpsertHttp enqueues, BulkUpsertQueue consumes.'
+- id: bm013
+  question: Where do we link each job to its operations and each operation to the station it runs on?
+  type: paraphrase
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/JsonMapper/JobJsonBuilder.cs
+    symbol: BuildJobs
+    lines:
+    - 6
+    - 91
+  note: BuildJobs.
+- id: bm014
+  question: What rule applies to the number of hours we look back when fetching recent ERP changes?
+  type: config
+  holdout: true
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Settings/SytelineOptionsValidator.cs
+    symbol: ValidateUpdateWindowHours
+    lines:
+    - 87
+    - 109
+  note: Must be an integer, zero or negative.
+- id: bm015
+  question: How do we compute the earliest change time to query from, expressed in Pacific time?
+  type: paraphrase
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Repository/SytelineRepository.cs
+    symbol: GetLastUpdateTimestamp
+    lines:
+    - 82
+    - 87
+  note: UtcNow plus the negative window, converted to PST zone.
+- id: bm016
+  question: Where does the app refuse to start when the manufacturing system connection settings are wrong?
+  type: module
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Program.cs
+    symbol: ProManageOptions validation
+    lines:
+    - 47
+    - 52
+  - repo: mes-repo
+    path: MES Post/Settings/ProManageOptionsValidator.cs
+    symbol: Validate
+    lines:
+    - 14
+    - 73
+  note: Startup validation wiring plus the validator itself.
+- id: bm017
+  question: Where do we add the gateway subscription key to requests sent to the ERP?
+  type: vague
+  holdout: false
+  repo: mes-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: mes-repo
+    path: MES Post/Repository/SytelineRepository.cs
+    symbol: AddApimHeaders
+    lines:
+    - 461
+    - 465
+  note: AddApimHeaders.

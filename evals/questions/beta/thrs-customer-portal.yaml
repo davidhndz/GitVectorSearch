@@ -1,0 +1,271 @@
+# Adversarial questions for thrs-customer-portal (NOT human truth). Written from evals/prompts/blind_v1.md by the
+# same Claude Code session that read the engine's source, so not fully blind (see the prompt file).
+# Labels are line ranges (chunker-independent), checked against the source.
+# Holdout = hash of the text, decided before any search was run: never move it, never tune on those misses.
+- id: bt001
+  question: How do we make an order number typed by a customer still match when it has stray spaces, different
+    capitalisation or a trailing decimal zero?
+  type: near_duplicate
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server/utils/helpers.js
+    symbol: normalizeOrderNumber
+    lines:
+    - 44
+    - 50
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server/utils/orderProcessing.js
+    symbol: normalizeOrderNumber
+    lines:
+    - 144
+    - 150
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/src/utils/helpers.js
+    symbol: normalizeOrderNumber
+    lines:
+    - 41
+    - 47
+  note: 'Three identical copies; any is acceptable. Siblings: normalizeText and normalizeColumnName.'
+- id: bt002
+  question: Where do we convert the raw response from the spreadsheet service into plain records keyed
+    by column title?
+  type: paraphrase
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server/utils/smartsheet.js
+    symbol: convertRows
+    lines:
+    - 100
+    - 141
+  note: convertRows.
+- id: bt003
+  question: Where is the access token for the spreadsheet service checked and turned into request headers?
+  type: config
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server/utils/config.js
+    symbol: getHeaders
+    lines:
+    - 19
+    - 28
+  note: getHeaders; siblings are the report-id getters.
+- id: bt004
+  question: What happens to a support request when no mail account is set up on the server?
+  type: config
+  holdout: true
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server.js
+    symbol: support-request route
+    lines:
+    - 373
+    - 502
+  note: Route logs the request and returns success without sending when credentials are missing.
+- id: bt005
+  question: Which endpoint finds one specific order from the customer's name, code and their own order
+    number rather than listing everything they have?
+  type: near_duplicate
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server.js
+    symbol: search-order route
+    lines:
+    - 109
+    - 192
+  note: 'Sibling: customer-orders route (list all orders for a customer).'
+- id: bt006
+  question: Where do we load both the scheduled and the to-be-confirmed lists at the same time and keep
+    only the rows for one customer?
+  type: paraphrase
+  holdout: true
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server.js
+    symbol: customer-orders route
+    lines:
+    - 194
+    - 371
+  note: 'Sibling: search-order route.'
+- id: bt007
+  question: How do we total the units coming through each production week and keep only the next few weeks?
+  type: near_duplicate
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server/utils/orderProcessing.js
+    symbol: calculateWeeklyCapacity
+    lines:
+    - 98
+    - 133
+  note: 'Sibling: the weekly-capacity route in server.js (groups by plan date and caps at 100).'
+- id: bt008
+  question: Where do we add up an index figure per planned date for the capacity chart and cap each total
+    at one hundred?
+  type: near_duplicate
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server.js
+    symbol: weekly-capacity route
+    lines:
+    - 514
+    - 576
+  note: 'Sibling: calculateWeeklyCapacity in orderProcessing.js.'
+- id: bt009
+  question: How do we say how far away an estimated delivery is, such as expected tomorrow or days past
+    the estimate?
+  type: paraphrase
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/src/utils/dateHelpers.js
+    symbol: calculateDaysUntil
+    lines:
+    - 205
+    - 242
+  note: calculateDaysUntil.
+- id: bt010
+  question: how do we get the monday of a week
+  type: vague
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/src/utils/dateHelpers.js
+    symbol: getMonday
+    lines:
+    - 84
+    - 94
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server/utils/dateHelpers.js
+    symbol: getMonday
+    lines:
+    - 56
+    - 66
+  note: Identical copies on client and server.
+- id: bt011
+  question: Where do we pull the extra weeks of lead time out of a material description that has a figure
+    in brackets?
+  type: paraphrase
+  holdout: true
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/src/utils/helpers.js
+    symbol: getAdditionalLeadTime
+    lines:
+    - 180
+    - 199
+  note: getAdditionalLeadTime.
+- id: bt012
+  question: what counts as a yes answer
+  type: vague
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/src/utils/helpers.js
+    symbol: isYes
+    lines:
+    - 85
+    - 93
+  note: isYes.
+- id: bt013
+  question: How does the local development server pass calls through to the back end?
+  type: config
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/vite.config.js
+    symbol: vite config
+    lines:
+    - 12
+    - 24
+  note: Proxy of /api to port 3001.
+- id: bt014
+  question: Which screen component draws the row of numbered steps showing how far an order has got, with
+    a tick on finished steps?
+  type: paraphrase
+  holdout: true
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/src/components/OrderProgress.jsx
+    symbol: OrderProgress
+    lines:
+    - 1
+    - 53
+  note: OrderProgress.
+- id: bt015
+  question: Where does the browser side send the customer's name, code and order number to look up one
+    order?
+  type: near_duplicate
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/src/services/api.js
+    symbol: searchOrder
+    lines:
+    - 11
+    - 44
+  note: 'Siblings: getCustomerOrders, submitSupportRequest in the same file.'
+- id: bt016
+  question: Where do we look up a value in a spreadsheet row when the column titles may differ in spacing
+    and punctuation as well as case?
+  type: near_duplicate
+  holdout: false
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server/utils/helpers.js
+    symbol: getColumnValue
+    lines:
+    - 63
+    - 72
+  note: 'Sibling: getOrderValue in src/utils/helpers.js, which only ignores case and edge spaces.'
+- id: bt017
+  question: Where does the server decide which port to listen on so the hosting platform can override
+    it?
+  type: module
+  holdout: true
+  repo: thrs-customer-portal
+  contributor: claude-blind-v1
+  expected:
+  - repo: thrs-customer-portal
+    path: THRS-Customer-Portal-main/server.js
+    symbol: port and listen
+    lines:
+    - 30
+    - 37
+  note: Top-level startup code.

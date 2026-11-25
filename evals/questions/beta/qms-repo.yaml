@@ -1,0 +1,227 @@
+# Adversarial questions for qms-repo (NOT human truth). Written from evals/prompts/blind_v1.md by the
+# same Claude Code session that read the engine's source, so not fully blind (see the prompt file).
+# Labels are line ranges (chunker-independent), checked against the source.
+# Holdout = hash of the text, decided before any search was run: never move it, never tune on those misses.
+- id: bq001
+  question: How do we get a sign-in token from the CRM using our client id and secret?
+  type: paraphrase
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Clients/SalesforceAuthClient.cs
+    symbol: GetAccessTokenAsync
+    lines:
+    - 46
+    - 119
+  note: Form-encoded client-credentials request.
+- id: bq002
+  question: How long do we wait between checks on a running upload job, and what is the longest wait?
+  type: paraphrase
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Services/SalesforceBulkJobMonitor.cs
+    symbol: GetDelay
+    lines:
+    - 345
+    - 356
+  - repo: qms-repo
+    path: qms-api-functions/Services/SalesforceBulkJobMonitor.cs
+    symbol: PollSchedule
+    lines:
+    - 24
+    - 32
+  note: GetDelay and the schedule array it reads.
+- id: bq003
+  question: Where do we decide whether a finished upload counts as a success and fetch the failure details
+    when some rows failed?
+  type: paraphrase
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Services/SalesforceBulkJobMonitor.cs
+    symbol: EvaluateCompletionAsync
+    lines:
+    - 280
+    - 343
+  note: EvaluateCompletionAsync.
+- id: bq004
+  question: Where do we try again when asking the CRM for a job's current state fails?
+  type: near_duplicate
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Services/SalesforceBulkJobMonitor.cs
+    symbol: GetJobWithRetryAsync
+    lines:
+    - 217
+    - 278
+  note: 'Sibling: the client''s own GetJobAsync does the single request.'
+- id: bq005
+  question: Where do we split one line of comma-separated text into fields without breaking quoted commas?
+  type: paraphrase
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Clients/SalesforceBulkClient.cs
+    symbol: SplitCsvLine
+    lines:
+    - 397
+    - 423
+  note: SplitCsvLine.
+- id: bq006
+  question: How do we boil many row error messages down to one short line, merging repeats and cutting
+    it to a maximum length?
+  type: paraphrase
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Clients/SalesforceBulkClient.cs
+    symbol: BuildErrorSummary
+    lines:
+    - 425
+    - 445
+  note: BuildErrorSummary.
+- id: bq007
+  question: Where do we wrap values in quotes and double any quote characters to make a line of upload
+    text?
+  type: paraphrase
+  holdout: true
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/CsvMapper/CsvUtils.cs
+    symbol: Csv
+    lines:
+    - 14
+    - 21
+  note: CsvUtils.Csv.
+- id: bq008
+  question: Where do we build the list of unique product families to upload, leaving out obsolete items
+    and always adding a generic one?
+  type: near_duplicate
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/CsvMapper/PartFamilyCsvBuilder.cs
+    symbol: Build
+    lines:
+    - 11
+    - 45
+  note: 'Siblings: PartCsvBuilder.Build (parts) and AccountCsvBuilder.Build (accounts).'
+- id: bq009
+  question: Where do we write a record of each sync's outcome, counts and errors to the database?
+  type: paraphrase
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Repository/AzureRepository.cs
+    symbol: InsertLogAsync
+    lines:
+    - 27
+    - 136
+  note: InsertLogAsync.
+- id: bq010
+  question: What do we record when there turned out to be nothing to send for a record type?
+  type: vague
+  holdout: true
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Services/BulkUpsertPipelineService.cs
+    symbol: LogSkippedAsync
+    lines:
+    - 278
+    - 308
+  note: LogSkippedAsync.
+- id: bq011
+  question: What rules apply to the look-back hours, number of status checks and number of retries for
+    uploads?
+  type: config
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Options/BulkUpsertOptionsValidator.cs
+    symbol: Validate
+    lines:
+    - 13
+    - 40
+  note: BulkUpsertOptionsValidator.Validate.
+- id: bq012
+  question: Which entry point takes a web request, puts a run on a queue and hands the caller an identifier
+    in the response header?
+  type: near_duplicate
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Functions/BulkUpsertOnDemand.cs
+    symbol: BulkUpsertHttp
+    lines:
+    - 43
+    - 111
+  note: 'Siblings: RunQueue consumes the message, BulkUpsertTimer is the schedule.'
+- id: bq013
+  question: Which function picks a queued message up and starts the sync, logging how many times it has
+    been retried?
+  type: near_duplicate
+  holdout: true
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Functions/BulkUpsertOnDemand.cs
+    symbol: RunQueue
+    lines:
+    - 113
+    - 212
+  note: 'Sibling: BulkUpsertHttp enqueues.'
+- id: bq014
+  question: Which function starts the sync on a timer and logs success or failure with the elapsed time?
+  type: near_duplicate
+  holdout: true
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Functions/BulkUpsertScheduled.cs
+    symbol: RunAsync
+    lines:
+    - 21
+    - 75
+  note: 'Sibling: the queue and HTTP entry points in BulkUpsertOnDemand.'
+- id: bq015
+  question: Where do we send the prepared upload text to the CRM and reject it when it is empty?
+  type: paraphrase
+  holdout: false
+  repo: qms-repo
+  contributor: claude-blind-v1
+  expected:
+  - repo: qms-repo
+    path: qms-api-functions/Clients/SalesforceBulkClient.cs
+    symbol: UploadCsvAsync
+    lines:
+    - 147
+    - 215
+  note: UploadCsvAsync; siblings CreateJobAsync and StartJobAsync.
