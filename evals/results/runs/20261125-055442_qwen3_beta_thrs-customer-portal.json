@@ -1,0 +1,885 @@
+{
+  "created_at": "2026-11-25T05:54:42+00:00",
+  "label": "beta_thrs-customer-portal",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": true,
+  "run": {
+    "git_sha": "e0b16cfddd80f4a0346a6f92223847acb23224fa",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data"
+    },
+    "question_files": {
+      "thrs-customer-portal.yaml": "bc47eb940d73"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 17,
+      "mrr": 0.7377005347593583,
+      "mrr_ci": [
+        0.5533868092691623,
+        0.8975044563279857
+      ],
+      "recall": {
+        "1": 0.6470588235294118,
+        "3": 0.7647058823529411,
+        "5": 0.8823529411764706,
+        "10": 0.9411764705882353,
+        "20": 1.0
+      }
+    },
+    "type=config": {
+      "n": 3,
+      "mrr": 0.7333333333333334,
+      "mrr_ci": [
+        0.20000000000000004,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6666666666666666,
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=module": {
+      "n": 1,
+      "mrr": 0.5,
+      "mrr_ci": [
+        0.5,
+        0.5
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=near_duplicate": {
+      "n": 6,
+      "mrr": 0.7361111111111112,
+      "mrr_ci": [
+        0.4583333333333333,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6666666666666666,
+        "3": 0.6666666666666666,
+        "5": 0.8333333333333334,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=paraphrase": {
+      "n": 5,
+      "mrr": 0.6848484848484848,
+      "mrr_ci": [
+        0.32121212121212117,
+        1.0
+      ],
+      "recall": {
+        "1": 0.6,
+        "3": 0.8,
+        "5": 0.8,
+        "10": 0.8,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 2,
+      "mrr": 1.0,
+      "mrr_ci": [
+        1.0,
+        1.0
+      ],
+      "recall": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 12,
+      "mrr": 0.8680555555555555,
+      "mrr_ci": [
+        0.6666666666666666,
+        1.0
+      ],
+      "recall": {
+        "1": 0.8333333333333334,
+        "3": 0.8333333333333334,
+        "5": 0.9166666666666666,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "holdout set": {
+      "n": 5,
+      "mrr": 0.4248484848484848,
+      "mrr_ci": [
+        0.18303030303030304,
+        0.7181818181818181
+      ],
+      "recall": {
+        "1": 0.2,
+        "3": 0.6,
+        "5": 0.8,
+        "10": 0.8,
+        "20": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "bt001",
+      "question": "How do we make an order number typed by a customer still match when it has stray spaces, different capitalisation or a trailing decimal zero?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/helpers.js",
+          "symbol": "normalizeOrderNumber",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            44,
+            50
+          ]
+        },
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/orderProcessing.js",
+          "symbol": "normalizeOrderNumber",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            144,
+            150
+          ]
+        },
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/helpers.js",
+          "symbol": "normalizeOrderNumber",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            41,
+            47
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getFirstOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MaterialSummary.jsx :: MaterialsSummary"
+      ]
+    },
+    {
+      "id": "bt002",
+      "question": "Where do we convert the raw response from the spreadsheet service into plain records keyed by column title?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/smartsheet.js",
+          "symbol": "convertRows",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            100,
+            141
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: convertRows",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: getColumnValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: getSmartsheetSheet",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheetRequest",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: getSmartsheetReport",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getFirstOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: findSheetByName",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheet",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeColumnName"
+      ]
+    },
+    {
+      "id": "bt003",
+      "question": "Where is the access token for the spreadsheet service checked and turned into request headers?",
+      "type": "config",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/config.js",
+          "symbol": "getHeaders",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            19,
+            28
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getHeaders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheetRequest",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheet",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: getSmartsheetSheet",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: getSmartsheetReport",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: findSheetByName",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: api",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: submitSupportRequest",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getCustomerOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: convertRows",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder"
+      ]
+    },
+    {
+      "id": "bt004",
+      "question": "What happens to a support request when no mail account is set up on the server?",
+      "type": "config",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "support-request route",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            373,
+            502
+          ]
+        }
+      ],
+      "rank": 5,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: submitSupportRequest",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheetRequest",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Topbar.jsx :: Topbar",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getCustomerOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: hasSpecialMaterials",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getPort",
+        "thrs-customer-portal:THRS-Customer-Portal-main/vite.config.js :: vite.config",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getHeaders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/package.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: config"
+      ]
+    },
+    {
+      "id": "bt005",
+      "question": "Which endpoint finds one specific order from the customer's name, code and their own order number rather than listing everything they have?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "search-order route",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            109,
+            192
+          ]
+        }
+      ],
+      "rank": 6,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getCustomerOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: findSheetByName",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: OrdersPanel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getFirstOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Topbar.jsx :: Topbar",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeOrderNumber"
+      ]
+    },
+    {
+      "id": "bt006",
+      "question": "Where do we load both the scheduled and the to-be-confirmed lists at the same time and keep only the rows for one customer?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "customer-orders route",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            194,
+            371
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: OrdersPanel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: convertRows",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: findSheetByName",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: getSmartsheetReport",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getCustomerOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MaterialSummary.jsx :: MaterialsSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex"
+      ]
+    },
+    {
+      "id": "bt007",
+      "question": "How do we total the units coming through each production week and keep only the next few weeks?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/orderProcessing.js",
+          "symbol": "calculateWeeklyCapacity",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            98,
+            133
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: WeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: ProductionDashboardChart",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDateWeeksBefore",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getAdditionalLeadTime",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: getMonday",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: getMonday",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: OrdersPanel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getProductionDashboardReportId",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getTrackingStages"
+      ]
+    },
+    {
+      "id": "bt008",
+      "question": "Where do we add up an index figure per planned date for the capacity chart and cap each total at one hundred?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "weekly-capacity route",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            514,
+            576
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: WeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: ProductionDashboardChart",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: formatFieldMeasurementDate",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: OrdersPanel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDaysUntil",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderProgress.jsx :: OrderProgress",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/add-collapsible.js :: add-collapsible",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/add-collapsible.js :: add-collapsible",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: getMonday",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder"
+      ]
+    },
+    {
+      "id": "bt009",
+      "question": "How do we say how far away an estimated delivery is, such as expected tomorrow or days past the estimate?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/dateHelpers.js",
+          "symbol": "calculateDaysUntil",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            205,
+            242
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDaysUntil",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: formatFieldMeasurementDate",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: OrdersPanel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDateWeeksBefore",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: parseDateValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getTrackingStages",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getAdditionalLeadTime",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MaterialSummary.jsx :: MaterialsSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderProgress.jsx :: OrderProgress",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekLabel"
+      ]
+    },
+    {
+      "id": "bt010",
+      "question": "how do we get the monday of a week",
+      "type": "vague",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/dateHelpers.js",
+          "symbol": "getMonday",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            84,
+            94
+          ]
+        },
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/dateHelpers.js",
+          "symbol": "getMonday",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            56,
+            66
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: getMonday",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: getMonday",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekKey",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatWeekLabel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: WeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDateWeeksBefore",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: formatFieldMeasurementDate",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: ProductionDashboardChart",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getScheduleReportId",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getProductionDashboardReportId",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDaysUntil",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getTbcReportId",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getPort",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: parseDateValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/dateHelpers.js :: parseDateOnly"
+      ]
+    },
+    {
+      "id": "bt011",
+      "question": "Where do we pull the extra weeks of lead time out of a material description that has a figure in brackets?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/helpers.js",
+          "symbol": "getAdditionalLeadTime",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            180,
+            199
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getAdditionalLeadTime",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MaterialSummary.jsx :: MaterialsSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: WeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDaysUntil",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getTrackingStages",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: formatSpecialMaterials",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: calculateDateWeeksBefore",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: hasSpecialMaterials",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: ProductionDashboardChart",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/add-collapsible.js :: add-collapsible",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderProgress.jsx :: OrderProgress",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: hasDisplayValue"
+      ]
+    },
+    {
+      "id": "bt012",
+      "question": "what counts as a yes answer",
+      "type": "vague",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/utils/helpers.js",
+          "symbol": "isYes",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            85,
+            93
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: isYes",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: formatValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: hasSpecialMaterials",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: hasDisplayValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Sidebar.jsx :: Sidebar",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getTrackingStages",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: api",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MaterialSummary.jsx :: MaterialsSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/jsdoc.json :: (file)"
+      ]
+    },
+    {
+      "id": "bt013",
+      "question": "How does the local development server pass calls through to the back end?",
+      "type": "config",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/vite.config.js",
+          "symbol": "vite config",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            12,
+            24
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/vite.config.js :: vite.config",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: api",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getPort",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/jsdoc.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/package.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: config",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheet",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheetRequest",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getProductionDashboardReportId",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/main.jsx :: main",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getHeaders"
+      ]
+    },
+    {
+      "id": "bt014",
+      "question": "Which screen component draws the row of numbered steps showing how far an order has got, with a tick on finished steps?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/components/OrderProgress.jsx",
+          "symbol": "OrderProgress",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            1,
+            53
+          ]
+        }
+      ],
+      "rank": 11,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getTrackingStages",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: OrdersPanel",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/ProductSummary.jsx :: ProductSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MaterialSummary.jsx :: MaterialsSummary",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderProgress.jsx :: OrderProgress",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/App.jsx :: App",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Topbar.jsx :: Topbar",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: ProductionDashboardChart",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: WeeklyCapacity"
+      ]
+    },
+    {
+      "id": "bt015",
+      "question": "Where does the browser side send the customer's name, code and order number to look up one order?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/src/services/api.js",
+          "symbol": "searchOrder",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            11,
+            44
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: searchOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackingSearch.jsx :: TrackingSearch",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/TrackOrder.jsx :: TrackOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: OrderDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: getCustomerOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/MyOrders.jsx :: MyOrders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/AdditionalDetails.jsx :: AdditionalDetails",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getFirstOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/services/api.js :: submitSupportRequest",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getCurrentStageIndex",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/OrderDetails.jsx :: getStatusInformation",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/App.jsx :: App",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeOrderNumber",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/Support.jsx :: Support"
+      ]
+    },
+    {
+      "id": "bt016",
+      "question": "Where do we look up a value in a spreadsheet row when the column titles may differ in spacing and punctuation as well as case?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server/utils/helpers.js",
+          "symbol": "getColumnValue",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            63,
+            72
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: getColumnValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: getOrderUnits",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeColumnName",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: convertRows",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: normalizeColumnName",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: getFirstOrderValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: findSheetByName",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/components/backup.jsx :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: hasSpecialMaterials",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeText",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: normalizeText",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: parseDateValue",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/helpers.js :: formatSpecialMaterials",
+        "thrs-customer-portal:THRS-Customer-Portal-main/src/utils/dateHelpers.js :: formatDate",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/helpers.js :: normalizeOrderNumber"
+      ]
+    },
+    {
+      "id": "bt017",
+      "question": "Where does the server decide which port to listen on so the hosting platform can override it?",
+      "type": "module",
+      "holdout": true,
+      "repo": "thrs-customer-portal",
+      "expected": [
+        {
+          "path": "THRS-Customer-Portal-main/server.js",
+          "symbol": "port and listen",
+          "repo": "thrs-customer-portal",
+          "lines": [
+            30,
+            37
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getPort",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/vite.config.js :: vite.config",
+        "thrs-customer-portal:THRS-Customer-Portal-main/jsdoc.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: config",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server.js :: server",
+        "thrs-customer-portal:THRS-Customer-Portal-main/package.json :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getScheduleReportId",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getProductionDashboardReportId",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getTbcReportId",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/smartsheet.js :: smartsheet",
+        "thrs-customer-portal:THRS-Customer-Portal-main/README.md :: (file)",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/config.js :: getHeaders",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: calculateWeeklyCapacity",
+        "thrs-customer-portal:THRS-Customer-Portal-main/server/utils/orderProcessing.js :: formatCustomerOrder"
+      ]
+    }
+  ]
+}

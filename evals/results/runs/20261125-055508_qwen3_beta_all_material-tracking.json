@@ -1,0 +1,1031 @@
+{
+  "created_at": "2026-11-25T05:55:08+00:00",
+  "label": "beta_all_material-tracking",
+  "model": "qwen3-embedding:0.6b",
+  "profile": "qwen3",
+  "limit": 20,
+  "repo_filter": false,
+  "run": {
+    "git_sha": "e0b16cfddd80f4a0346a6f92223847acb23224fa",
+    "git_dirty": true,
+    "settings": {
+      "context_only_summaries": true,
+      "context_only_interfaces": true,
+      "ranking_defaults": {
+        "vector_weight": 1.0,
+        "keyword_weight": 0.5,
+        "rewrite_weight": 1.0,
+        "symbol_weight": 0.0,
+        "summary_weight": null,
+        "interface_weight": null,
+        "test_weight": 0.5,
+        "file_weight": 1.0
+      },
+      "rrf_k": 60,
+      "candidate_multiplier": 3,
+      "snippet_lines": 15,
+      "small_container_lines": 60,
+      "max_chunk_lines": 300,
+      "fallback_chunk_lines": 60,
+      "data_dir": "data"
+    },
+    "question_files": {
+      "material-tracking.yaml": "2d457d5b0ea4"
+    }
+  },
+  "unreachable": {},
+  "metrics": {
+    "ALL": {
+      "n": 21,
+      "mrr": 0.4104020735599683,
+      "mrr_ci": [
+        0.23474069789859264,
+        0.6080211211790159
+      ],
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.42857142857142855,
+        "5": 0.5238095238095238,
+        "10": 0.5714285714285714,
+        "20": 0.7142857142857143
+      }
+    },
+    "type=config": {
+      "n": 3,
+      "mrr": 0.08333333333333333,
+      "mrr_ci": [
+        0.0,
+        0.16666666666666666
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.3333333333333333,
+        "10": 0.3333333333333333,
+        "20": 0.3333333333333333
+      }
+    },
+    "type=near_duplicate": {
+      "n": 7,
+      "mrr": 0.4395604395604396,
+      "mrr_ci": [
+        0.14285714285714285,
+        0.8571428571428571
+      ],
+      "recall": {
+        "1": 0.42857142857142855,
+        "3": 0.42857142857142855,
+        "5": 0.42857142857142855,
+        "10": 0.42857142857142855,
+        "20": 0.5714285714285714
+      }
+    },
+    "type=paraphrase": {
+      "n": 7,
+      "mrr": 0.5436507936507936,
+      "mrr_ci": [
+        0.22222222222222224,
+        0.8571428571428571
+      ],
+      "recall": {
+        "1": 0.42857142857142855,
+        "3": 0.5714285714285714,
+        "5": 0.7142857142857143,
+        "10": 0.7142857142857143,
+        "20": 0.8571428571428571
+      }
+    },
+    "type=test_bait": {
+      "n": 1,
+      "mrr": 0.3333333333333333,
+      "mrr_ci": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "recall": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      }
+    },
+    "type=vague": {
+      "n": 3,
+      "mrr": 0.3842105263157895,
+      "mrr_ci": [
+        0.06842105263157895,
+        1.0
+      ],
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.6666666666666666,
+        "20": 1.0
+      }
+    },
+    "tuning set": {
+      "n": 15,
+      "mrr": 0.42105413105413103,
+      "mrr_ci": [
+        0.20846153846153845,
+        0.6444444444444444
+      ],
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.4666666666666667,
+        "5": 0.5333333333333333,
+        "10": 0.6,
+        "20": 0.7333333333333333
+      }
+    },
+    "holdout set": {
+      "n": 6,
+      "mrr": 0.38377192982456143,
+      "mrr_ci": [
+        0.05043859649122807,
+        0.7171052631578947
+      ],
+      "recall": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.5,
+        "10": 0.5,
+        "20": 0.6666666666666666
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "bk001",
+      "question": "Where do we split the identifier read from a tag into its quantity, part number, type and work order number?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "epc_type_map.py",
+          "symbol": "parse_tag_id",
+          "repo": "material-tracking",
+          "lines": [
+            35,
+            81
+          ]
+        },
+        {
+          "path": "dashboard/src/utils/parseEpc.js",
+          "symbol": "parseEpc",
+          "repo": "material-tracking",
+          "lines": [
+            28,
+            83
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "material-tracking:epc_type_map.py :: parse_tag_id",
+        "material-tracking:tracking/listener.py :: _tag_detail",
+        "material-tracking:epc_type_map.py :: epc_type_map",
+        "material-tracking:dashboard/src/utils/parseEpc.js :: parseEpc",
+        "material-tracking:r41/ingest.py :: _ensure_tag_and_part",
+        "material-tracking:r41/parse_r41.py :: _parse_istk",
+        "material-tracking:tracking/storage.py :: DwellTracker._find_or_create_part",
+        "material-tracking:dashboard/src/utils/ibusOrder.js :: partTagLabel",
+        "material-tracking:api.py :: _ibus_order_key",
+        "material-tracking:api.py :: _work_order_components_by_ibus",
+        "material-tracking:api.py :: get_work_order",
+        "material-tracking:api.py :: _work_order_parts_by_ibus",
+        "material-tracking:r41/parse_r41.py :: _build_epc",
+        "material-tracking:dashboard/src/utils/parseEpc.js :: parseEpc",
+        "material-tracking:api.py :: list_work_order_components",
+        "material-tracking:api.py :: _part_tag_label",
+        "material-tracking:dashboard/src/utils/ibusOrder.js :: ibusOrderKey",
+        "material-tracking:sim/run.py :: _load_parts",
+        "material-tracking:r41/ingest.py :: ingest",
+        "material-tracking:r41/parse_r41.py :: parse_r41"
+      ]
+    },
+    {
+      "id": "bk002",
+      "question": "How do we throw away antenna reads whose signal is too weak or whose tag text is not on the allowed list?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "tracking/listener.py",
+          "symbol": "_passes_filters",
+          "repo": "material-tracking",
+          "lines": [
+            90,
+            102
+          ]
+        }
+      ],
+      "rank": 18,
+      "top": [
+        "material-tracking:tracking/listener.py :: _group_reads",
+        "material-tracking:tracking/storage.py :: DwellTracker.ingest_batch",
+        "material-tracking:api.py :: _attach_last_antennas",
+        "material-tracking:tracking/listener.py :: _print_reads",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_tennoner_exit_sighting",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:api.py :: recent_raw_reads",
+        "material-tracking:tracking/listener.py :: listener",
+        "material-tracking:tracking/listener.py :: run_http",
+        "material-tracking:tracking/storage.py :: storage",
+        "material-tracking:config.py :: config",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:sim/run.py :: _move",
+        "material-tracking:sim/run.py :: run",
+        "material-tracking:sim/run.py :: _finish_all",
+        "material-tracking:sim/run.py :: _try_move_command",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:tracking/listener.py :: _passes_filters",
+        "material-tracking:sim/run.py :: _start_all_at",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_gannomat_exit_sighting"
+      ]
+    },
+    {
+      "id": "bk003",
+      "question": "Where do we squash a batch of tag reads so each tag-and-antenna pair appears once with its strongest signal?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "tracking/listener.py",
+          "symbol": "_group_reads",
+          "repo": "material-tracking",
+          "lines": [
+            105,
+            129
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "material-tracking:tracking/listener.py :: _group_reads",
+        "material-tracking:tracking/storage.py :: DwellTracker.ingest_batch",
+        "material-tracking:tracking/listener.py :: _print_reads",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:api.py :: _attach_last_antennas",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:tracking/listener.py :: _summarize_batch",
+        "material-tracking:tracking/storage.py :: storage",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:sim/run.py :: _auto_run",
+        "material-tracking:tracking/listener.py :: run_http",
+        "material-tracking:api.py :: recent_raw_reads",
+        "material-tracking:sim/run.py :: _finish_all",
+        "material-tracking:r41/ingest.py :: _ensure_tag_and_part",
+        "material-tracking:tracking/rtls_lookup.py :: operator_name",
+        "material-tracking:sim/simulate_line.py :: _clear_prior_run",
+        "material-tracking:tracking/rtls_live.py :: accept_position",
+        "material-tracking:sim/simulate_ibus478623.py :: _strip_operator_credit",
+        "material-tracking:sim/simulate_ibus478623.py :: _clear_prior_run",
+        "material-tracking:sim/run.py :: _start_all_at"
+      ]
+    },
+    {
+      "id": "bk004",
+      "question": "How long can a part sit at a processing station with no progress before we give up on it?",
+      "type": "config",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "config.py",
+          "symbol": "ABANDON_TIMEOUT_SEC",
+          "repo": "material-tracking",
+          "lines": [
+            121,
+            123
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "material-tracking:tracking/station_specs.py :: estimate_order_pipeline",
+        "material-tracking:tracking/station_specs.py :: part_weighted_progress",
+        "material-tracking:tracking/station_specs.py :: station_specs",
+        "material-tracking:r41/parse_r41.py :: station_progress_pct",
+        "material-tracking:tracking/storage.py :: DwellTracker._sweep_once",
+        "material-tracking:tracking/station_specs.py :: station_part_dwell_estimate",
+        "material-tracking:api.py :: _progress_fraction",
+        "material-tracking:api.py :: _build_attention_items",
+        "material-tracking:sim/simulate_ibus478623.py :: _run_trailing_part",
+        "material-tracking:api.py :: _build_machine_analytics",
+        "material-tracking:api.py :: _build_drawing_analytics",
+        "material-tracking:tracking/station_specs.py :: default_seed_for_station",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: looksComplete",
+        "material-tracking:api.py :: analytics",
+        "material-tracking:tracking/station_specs.py :: position_progress",
+        "material-tracking:api.py :: api",
+        "material-tracking:api.py :: _demo_ibus478623_estimate",
+        "material-tracking:api.py :: _build_ibus_order_analytics",
+        "material-tracking:tracking/station_specs.py :: spec_row_to_api",
+        "material-tracking:api.py :: api"
+      ]
+    },
+    {
+      "id": "bk005",
+      "question": "How many repeated reads within a short window are needed before we believe a part is really at a station?",
+      "type": "config",
+      "holdout": true,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "config.py",
+          "symbol": "MIN_READS_FOR_SESSION",
+          "repo": "material-tracking",
+          "lines": [
+            96,
+            104
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "material-tracking:api.py :: _background_poll",
+        "material-tracking:tracking/storage.py :: DwellTracker.ingest_batch",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:tracking/station_specs.py :: station_part_dwell_estimate",
+        "material-tracking:api.py :: summary",
+        "material-tracking:api.py :: _station_actual_dwells",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_presence",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_dwell_entry",
+        "material-tracking:tracking/storage.py :: storage",
+        "material-tracking:sim/run.py :: _auto_run",
+        "material-tracking:sim/run.py :: _start_all_at",
+        "material-tracking:api.py :: recent_raw_reads",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:tracking/rtls_lookup.py :: station_benchmarks",
+        "material-tracking:RTLS/stationBenchmarks.json :: (file)",
+        "material-tracking:tracking/station_specs.py :: position_progress",
+        "material-tracking:sim/simulate_line.py :: simulate_line",
+        "material-tracking:sim/run.py :: run"
+      ]
+    },
+    {
+      "id": "bk006",
+      "question": "Where do we turn the station a part has reached into a percent of the line completed, treating some alternate station names as the same?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "r41/parse_r41.py",
+          "symbol": "station_progress_pct",
+          "repo": "material-tracking",
+          "lines": [
+            220,
+            234
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "material-tracking:r41/parse_r41.py :: station_progress_pct",
+        "material-tracking:tracking/station_specs.py :: estimate_order_pipeline",
+        "material-tracking:dashboard/src/utils/stationStatus.js :: getStationStatus",
+        "material-tracking:tracking/station_specs.py :: part_weighted_progress",
+        "material-tracking:api.py :: list_station_specifications",
+        "material-tracking:api.py :: report_stations",
+        "material-tracking:api.py :: _build_machine_analytics",
+        "material-tracking:api.py :: summary",
+        "material-tracking:tracking/station_specs.py :: station_part_dwell_estimate",
+        "material-tracking:api.py :: _build_drawing_analytics",
+        "material-tracking:api.py :: _station_actual_dwells",
+        "material-tracking:tracking/station_specs.py :: position_progress",
+        "material-tracking:api.py :: _build_parts_summary",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: progressPct",
+        "material-tracking:api.py :: _progress_fraction",
+        "material-tracking:tracking/station_specs.py :: station_specs",
+        "material-tracking:api.py :: _station_progress_index",
+        "material-tracking:api.py :: _build_ibus_order_analytics",
+        "material-tracking:api.py :: api",
+        "material-tracking:api.py :: _build_ibus_journeys"
+      ]
+    },
+    {
+      "id": "bk007",
+      "question": "How do we label an actual dwell time as on target, slightly over or well over its target?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "tracking/station_specs.py",
+          "symbol": "compare_to_target",
+          "repo": "material-tracking",
+          "lines": [
+            247,
+            257
+          ]
+        }
+      ],
+      "rank": 2,
+      "top": [
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: targetLabel",
+        "material-tracking:tracking/station_specs.py :: compare_to_target",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: vsTargetBadge",
+        "material-tracking:tracking/station_specs.py :: station_part_dwell_estimate",
+        "material-tracking:tracking/station_specs.py :: _target_part_dwell",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:api.py :: _build_drawing_analytics",
+        "material-tracking:tracking/station_specs.py :: station_specs",
+        "material-tracking:tracking/station_specs.py :: part_weighted_progress",
+        "material-tracking:tracking/station_specs.py :: spec_row_to_api",
+        "material-tracking:api.py :: _build_machine_analytics",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: TrendsTab",
+        "material-tracking:dashboard/src/pages/OperatorAnalyticsPage.jsx :: OperatorDetailView",
+        "material-tracking:api.py :: _build_drawing_analytics",
+        "material-tracking:sim/run.py :: _auto_run",
+        "material-tracking:api.py :: _build_attention_items",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:api.py :: _build_operator_trends",
+        "material-tracking:dashboard/src/components/DwellTimer.jsx :: DwellTimer",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: TodayTab"
+      ]
+    },
+    {
+      "id": "bk008",
+      "question": "What happens when someone manually closes a stuck part session from the dashboard?",
+      "type": "test_bait",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "api.py",
+          "symbol": "end_session",
+          "repo": "material-tracking",
+          "lines": [
+            1166,
+            1194
+          ]
+        }
+      ],
+      "rank": 3,
+      "top": [
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_gannomat_exit_sighting",
+        "material-tracking:tracking/rtls_storage.py :: finalize_session_operators",
+        "material-tracking:api.py :: end_session",
+        "material-tracking:dashboard/src/utils/stationStatus.js :: partLabelForSessions",
+        "material-tracking:api.py :: completed_sessions",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_tennoner_exit_sighting",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_dwell_entry",
+        "material-tracking:tracking/storage.py :: DwellTracker._session_still_open",
+        "material-tracking:api.py :: api",
+        "material-tracking:database/migrate.py :: _m004_live_view",
+        "material-tracking:api.py :: live_sessions",
+        "material-tracking:tracking/rtls_storage.py :: try_assign_on_session_open",
+        "material-tracking:tracking/storage.py :: DwellTracker._finalize",
+        "material-tracking:tracking/rtls_storage.py :: _open_sessions_at_station",
+        "material-tracking:tracking/storage.py :: DwellTracker._maybe_complete_ibus_order",
+        "material-tracking:api.py :: report_sessions",
+        "material-tracking:api.py :: summary",
+        "material-tracking:tracking/rtls_storage.py :: _relink_unassigned_open_sessions",
+        "material-tracking:tracking/storage.py :: _Session",
+        "material-tracking:tracking/storage.py :: DwellTracker.close_open_sessions_for_epc"
+      ]
+    },
+    {
+      "id": "bk009",
+      "question": "Which endpoint returns the latest raw antenna reads together with the reader and station each came from?",
+      "type": "paraphrase",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "api.py",
+          "symbol": "recent_raw_reads",
+          "repo": "material-tracking",
+          "lines": [
+            1130,
+            1161
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "material-tracking:api.py :: recent_raw_reads",
+        "material-tracking:api.py :: _attach_last_antennas",
+        "material-tracking:api.py :: list_antennas",
+        "material-tracking:tracking/storage.py :: DwellTracker.ingest_batch",
+        "material-tracking:database/migrate.py :: _m006_seed_reader_and_antennas",
+        "material-tracking:database/migrate.py :: _m012_seed_line_antennas",
+        "material-tracking:tracking/listener.py :: run_http",
+        "material-tracking:tracking/storage.py :: DwellTracker._load_antenna_roles",
+        "material-tracking:api.py :: list_readers",
+        "material-tracking:tracking/listener.py :: _print_reads",
+        "material-tracking:sim/run.py :: run",
+        "material-tracking:database/migrate.py :: _m008_seed_insert_antenna",
+        "material-tracking:api.py :: api",
+        "material-tracking:api.py :: summary",
+        "material-tracking:api.py :: index",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:tracking/listener.py :: _group_reads",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:api.py :: _background_poll",
+        "material-tracking:sim/run.py :: _start_all_at"
+      ]
+    },
+    {
+      "id": "bk010",
+      "question": "how do we wipe the live tracking data and start clean without losing the configuration",
+      "type": "vague",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "api.py",
+          "symbol": "reset_sessions",
+          "repo": "material-tracking",
+          "lines": [
+            1232,
+            1281
+          ]
+        }
+      ],
+      "rank": 10,
+      "top": [
+        "material-tracking:tracking/storage.py :: DwellTracker.reset_state",
+        "material-tracking:api.py :: api",
+        "material-tracking:sim/run.py :: _clear_tracking_db",
+        "material-tracking:dashboard/src/pages/LiveDashboard.jsx :: CleanStartModal",
+        "material-tracking:sim/simulate_line.py :: _clear_prior_run",
+        "material-tracking:sim/simulate_ibus478623.py :: _clear_prior_run",
+        "material-tracking:api.py :: rtls_live",
+        "material-tracking:dashboard/src/hooks/useRtlsLive.js :: useRtlsLive",
+        "material-tracking:api.py :: api",
+        "material-tracking:api.py :: reset_sessions",
+        "material-tracking:tracking/rtls_live.py :: clear_demo_zones",
+        "material-tracking:sim/run.py :: _start_all_at",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:dashboard/src/pages/LiveDashboard.jsx :: LiveDashboard",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:api.py :: rtls_demo",
+        "material-tracking:tracking/storage.py :: DwellTracker.close_open_sessions_for_epc",
+        "material-tracking:tracking/rtls_storage.py :: get_live_state",
+        "material-tracking:tracking/storage.py :: DwellTracker._drop_stale_open",
+        "material-tracking:tracking/storage.py :: DwellTracker._sweep_once"
+      ]
+    },
+    {
+      "id": "bk011",
+      "question": "How do we read the cutting software's job file into a project plus a bill of parts?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "r41/parse_r41.py",
+          "symbol": "parse_r41_text",
+          "repo": "material-tracking",
+          "lines": [
+            127,
+            178
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "material-tracking:r41/parse_r41.py :: parse_r41_text",
+        "material-tracking:sim/run.py :: _load_parts",
+        "material-tracking:r41/show_parts.py :: main",
+        "material-tracking:r41/show_parts.py :: show_parts",
+        "material-tracking:r41/ingest.py :: ingest",
+        "material-tracking:r41/parse_r41.py :: parse_r41_file",
+        "material-tracking:api.py :: ingest_work_orders",
+        "material-tracking:r41/ingest.py :: main",
+        "material-tracking:sim/simulate_ibus478623.py :: _build_order",
+        "material-tracking:api.py :: list_parts",
+        "material-tracking:r41/show_parts.py :: _print_order",
+        "material-tracking:r41/ingest.py :: ingest_order",
+        "material-tracking:r41/parse_r41.py :: _parse_istk",
+        "material-tracking:sim/seed_test_wo.py :: main",
+        "material-tracking:r41/__init__.py :: __init__",
+        "material-tracking:r41/parse_r41.py :: parse_r41",
+        "material-tracking:sim/simulate_line.py :: _ingest_fixture",
+        "recollect:src/Thrislington.Quoting.Web/Services/PricingWorkbookParser.cs :: PricingWorkbookParser.ParseXlsx",
+        "mes-repo:MES Post/Domain/Models.cs :: Job",
+        "material-tracking:api.py :: _work_order_parts_by_ibus"
+      ]
+    },
+    {
+      "id": "bk012",
+      "question": "How do we assemble the radio tag payload for a part from its quantity, reference, type code and work order?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "r41/parse_r41.py",
+          "symbol": "_build_epc",
+          "repo": "material-tracking",
+          "lines": [
+            54,
+            58
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "material-tracking:r41/parse_r41.py :: _build_epc",
+        "material-tracking:r41/ingest.py :: _ensure_tag_and_part",
+        "material-tracking:tracking/listener.py :: _tag_detail",
+        "material-tracking:epc_type_map.py :: epc_type_map",
+        "material-tracking:dashboard/src/utils/parseEpc.js :: parseEpc",
+        "material-tracking:r41/parse_r41.py :: _format_tag",
+        "material-tracking:tracking/storage.py :: DwellTracker._find_or_create_part",
+        "material-tracking:sim/seed_test_wo.py :: _tag_label",
+        "material-tracking:epc_type_map.py :: parse_tag_id",
+        "material-tracking:sim/seed_test_wo.py :: main",
+        "material-tracking:sim/simulate_ibus478623.py :: _build_order",
+        "material-tracking:r41/show_parts.py :: _print_order",
+        "material-tracking:r41/parse_r41.py :: _parse_istk",
+        "material-tracking:api.py :: list_tags",
+        "mes-repo:MES Post/Domain/Models.cs :: JobDto",
+        "material-tracking:api.py :: _work_order_components_by_ibus",
+        "material-tracking:sim/run.py :: _load_parts",
+        "material-tracking:r41/ingest.py :: ingest_order",
+        "material-tracking:api.py :: list_parts",
+        "material-tracking:r41/parse_r41.py :: parse_r41"
+      ]
+    },
+    {
+      "id": "bk013",
+      "question": "Where do we handle a message saying an operator badge entered or left a zone?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "tracking/sewio_client.py",
+          "symbol": "parse_zone_message",
+          "repo": "material-tracking",
+          "lines": [
+            92,
+            107
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "material-tracking:sim/simulate_line.py :: _evict_other_operators",
+        "material-tracking:sim/simulate_ibus478623.py :: _evict_other_operators",
+        "material-tracking:api.py :: _operator_dict",
+        "material-tracking:tracking/rtls_storage.py :: _operators_in_station_zone",
+        "material-tracking:tracking/sewio_client.py :: _handle_message",
+        "material-tracking:sim/simulate_line.py :: _ensure_zane_operator",
+        "material-tracking:sim/simulate_ibus478623.py :: _ensure_zane_operator",
+        "material-tracking:sim/simulate_ibus478623.py :: _zane_zone",
+        "material-tracking:sim/simulate_line.py :: _zane_zone",
+        "material-tracking:api.py :: analytics_operator_detail",
+        "material-tracking:sim/operator_move.py :: _worker",
+        "material-tracking:dashboard/src/pages/LiveDashboard.jsx :: OperatorMarker",
+        "material-tracking:tracking/rtls_storage.py :: sync_zone_presence_from_db",
+        "material-tracking:tracking/rtls_storage.py :: try_assign_on_session_open",
+        "material-tracking:tracking/rtls_storage.py :: _upsert_current_zone",
+        "material-tracking:dashboard/src/pages/OperatorAnalyticsPage.jsx :: OperatorCard",
+        "material-tracking:tracking/rtls_storage.py :: _open_zone_visit",
+        "material-tracking:api.py :: _attach_operators",
+        "material-tracking:tracking/rtls_storage.py :: _close_open_zone_visit",
+        "material-tracking:tracking/rtls_storage.py :: _relink_unassigned_open_sessions"
+      ]
+    },
+    {
+      "id": "bk014",
+      "question": "Where do we handle a coordinate update for a badge coming from the location system's feed?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "tracking/sewio_client.py",
+          "symbol": "parse_position_message",
+          "repo": "material-tracking",
+          "lines": [
+            77,
+            89
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "material-tracking:tracking/rtls_live.py :: accept_position",
+        "material-tracking:tracking/rtls_storage.py :: bootstrap_positions_from_rest",
+        "material-tracking:tracking/rtls_live.py :: rtls_live",
+        "material-tracking:sim/simulate_line.py :: _evict_other_operators",
+        "material-tracking:sim/simulate_ibus478623.py :: _evict_other_operators",
+        "material-tracking:sim/simulate_line.py :: _ensure_zane_operator",
+        "material-tracking:tracking/sewio_client.py :: _subscribe",
+        "material-tracking:sim/simulate_ibus478623.py :: _ensure_zane_operator",
+        "material-tracking:tracking/rtls_live.py :: _fresh_positions",
+        "material-tracking:tracking/rtls_live.py :: record_position",
+        "material-tracking:sim/run.py :: _notify_dashboard",
+        "material-tracking:api.py :: _direct_emit",
+        "material-tracking:sim/run.py :: _move",
+        "material-tracking:tracking/sewio_client.py :: _handle_message",
+        "material-tracking:tracking/rtls_live.py :: record_zone_event",
+        "material-tracking:tracking/sewio_client.py :: _parse_feed_body",
+        "material-tracking:tracking/sewio_client.py :: parse_feed_tag",
+        "material-tracking:tracking/rtls_storage.py :: sync_zone_presence_from_db",
+        "material-tracking:sim/operator_move.py :: _post_zone_event",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: vsTargetBadge"
+      ]
+    },
+    {
+      "id": "bk015",
+      "question": "which badge ids do we listen to for live positions",
+      "type": "vague",
+      "holdout": true,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "tracking/sewio_client.py",
+          "symbol": "_operator_feed_ids",
+          "repo": "material-tracking",
+          "lines": [
+            119,
+            130
+          ]
+        }
+      ],
+      "rank": 1,
+      "top": [
+        "material-tracking:tracking/sewio_client.py :: _operator_feed_ids",
+        "material-tracking:tracking/rtls_live.py :: _fresh_positions",
+        "material-tracking:tracking/rtls_viewer.py :: _print_snapshot",
+        "material-tracking:tracking/rtls_viewer.py :: main",
+        "material-tracking:tracking/rtls_storage.py :: bootstrap_positions_from_rest",
+        "material-tracking:tracking/rtls_live.py :: known_tag_ids",
+        "material-tracking:tracking/rtls_viewer.py :: _run_viewer",
+        "material-tracking:tracking/rtls_live.py :: accept_position",
+        "material-tracking:tracking/rtls_storage.py :: get_live_state",
+        "material-tracking:tracking/rtls_live.py :: rtls_live",
+        "material-tracking:tracking/rtls_viewer.py :: rtls_viewer",
+        "material-tracking:tracking/rtls_live.py :: get_snapshot",
+        "material-tracking:tracking/rtls_live.py :: test_feed_ids",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: vsTargetBadge",
+        "material-tracking:tracking/rtls_viewer.py :: _summary_loop",
+        "material-tracking:dashboard/src/hooks/useRtlsLive.js :: zoneOnlyState",
+        "material-tracking:api.py :: _emit_rtls_snapshot",
+        "material-tracking:tracking/rtls_live.py :: record_position",
+        "material-tracking:tracking/rtls_live.py :: operator_feed_ids",
+        "material-tracking:api.py :: _operator_dict"
+      ]
+    },
+    {
+      "id": "bk016",
+      "question": "Which settings say which antenna ports belong to the entry, exit and insert-station readers?",
+      "type": "config",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "config.py",
+          "symbol": "ENTRY_ANTENNA",
+          "repo": "material-tracking",
+          "lines": [
+            28,
+            32
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "material-tracking:database/migrate.py :: _m006_seed_reader_and_antennas",
+        "material-tracking:database/migrate.py :: _m012_seed_line_antennas",
+        "material-tracking:database/migrate.py :: _m008_seed_insert_antenna",
+        "material-tracking:config.py :: config",
+        "material-tracking:tracking/listener.py :: _antenna_role",
+        "material-tracking:api.py :: list_antennas",
+        "material-tracking:api.py :: _attach_last_antennas",
+        "material-tracking:tracking/listener.py :: _all_antenna_ports",
+        "material-tracking:api.py :: list_readers",
+        "material-tracking:sim/run.py :: run",
+        "material-tracking:tracking/storage.py :: DwellTracker.ingest_batch",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:sim/simulate_line.py :: simulate_line",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:sim/run.py :: _print_antenna_map",
+        "material-tracking:tracking/storage.py :: storage",
+        "material-tracking:sim/run.py :: run",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_gannomat_exit_sighting",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_tennoner_exit_sighting",
+        "material-tracking:api.py :: recent_raw_reads"
+      ]
+    },
+    {
+      "id": "bk017",
+      "question": "Which hook keeps every dashboard page refreshing when new tag reads arrive and still polls if a push is missed?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "dashboard/src/hooks/useLiveSocket.js",
+          "symbol": "useLiveSocket",
+          "repo": "material-tracking",
+          "lines": [
+            4,
+            44
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "material-tracking:dashboard/src/hooks/useRtlsLive.js :: mergeZone",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:README.md :: (file)",
+        "material-tracking:sim/simulate_ibus478623.py :: _notify_dashboard_async",
+        "material-tracking:sim/simulate_ibus478623.py :: _notify_dashboard",
+        "material-tracking:sim/simulate_line.py :: _notify_dashboard_async",
+        "material-tracking:tracking/listener.py :: listener",
+        "material-tracking:api.py :: api",
+        "material-tracking:api.py :: notify_clients",
+        "material-tracking:sim/simulate_line.py :: _notify_dashboard",
+        "material-tracking:sim/run.py :: _notify_dashboard",
+        "material-tracking:tracking/rtls_storage.py :: bootstrap_positions_from_rest",
+        "material-tracking:tracking/rtls_live.py :: _fresh_positions",
+        "material-tracking:api.py :: _background_poll",
+        "material-tracking:tracking/listener.py :: run_http",
+        "material-tracking:tracking/rtls_viewer.py :: run_health_check",
+        "material-tracking:tracking/rtls_live.py :: accept_position",
+        "material-tracking:tracking/rtls_storage.py :: rest_health",
+        "material-tracking:tracking/rtls_live.py :: rtls_live",
+        "material-tracking:dashboard/src/App.jsx :: App"
+      ]
+    },
+    {
+      "id": "bk018",
+      "question": "Which component shows a timer that keeps counting while a part is still at a station and a fixed duration once it has left?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "dashboard/src/components/DwellTimer.jsx",
+          "symbol": "DwellTimer",
+          "repo": "material-tracking",
+          "lines": [
+            16,
+            42
+          ]
+        }
+      ],
+      "rank": null,
+      "top": [
+        "material-tracking:dashboard/src/pages/LiveDashboard.jsx :: StationDetailPanel",
+        "material-tracking:dashboard/src/utils/stationStatus.js :: getStationStatus",
+        "material-tracking:dashboard/src/components/MachineStatusPanel.jsx :: MachineStatusPanel",
+        "material-tracking:tracking/station_specs.py :: estimate_order_pipeline",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: IbusOrdersSidebar",
+        "material-tracking:tracking/storage.py :: DwellTracker._handle_gannomat_exit_sighting",
+        "material-tracking:api.py :: _demo_ibus478623_estimate",
+        "material-tracking:api.py :: api",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: StationSettingsPage",
+        "material-tracking:api.py :: report_stations",
+        "material-tracking:dashboard/src/pages/LiveDashboard.jsx :: LiveDashboard",
+        "material-tracking:tracking/storage.py :: _Session",
+        "material-tracking:sim/simulate_ibus478623.py :: _run_trailing_part",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: PartMachineView",
+        "material-tracking:dashboard/src/pages/OperatorAnalyticsPage.jsx :: OperatorDetailView",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: StationSettingsPage",
+        "material-tracking:api.py :: _build_attention_items",
+        "material-tracking:tracking/station_specs.py :: _target_part_dwell",
+        "material-tracking:api.py :: summary",
+        "material-tracking:database/migrate.py :: _m016_tenoner_return_count"
+      ]
+    },
+    {
+      "id": "bk019",
+      "question": "Where do we write a number of seconds as hours, minutes and seconds text?",
+      "type": "near_duplicate",
+      "holdout": false,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "dashboard/src/components/DwellTimer.jsx",
+          "symbol": "formatDwell",
+          "repo": "material-tracking",
+          "lines": [
+            3,
+            14
+          ]
+        }
+      ],
+      "rank": 13,
+      "top": [
+        "material-tracking:api.py :: _dwell_display",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: secondsToParts",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: formatSeconds",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: partsToSeconds",
+        "material-tracking:api.py :: _parts_per_active_hour",
+        "material-tracking:dashboard/src/pages/StationSettingsPage.jsx :: DurationField",
+        "material-tracking:dashboard/src/pages/CompletedIbusPage.jsx :: varianceClass",
+        "material-tracking:api.py :: _variance_display",
+        "material-tracking:api.py :: _demo_ibus478623_estimate",
+        "qms-repo:qms-api-functions/Functions/readme.md :: (file)",
+        "material-tracking:tracking/station_specs.py :: _session_dwell_seconds",
+        "material-tracking:api.py :: _attach_order_time_estimates",
+        "material-tracking:dashboard/src/components/DwellTimer.jsx :: formatDwell",
+        "material-tracking:dashboard/src/pages/AnalyticsPage.jsx :: formatDwell",
+        "material-tracking:api.py :: _session_dict",
+        "material-tracking:dashboard/src/pages/OperatorAnalyticsPage.jsx :: formatDwell",
+        "material-tracking:dashboard/src/components/MachineStatusPanel.jsx :: DwellCell",
+        "material-tracking:api.py :: _hourly_buckets_from_timestamps",
+        "material-tracking:tracking/station_specs.py :: station_part_dwell_estimate",
+        "material-tracking:api.py :: _local_hour"
+      ]
+    },
+    {
+      "id": "bk020",
+      "question": "How do we make different spellings of a station name resolve to one standard name?",
+      "type": "paraphrase",
+      "holdout": true,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "tracking/station_specs.py",
+          "symbol": "canonical_station",
+          "repo": "material-tracking",
+          "lines": [
+            71,
+            75
+          ]
+        }
+      ],
+      "rank": 4,
+      "top": [
+        "material-tracking:tracking/rtls_lookup.py :: station_for_zone",
+        "material-tracking:tracking/rtls_storage.py :: _station_name_candidates",
+        "material-tracking:api.py :: _spec_for_station",
+        "material-tracking:tracking/station_specs.py :: canonical_station",
+        "material-tracking:tracking/station_specs.py :: _machines_for_station",
+        "material-tracking:tracking/storage.py :: DwellTracker._load_station_names",
+        "material-tracking:api.py :: _final_spine_station",
+        "material-tracking:tracking/rtls_storage.py :: _station_id",
+        "material-tracking:tracking/station_specs.py :: fetch_specs_by_name",
+        "material-tracking:tracking/storage.py :: DwellTracker._lookup_station",
+        "material-tracking:tracking/rtls_lookup.py :: zones_for_station",
+        "material-tracking:tracking/station_specs.py :: default_seed_for_station",
+        "material-tracking:api.py :: list_station_specifications",
+        "material-tracking:api.py :: update_station_specification",
+        "material-tracking:tracking/station_specs.py :: station_part_dwell_estimate",
+        "material-tracking:database/migrate.py :: _m015_station_specifications",
+        "material-tracking:tracking/station_specs.py :: position_progress",
+        "material-tracking:tracking/rtls_lookup.py :: mes_to_station",
+        "material-tracking:tracking/rtls_storage.py :: rtls_storage",
+        "material-tracking:dashboard/src/components/IbusOrdersSidebar.jsx :: shortStation"
+      ]
+    },
+    {
+      "id": "bk021",
+      "question": "Which endpoint lists the sessions that are currently in progress at stations?",
+      "type": "vague",
+      "holdout": true,
+      "repo": "material-tracking",
+      "expected": [
+        {
+          "path": "api.py",
+          "symbol": "live_sessions",
+          "repo": "material-tracking",
+          "lines": [
+            566,
+            582
+          ]
+        }
+      ],
+      "rank": 19,
+      "top": [
+        "material-tracking:api.py :: api",
+        "material-tracking:tracking/rtls_storage.py :: _active_operators_at_station",
+        "material-tracking:dashboard/src/pages/FullReport.jsx :: FullReport",
+        "material-tracking:sim/simulate_ibus478623.py :: _latest_session_id",
+        "material-tracking:sim/simulate_line.py :: _latest_session_id",
+        "material-tracking:api.py :: _build_ibus_journeys",
+        "material-tracking:tracking/storage.py :: DwellTracker._recover_open_sessions",
+        "material-tracking:api.py :: analytics",
+        "material-tracking:api.py :: api",
+        "material-tracking:dashboard/src/utils/stationStatus.js :: getStationStatus",
+        "material-tracking:api.py :: _build_ibus_journeys",
+        "material-tracking:api.py :: summary",
+        "material-tracking:api.py :: api",
+        "material-tracking:dashboard/src/utils/stationStatus.js :: sessionsForStation",
+        "material-tracking:dashboard/src/utils/stationStatus.js :: getInUseStationStatuses",
+        "material-tracking:tracking/rtls_storage.py :: _open_sessions_at_station",
+        "material-tracking:api.py :: analytics_operator_detail",
+        "material-tracking:api.py :: analytics_drawing_detail",
+        "material-tracking:api.py :: live_sessions",
+        "material-tracking:api.py :: index"
+      ]
+    }
+  ]
+}
