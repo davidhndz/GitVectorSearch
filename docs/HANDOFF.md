@@ -38,7 +38,7 @@ See the README for setup. Common tasks:
 ```powershell
 .venv\Scripts\codesearch.exe index --all            # incremental; --force after a chunker change
 .venv\Scripts\codesearch.exe search "how do we get a token" --repo mes-repo
-.venv\Scripts\python.exe -m pytest -q               # 198 tests, no Ollama needed
+.venv\Scripts\python.exe -m pytest -q               # 208 tests, no Ollama needed
 .venv\Scripts\python.exe scripts\mcp_smoke.py "your question"   # real stdio MCP round trip
 ```
 
@@ -137,9 +137,11 @@ about 5 points. Do not quote a gain smaller than the bootstrap interval (about p
    not chunked structurally. Config JSON (ARM profiles, `launchSettings.json`) is still indexed as noise
    (37 of 119 qms chunks are line-window fallbacks, mostly JSON).
 6. **Carried from the 2026-11-02 review, not re-checked since:** fields and constants inside large C# classes are
-   only in context-only summaries; many chunks exceed 500 tokens; chunk ids can collide; the indexer deletes old
-   chunks before the new ones are embedded (an Ollama failure leaves files unsearchable); failed files are not
-   retried; namespaces are not part of symbols.
+   only in context-only summaries; many chunks exceed 500 tokens; chunk ids can collide; namespaces are not part
+   of symbols. (Fixed 2026-11-25: the indexer used to delete a changed file's chunks before embedding the new
+   ones, so an Ollama failure left it unsearchable. It now embeds first and only then swaps, see
+   `store.replace_files`; a failed file keeps its old chunks and is retried next run.) Still open: the repo's
+   "last indexed" time and commit advance even when some files failed, so freshness can over-report.
 
 ## 7. Suggested next steps
 

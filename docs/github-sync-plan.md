@@ -34,8 +34,8 @@ when the SHA changed.
 ## Phase 3: Safe updates
 
 - Per-repo lock so webhook and cron runs cannot index the same repo concurrently.
-- Embed first, then swap per file (today the indexer deletes old chunks before embedding; an
-  Ollama failure mid-run leaves files unsearchable).
+- ~~Embed first, then swap per file~~ Done 2026-11-25 (`store.replace_files`): a failed or interrupted run keeps
+  each file's old chunks, and a crash mid-swap is detected by `get_file_hashes` and repaired next run.
 - Store indexed SHA, status (indexing / ok / failed) and timestamp per repo so the MCP server can
   report freshness ("indexed 12 min ago at `abc123`").
 - Run LanceDB `optimize()` / compaction periodically (many small merge-inserts fragment the table).
