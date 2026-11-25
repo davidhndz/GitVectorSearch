@@ -235,7 +235,7 @@ def _long_py() -> str:
 
 def test_long_python_function_continuation_windows_carry_the_signature():
     from codesearch.embed import build_embed_text
-    parts = [c for c in chunk_file("r", "big.py", _long_py()) if c.symbol == "big" and c.kind == "function"]
+    parts = [c for c in chunk_file("r", "big.py", _long_py()) if c.symbol == "big"]
     assert len(parts) >= 3
     assert parts[0].context == ""                                    # first window has the def line itself
     assert all(p.context == "continues def big(a, b=2, c=3):" for p in parts[1:])
@@ -250,7 +250,7 @@ def test_short_python_functions_and_csharp_have_no_continuation_context():
     assert all(c.context == "" for c in chunk_file("r", "a.cs", SMALL))
 
 
-# ---------- oversized chunks: module blocks and function parts ----------
+# ---------- oversized module code is cut into blocks ----------
 
 from codesearch import chunker  # noqa: E402
 
@@ -291,33 +291,24 @@ def test_module_block_splitting_switch(monkeypatch):
     assert len([c for c in chunk_file("r", "cfg.py", _constants_module()) if c.kind == "module"]) == 1
 
 
-def _long_fn_with_steps() -> str:
-    steps = "".join(f"    # step {i}: combine the readings gathered for this stage\n    value_{i} = compute({i})\n    total += value_{i}\n\n" for i in range(60))
-    return "def pipeline(a, b):\n    total = 0\n\n" + steps + "    return total\n"
+def test_block_without_any_boundary_is_still_cut():
+    text = "TABLE = {\n" + "".join(f"    'key_{i}': {i},\n" for i in range(400)) + "}\n"
+    mods = [c for c in chunk_file("r", "tbl.py", text) if c.kind == "module"]
+    assert len(mods) >= 2 and all(len(m.code) < 4 * chunker.BLOCK_TARGET_CHARS for m in mods)
 
 
-def test_very_long_function_keeps_its_chunk_and_gets_parts_with_the_signature():
-    text = _long_fn_with_steps()
-    chunks = chunk_file("r", "p.py", text)
-    whole = [c for c in chunks if c.symbol == "pipeline" and c.kind == "function"]
-    parts = [c for c in chunks if c.symbol == "pipeline" and c.kind == "function_part"]
-    assert len(whole) == 1 and whole[0].context == ""
-    assert len(parts) >= 3
-    assert parts[0].context == "" and all(p.context == "continues def pipeline(a, b):" for p in parts[1:])
-    rows = text.split("\n")
-    for p in parts:
-        assert p.code == "\n".join(rows[p.start_line - 1 : p.end_line])
-        assert whole[0].start_line <= p.start_line and p.end_line <= whole[0].end_line
+def test_javascript_route_table_is_cut_into_blocks():
+    routes = "".join(
+        f"// route {i}\napp.get('/api/item{i}', (req, res) => {{\n  res.json({{ id: {i}, name: 'item {i}' }});\n}});\n\n"
+        for i in range(60))
+    mods = [c for c in chunk_file("r", "server.js", "const app = express();\n\n" + routes) if c.kind == "module"]
+    assert len(mods) >= 3
+    assert all(m.code.lstrip().startswith(("//", "const app")) for m in mods)
 
 
-def test_short_function_has_no_parts_and_parts_switch(monkeypatch):
-    assert not [c for c in chunk_file("r", "s.py", "def small():\n    return 1\n") if c.kind.endswith("_part")]
-    monkeypatch.setattr(chunker, "SPLIT_FUNCTIONS", False)
-    assert not [c for c in chunk_file("r", "p.py", _long_fn_with_steps()) if c.kind.endswith("_part")]
-
-
-def test_javascript_long_function_gets_parts_and_csharp_does_not():
-    js = "function run() {\n" + "".join(f"  // step {i}\n  doThing({i});\n  more({i});\n\n" for i in range(160)) + "}\n"
-    assert [c for c in chunk_file("r", "a.js", js) if c.kind == "function_part"]
-    cs = "class A {\n  void Run() {\n" + "".join(f"    // step {i}\n    DoThing({i});\n\n" for i in range(200)) + "  }\n}\n"
-    assert not [c for c in chunk_file("r", "A.cs", cs) if c.kind.endswith("_part")]
+def test_csharp_chunks_ignore_module_block_splitting(monkeypatch):
+    cs = "class A {\n" + "".join(f"  // note {i}\n  void M{i}() {{ }}\n\n" for i in range(150)) + "}\n"
+    before = chunk_file("r", "A.cs", cs)
+    monkeypatch.setattr(chunker, "SPLIT_MODULES", False)
+    assert [(c.start_line, c.end_line, c.kind) for c in before] == \
+        [(c.start_line, c.end_line, c.kind) for c in chunk_file("r", "A.cs", cs)]

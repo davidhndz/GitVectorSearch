@@ -11,12 +11,9 @@ from codesearch.config import (
     BLOCK_TARGET_CHARS,
     FALLBACK_CHUNK_LINES,
     FALLBACK_OVERLAP_LINES,
-    LONG_FUNCTION_CHARS,
     MAX_CHUNK_LINES,
     MODULE_SPLIT_MIN_CHARS,
-    PART_KIND_SUFFIX,
     SMALL_CONTAINER_LINES,
-    SPLIT_FUNCTIONS,
     SPLIT_MODULES,
     SUMMARY_KIND_SUFFIX,
     SPLIT_OVERLAP_LINES,
@@ -256,7 +253,7 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
         """`continued` is put into the embedded text of every window after the first, so a
         function cut at MAX_CHUNK_LINES still carries its signature there (display code and line
         numbers are not touched)."""
-        if kind == "module" and cfg.split_oversized and SPLIT_MODULES and _chars(lines, start, end) > MODULE_SPLIT_MIN_CHARS:
+        if kind == "module" and cfg.split_module_blocks and SPLIT_MODULES and _chars(lines, start, end) > MODULE_SPLIT_MIN_CHARS:
             # constants, routes and scripts: blocks of about BLOCK_TARGET_CHARS, one vector each
             for s, e in _split_blocks(lines, start, end):
                 code = "\n".join(lines[s : e + 1])
@@ -268,21 +265,6 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
             if code.strip():
                 out.append(Chunk(repo, path, cfg.name, symbol, kind, s + 1, e + 1, code,
                                  continued if s > start else ""))
-
-    def emit_parts(symbol, kind, start, end, head):
-        """A very long function keeps its whole-function chunk (emit_rows) and also gets sub-chunks, so a
-        question about one step of it can match a small vector. Each carries the signature in its
-        embedded text; search shows a part as its parent function."""
-        if not (cfg.split_oversized and SPLIT_FUNCTIONS) or _chars(lines, start, end) <= LONG_FUNCTION_CHARS:
-            return
-        spans = _split_blocks(lines, start, end)
-        if len(spans) < 2:
-            return
-        for k, (s, e) in enumerate(spans):
-            code = "\n".join(lines[s : e + 1])
-            if code.strip():
-                out.append(Chunk(repo, path, cfg.name, symbol, kind + PART_KIND_SUFFIX, s + 1, e + 1, code,
-                                 head if k else ""))
 
     def unit(node, stack, outer=None):
         top = outer or node
@@ -297,7 +279,6 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
             head = src[node.start_byte : (body.start_byte if body else node.end_byte)].decode("utf-8", "replace")
             continued = "continues " + " ".join(head.split())[:240]
         emit_rows(symbol, kind, with_docs(top.start_point[0]), node.end_point[0], continued)
-        emit_parts(symbol, kind, with_docs(top.start_point[0]), node.end_point[0], continued)
 
     def bound_unit(node, name, value, stack, outer=None):
         """A function bound to a name (const f = () => ..., f = function ..., field = () => ...)."""
@@ -311,7 +292,6 @@ def _chunk_structural(repo, path, cfg: LanguageConfig, text: str, lines) -> list
             head = src[node.start_byte : (body.start_byte if body else node.end_byte)].decode("utf-8", "replace")
             continued = "continues " + " ".join(head.split())[:240]
         emit_rows(symbol, "method" if stack else "function", start, node.end_point[0], continued)
-        emit_parts(symbol, "method" if stack else "function", start, node.end_point[0], continued)
 
     def signature(k, inner) -> str:
         body = inner.child_by_field_name("body")

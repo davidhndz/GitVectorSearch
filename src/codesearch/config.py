@@ -100,18 +100,14 @@ CONTEXT_ONLY_SUMMARIES = True
 CONTEXT_ONLY_INTERFACES = True
 SUMMARY_KIND_SUFFIX = "_summary"   # chunker marks summary chunks as e.g. "class_summary"
 
-# Oversized chunks (Python and JS/TS only, see LanguageConfig.split_oversized). A very large chunk is one blurry
-# vector, so a question about one line of it loses to smaller chunks about the same topic.
-#  - module code (constants, routes, scripts) over MODULE_SPLIT_MIN_CHARS is cut at blank-line / comment
-#    boundaries into blocks of about BLOCK_TARGET_CHARS; smaller module chunks stay whole.
-#  - a function over LONG_FUNCTION_CHARS keeps its whole-function chunk and also gets "_part" sub-chunks of about
-#    BLOCK_TARGET_CHARS that carry its signature in the embedded text. Search shows a part as its parent function.
-# CODESEARCH_SPLIT_MODULES=0 / CODESEARCH_SPLIT_FUNCTIONS=0 switch each off (for experiments and comparisons).
-PART_KIND_SUFFIX = "_part"
+# Oversized module code (Python and JS/TS only, see LanguageConfig.split_module_blocks). Constants, route tables
+# and scripts at the top level of a file become `module` chunks; one 8k-character chunk of 30 settings is a
+# single blurry vector, so a question about one setting loses to smaller chunks about the same topic. A module
+# chunk over MODULE_SPLIT_MIN_CHARS is cut at blank-line / comment boundaries into blocks of about
+# BLOCK_TARGET_CHARS; smaller module chunks stay whole. CODESEARCH_SPLIT_MODULES=0 switches it off.
+# (Sub-chunks for very long functions were tried and rejected: evals/results/chunk_split.md.)
 BLOCK_TARGET_CHARS = 1500
 MODULE_SPLIT_MIN_CHARS = 2200
-LONG_FUNCTION_CHARS = 4000
 SPLIT_MODULES = os.environ.get("CODESEARCH_SPLIT_MODULES", "1") != "0"
-SPLIT_FUNCTIONS = os.environ.get("CODESEARCH_SPLIT_FUNCTIONS", "1") != "0"
 
 EMBED_NUM_CTX = 8192   # context window; low defaults can silently cut long chunks
