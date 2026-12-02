@@ -1,5 +1,9 @@
 # GitHub Sync Plan
 
+> **Superseded 2026-11-30:** the sync design (phases 1 to 4 below) is replaced by the detailed plan in
+> `docs/sync-implementation-plan.md`. The "Related search-quality work" section further down is still the
+> list of ideas it was; it is not part of the new plan.
+
 How `code-search` will crawl production GitHub repos and keep the vector/FTS index up to date.
 
 ## Principle
