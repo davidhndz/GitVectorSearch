@@ -138,3 +138,22 @@ def test_session_events_are_split_per_prompt():
     a, b = mod.split_by_prompt(ev, 2)
     assert [t for t, _ in a] == [1.0, 1.5, 3.0] and [t for t, _ in b] == [4.0, 6.0]
     assert mod.split_by_prompt(ev[:3], 2)[1] == []              # a session that ended early leaves empty segments
+
+
+def test_github_arm_prompt_names_repos_by_slug_and_allows_only_its_read_tools():
+    from codesearch.agent_eval import GITHUB_TOOLS
+    p = build_prompt("how?", "github", {}, {"mes-repo": "Org/InteGr8_MES"})
+    assert "mes-repo = Org/InteGr8_MES" in p and "before the equals sign" in p
+    assert tools_allowed_for("github", [GITHUB_TOOLS[0]])
+    assert not tools_allowed_for("github", ["mcp__github__create_issue"])
+    assert not tools_allowed_for("github", [MCP_TOOLS[0]])
+
+
+def test_bare_symbol_label_accepts_a_qualified_citation_but_not_the_reverse():
+    bare, dotted = Expected("a/b.cs", "GetStatusAsync", "r"), Expected("a/b.cs", "Client.GetStatusAsync", "r")
+    qualified = {"repo": "r", "path": "a/b.cs", "symbol": "Client.GetStatusAsync"}
+    plain = {"repo": "r", "path": "a/b.cs", "symbol": "GetStatusAsync"}
+    other = {"repo": "r", "path": "a/b.cs", "symbol": "Client.GetOtherAsync"}
+    assert citation_matches(qualified, bare, "r") and citation_matches(plain, bare, "r")
+    assert not citation_matches(other, bare, "r")
+    assert citation_matches(qualified, dotted, "r") and not citation_matches(plain, dotted, "r")

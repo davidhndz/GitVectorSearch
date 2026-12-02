@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -24,20 +25,36 @@ import time
 from pathlib import Path
 
 from codesearch import config, evaluate
-from codesearch.agent_eval import ARMS, GREP_TOOLS, MCP_SERVER_NAME, MCP_TOOLS, build_prompt, grade, summarize, tools_allowed_for
+from codesearch.agent_eval import (ARMS, DEFAULT_ARMS, GITHUB_SERVER_NAME, GITHUB_TOKEN_ENV, GITHUB_TOOLS, GREP_TOOLS,
+                                   MCP_SERVER_NAME, MCP_TOOLS, build_prompt, grade, summarize, tools_allowed_for)
 from codesearch.registry import load_registry
 
 OUT_ROOT = Path(config.PROJECT_ROOT) / "evals" / "results" / "agent"
 
 
-def preflight(claude: str) -> None:
+def preflight(claude: str, arms: list[str]) -> None:
     out = subprocess.run([claude, "auth", "status"], capture_output=True, text=True, timeout=60).stdout
     if '"loggedIn": true' not in out:
         sys.exit("Claude Code is not logged in. Run `claude auth login` in your own terminal first.")
-    chk = subprocess.run([sys.executable, "-m", "codesearch.mcp_server", "--check"],
-                         capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
-    if chk.returncode != 0:
-        sys.exit("MCP server check failed:\n" + chk.stdout + chk.stderr[-800:])
+    if "mcp" in arms:
+        chk = subprocess.run([sys.executable, "-m", "codesearch.mcp_server", "--check"],
+                             capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+        if chk.returncode != 0:
+            sys.exit("MCP server check failed:\n" + chk.stdout + chk.stderr[-800:])
+    if "github" in arms and not os.environ.get(GITHUB_TOKEN_ENV):
+        sys.exit(f"The github arm needs {GITHUB_TOKEN_ENV} in the environment (the GitHub plugin reads the same variable). "
+                 "Set it in your own shell; this script never reads or stores the value.")
+
+
+def github_slugs(repo_paths: dict[str, str]) -> dict[str, str]:
+    """Repo name -> GitHub `owner/repo`, from each checkout's origin remote (repos not on github.com are left out)."""
+    out = {}
+    for name, path in repo_paths.items():
+        r = subprocess.run(["git", "-C", path, "remote", "get-url", "origin"], capture_output=True, text=True)
+        m = re.match(r"(?:https://(?:[^@/]+@)?github\.com/|git@github\.com:)([^/]+/[^/]+?)(?:\.git)?/?$", r.stdout.strip())
+        if m:
+            out[name] = m.group(1)
+    return out
 
 
 def build_command(claude: str, arm: str, model: str, budget: float, repo_paths: dict[str, str], mcp_cfg: Path) -> list[str]:
@@ -52,6 +69,9 @@ def build_command(claude: str, arm: str, model: str, budget: float, repo_paths: 
                 "--mcp-config", str(mcp_cfg.with_name("mcp_none.json")), "--strict-mcp-config"]
         for path in repo_paths.values():
             cmd += ["--add-dir", path]
+    elif arm == "github":
+        cmd += ["--tools", "", "--mcp-config", str(mcp_cfg.with_name("mcp_github.json")), "--strict-mcp-config",
+                "--allowedTools", ",".join(GITHUB_TOOLS)]
     else:
         cmd += ["--tools", "", "--mcp-config", str(mcp_cfg), "--strict-mcp-config",
                 "--allowedTools", ",".join(MCP_TOOLS)]
@@ -168,8 +188,8 @@ def split_by_prompt(events: list[tuple[float, dict]], n: int) -> list[list[tuple
 
 def make_record(args, q, arm, rep, tel, timed_out, stderr, repo_paths, extra=None) -> dict:
     g = grade(tel["final_text"], q, list(repo_paths.values()))
-    valid = tools_allowed_for(arm, tel["tools_used"]) and not timed_out and tel["tools_changed"] == 0
-    if arm == "mcp" and not any(s.get("status") == "connected" for s in (tel["mcp_servers"] or [])):
+    valid = tools_allowed_for(arm, tel["tools_used"]) and not timed_out and tel["tools_changed"] == 0 and not tel["is_error"]
+    if arm != "grep" and not any(s.get("status") == "connected" for s in (tel["mcp_servers"] or [])):
         valid = False
     rec = {"label": args.label, "qid": q.id, "arm": arm, "rep": rep, "question": q.question,
            "type": q.type, "repo": q.repo, "holdout": q.holdout, "model": args.model,
@@ -180,7 +200,7 @@ def make_record(args, q, arm, rep, tel, timed_out, stderr, repo_paths, extra=Non
     return rec
 
 
-def run_chat(args, claude, questions, arms, repo_paths, out_dir, mcp_cfg, cwd) -> None:
+def run_chat(args, claude, questions, arms, repo_paths, out_dir, mcp_cfg, cwd, gh_repos) -> None:
     summary_path = out_dir / "summary.jsonl"
     done = set()
     if summary_path.exists():
@@ -193,9 +213,9 @@ def run_chat(args, claude, questions, arms, repo_paths, out_dir, mcp_cfg, cwd) -
                 continue
             print(f"--- chat order {order}, arm {arm}: {len(qs)} questions in one session", flush=True)
             cmd = build_command(claude, arm, args.model, args.budget, repo_paths, mcp_cfg)
-            prompts = [build_prompt(q.question, arm, repo_paths) for q in qs]
+            prompts = [build_prompt(q.question, arm, repo_paths, gh_repos) for q in qs]
             events, stderr, timed_out = run_session(
-                cmd, prompts, cwd, args.timeout, out_dir / f"session__{arm}__{order}.jsonl", wait_mcp=(arm == "mcp"))
+                cmd, prompts, cwd, args.timeout, out_dir / f"session__{arm}__{order}.jsonl", wait_mcp=(arm != "grep"))
             prev_cost = 0.0
             for i, (q, seg) in enumerate(zip(qs, split_by_prompt(events, len(qs)))):
                 if not seg:                                    # the session ended before this question
@@ -229,7 +249,7 @@ def main() -> None:
     ap.add_argument("--repo", default="", help="only questions of this repo (chat)")
     ap.add_argument("--orders", default="A,B", help="chat: A = file order, B = reversed")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--arms", default=",".join(ARMS))
+    ap.add_argument("--arms", default=",".join(DEFAULT_ARMS), help="comma-separated, from " + ", ".join(ARMS))
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--budget", type=float, default=1.0, help="max USD per run (per session in chat mode: x questions)")
@@ -238,7 +258,8 @@ def main() -> None:
     args = ap.parse_args()
 
     claude = shutil.which("claude") or sys.exit("`claude` is not on PATH")
-    preflight(claude)
+    arms = [a for a in args.arms.split(",") if a in ARMS]
+    preflight(claude, arms)
 
     questions = evaluate.load_questions(Path(args.questions))
     if args.ids:
@@ -248,10 +269,9 @@ def main() -> None:
         questions = [q for q in questions if q.repo == args.repo]
     if args.limit:
         questions = questions[: args.limit]
-    arms = [a for a in args.arms.split(",") if a in ARMS]
-
     registry = load_registry(config.REGISTRY_PATH)
     repo_paths = {n: str(r.path) for n, r in registry.items()}
+    gh_repos = github_slugs(repo_paths) if "github" in arms else {}
     out_dir = OUT_ROOT / args.label
     out_dir.mkdir(parents=True, exist_ok=True)
     summary_path = out_dir / "summary.jsonl"
@@ -261,13 +281,18 @@ def main() -> None:
     mcp_cfg.write_text(json.dumps({"mcpServers": {MCP_SERVER_NAME: {
         "command": sys.executable, "args": ["-m", "codesearch.mcp_server"], "env": mcp_env}}}, indent=2))
     (out_dir / "mcp_none.json").write_text(json.dumps({"mcpServers": {}}))
+    # Same entry as the plugin's own .mcp.json. The token stays in the environment (Claude Code expands ${VAR});
+    # it is never written to this file.
+    (out_dir / "mcp_github.json").write_text(json.dumps({"mcpServers": {GITHUB_SERVER_NAME: {
+        "type": "http", "url": "https://api.githubcopilot.com/mcp/",
+        "headers": {"Authorization": "Bearer ${" + GITHUB_TOKEN_ENV + "}"}}}}, indent=2))
     cwd = Path(tempfile.gettempdir()) / "agent_trial_cwd"
     cwd.mkdir(exist_ok=True)
 
     if args.cmd == "chat":
         args.budget = args.budget * max(1, len(questions))     # one budget for the whole session
         print(f"chat: {len(questions)} questions, arms {arms}, orders {args.orders}, model {args.model} -> {out_dir}")
-        run_chat(args, claude, questions, arms, repo_paths, out_dir, mcp_cfg, cwd)
+        run_chat(args, claude, questions, arms, repo_paths, out_dir, mcp_cfg, cwd, gh_repos)
         return
 
     done = set()
@@ -287,9 +312,9 @@ def main() -> None:
                 if (q.id, arm, rep) in done:
                     continue
                 cmd = build_command(claude, arm, args.model, args.budget, repo_paths, mcp_cfg)
-                prompt = build_prompt(q.question, arm, repo_paths)
+                prompt = build_prompt(q.question, arm, repo_paths, gh_repos)
                 raw_path = out_dir / f"{q.id}__{arm}__r{rep}.jsonl"
-                events, stderr, timed_out = run_one(cmd, prompt, cwd, args.timeout, raw_path, wait_mcp=(arm == "mcp"))
+                events, stderr, timed_out = run_one(cmd, prompt, cwd, args.timeout, raw_path, wait_mcp=(arm != "grep"))
                 tel = summarize(events, q)
                 rec = make_record(args, q, arm, rep, tel, timed_out, stderr, repo_paths)
                 with open(summary_path, "a", encoding="utf-8") as f:

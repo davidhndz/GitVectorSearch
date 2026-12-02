@@ -11,10 +11,18 @@ from dataclasses import dataclass
 
 from codesearch.evaluate import Expected, Question
 
-ARMS = ("grep", "mcp")
+ARMS = ("grep", "mcp", "github")
+DEFAULT_ARMS = ("grep", "mcp")      # `github` needs a token and spends GitHub API quota: ask for it with --arms
 MCP_SERVER_NAME = "code-search"
 MCP_TOOLS = [f"mcp__{MCP_SERVER_NAME}__{t}" for t in ("list_repos", "search_code", "read_code", "get_outline")]
 GREP_TOOLS = ["Grep", "Glob", "Read"]
+# The GitHub plugin (anthropics/claude-plugins-official, external_plugins/github) is GitHub's own MCP server at
+# api.githubcopilot.com/mcp/. Only its read tools for finding and reading code are allowed in the trial; the
+# server still advertises all of its tools (that is part of what the plugin costs), but a call to any other is
+# denied in headless mode and marks the run invalid.
+GITHUB_SERVER_NAME = "github"
+GITHUB_TOOLS = [f"mcp__{GITHUB_SERVER_NAME}__{t}" for t in ("search_code", "get_file_contents", "search_repositories")]
+GITHUB_TOKEN_ENV = "GITHUB_PERSONAL_ACCESS_TOKEN"   # the plugin's own .mcp.json reads this variable
 CHARS_PER_TOKEN = 3.5      # rough, for sizes of tool results only; real token counts come from usage
 
 PROMPT = """\
@@ -30,11 +38,17 @@ CITATIONS: [{{"repo": "<repo name>", "path": "<repo-relative path, forward slash
 """
 
 
-def build_prompt(question: str, arm: str, repo_paths: dict[str, str]) -> str:
+def build_prompt(question: str, arm: str, repo_paths: dict[str, str], github_repos: dict[str, str] | None = None) -> str:
+    """`github_repos` maps each repo name to its GitHub `owner/repo` (the github arm is told where the code
+    lives the way the grep arm is told its folders, and cites by the same repo names)."""
     if arm == "grep":
         where = "; ".join(f"{name} = {path}" for name, path in repo_paths.items())
         location = (f"The source repositories are checked out at: {where}. "
                     "Use the repo names exactly as written here in the citation.")
+    elif arm == "github":
+        where = "; ".join(f"{name} = {slug}" for name, slug in (github_repos or {}).items())
+        location = (f"The source repositories are on GitHub: {where} (name = owner/repo). "
+                    "In the citation use the name before the equals sign, not the owner/repo.")
     else:
         location = "Use the repo names exactly as the search tool reports them."
     return PROMPT.format(location=location, question=question)
@@ -79,8 +93,12 @@ def citation_matches(c: dict, e: Expected, q_repo: str | None, roots: list[str] 
             return False
     # A label whose symbol is just the file's stem names top-level (module) code: the file is the answer
     module_label = bool(e.path and e.symbol and e.symbol.lower() == normalize_path(e.path).rsplit("/", 1)[-1].rsplit(".", 1)[0])
-    if e.symbol and not module_label and (c.get("symbol") or "").lower() != e.symbol.lower():
-        return False
+    if e.symbol and not module_label:
+        cs, es = (c.get("symbol") or "").lower(), e.symbol.lower()
+        # a bare label ("GetStatusAsync", as the beta/line-range question files write them) also accepts
+        # "Class.GetStatusAsync"; a qualified label ("Class.Method") still needs the exact name
+        if cs != es and not ("." not in es and cs.rsplit(".", 1)[-1] == es):
+            return False
     return bool(e.path or e.symbol)
 
 
@@ -208,6 +226,8 @@ def describe_input(tool: str, inp: dict) -> str:
                (f" [repo={inp['repo']}]" if inp.get("repo") else "")
     if short == "read_code":
         return f"{inp.get('repo', '')}/{inp.get('path', '')}:{inp.get('start_line', 1)}-{inp.get('end_line', '')}"
+    if short == "get_file_contents":      # GitHub's reader
+        return f"{inp.get('owner', '')}/{inp.get('repo', '')}/{inp.get('path', '')}" + (f"@{inp['ref']}" if inp.get("ref") else "")
     if short == "get_outline":
         return f"{inp.get('repo', '')}/{inp.get('path', '')}" + (f" symbol={inp['symbol']}" if inp.get("symbol") else "")
     if short == "Grep":
@@ -232,7 +252,7 @@ def tool_timeline(events: list[tuple[float, dict]]) -> list[dict]:
         if e.get("type") == "assistant":
             for b in e.get("message", {}).get("content", []):
                 if isinstance(b, dict) and b.get("type") == "tool_use" and b["id"] not in calls:
-                    calls[b["id"]] = {"tool": b.get("name", "").replace("mcp__code-search__", ""),
+                    calls[b["id"]] = {"tool": b.get("name", "").replace("mcp__code-search__", "").replace("mcp__github__", "gh:"),
                                       "input": describe_input(b.get("name", ""), b.get("input")),
                                       "t_call": round(t - t0, 2)}
         elif e.get("type") == "user":
@@ -250,5 +270,5 @@ def tool_timeline(events: list[tuple[float, dict]]) -> list[dict]:
 
 def tools_allowed_for(arm: str, used: list[str]) -> bool:
     """True if a run only used the tools its arm is meant to have (a leak invalidates the run)."""
-    allowed = set(GREP_TOOLS) if arm == "grep" else set(MCP_TOOLS)
+    allowed = set({"grep": GREP_TOOLS, "github": GITHUB_TOOLS}.get(arm, MCP_TOOLS))
     return all(u in allowed for u in used)

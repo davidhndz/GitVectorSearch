@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "code-search": {
+      "command": "C:\\Users\\david.hernandez\\source\\repos\\SemanticRepoSearch\\code-search\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "codesearch.mcp_server"
+      ],
+      "env": {}
+    }
+  }
+}
