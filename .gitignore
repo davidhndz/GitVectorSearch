@@ -230,3 +230,7 @@ evals/results/agent/**/*.jsonl
 
 # Claude Code local settings
 .claude/
+
+# Docker beta package output (contains company source code)
+beta-pack/
+data-beta-build/
