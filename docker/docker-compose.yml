@@ -1,0 +1,38 @@
+name: codesearch-beta
+
+services:
+  # Turns each search query into a vector. Pulls the model once (about 640 MB) and keeps it in a volume.
+  ollama:
+    image: ollama/ollama:latest
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        ollama serve &
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        ollama pull qwen3-embedding:0.6b
+        wait
+    environment:
+      OLLAMA_KEEP_ALIVE: "-1"                   # keep the model in memory so searches stay fast
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:                                  # healthy only once the model is downloaded
+      test: ["CMD-SHELL", "ollama list | grep -q qwen3-embedding"]
+      interval: 5s
+      timeout: 5s
+      retries: 240
+    restart: unless-stopped
+
+  # The MCP server (stdio). Claude Desktop runs: docker compose run --rm -T mcp
+  mcp:
+    build: .
+    image: codesearch-beta:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ./data:/data                              # the search index (LanceDB), separate from the code
+      - ./repos:/repos:ro                         # the checkouts that read_code / get_outline read from
+    stdin_open: true
+
+volumes:
+  ollama-models:

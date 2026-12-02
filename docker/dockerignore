@@ -1,0 +1,6 @@
+data
+repos
+*.md
+!README.md
+.git
+__pycache__
