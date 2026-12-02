@@ -8,7 +8,7 @@ from typing import Optional
 import typer
 import yaml
 
-from codesearch import config, eval_import, evaluate, indexer, store
+from codesearch import config, eval_import, evaluate, github_access, github_auth, indexer, store
 from codesearch import search as search_mod
 from codesearch.registry import UnknownRepoError, get_repo, load_registry
 
@@ -205,6 +205,142 @@ def eval_diff_cmd(
     except (evaluate.EvalFileError, OSError, yaml.YAMLError):
         texts = {}
     typer.echo(evaluate.compare_runs(run_a, run_b, texts))
+
+
+NO_CLIENT_ID = """No GitHub App client ID given.
+
+Sign in through a GitHub App (the real sign-in):
+  1. Create one at https://github.com/settings/apps/new
+     - tick "Enable Device Flow"
+     - Repository permissions: Contents = Read-only (Metadata is added automatically)
+     - untick "Webhook: Active"
+  2. Install it on the organization (an owner has to do or approve this).
+  3. Run again with --client-id <Client ID>, or set CODESEARCH_GITHUB_CLIENT_ID.
+
+Or, to try it out today, borrow the GitHub CLI's login: add --gh"""
+
+
+@app.command("github-repos")
+def github_repos_cmd(
+    org: str = typer.Option(..., "--org", envvar="CODESEARCH_GITHUB_ORG", help="GitHub organization."),
+    client_id: Optional[str] = typer.Option(None, "--client-id", envvar="CODESEARCH_GITHUB_CLIENT_ID",
+                                            help="Client ID of the GitHub App to sign in with."),
+    use_gh: bool = typer.Option(False, "--gh", help="Development only: use the GitHub CLI's login instead."),
+):
+    """Sign in to GitHub and list the repos of an organization that you can access."""
+    if not (use_gh or client_id):
+        _fail(NO_CLIENT_ID)
+    try:
+        if use_gh:
+            token = github_auth.gh_cli_token()
+        else:
+            token = github_auth.device_login(
+                client_id, lambda url, code: typer.echo(f"Open {url} and enter the code:  {code}\nWaiting ..."))
+        with github_access.GitHubClient(token) as gh:
+            login = gh.login()
+            repos = gh.accessible_repos(org)
+    except github_auth.GitHubError as e:
+        _fail(str(e))
+
+    try:
+        indexed = github_access.registry_github_names(load_registry(config.REGISTRY_PATH))
+    except (ValueError, OSError, yaml.YAMLError):
+        indexed = {}
+    how = "GitHub CLI login, development only" if use_gh else "GitHub App sign-in"
+    typer.echo(f"\nSigned in as {login} ({how}). {len(repos)} repo(s) in {org} you can access:\n")
+    typer.echo(f"{'REPOSITORY':<52}{'ACCESS':<10}{'BRANCH':<12}{'INDEXED AS':<24}NOTES")
+    for r in repos:
+        flags = (("public", not r.private), ("archived", r.archived), ("fork", r.fork))
+        notes = ", ".join(n for n, on in flags if on)
+        typer.echo(f"{r.full_name:<52}{r.permission:<10}{r.default_branch:<12}"
+                   f"{indexed.get(r.full_name.lower(), '-'):<24}{notes}")
+
+
+def _github_token(client_id: Optional[str], use_gh: bool):
+    if not (use_gh or client_id):
+        _fail(NO_CLIENT_ID)
+    if use_gh:
+        return github_auth.gh_cli_token()
+    return github_auth.device_login(
+        client_id, lambda url, code: typer.echo(f"Open {url} and enter the code:  {code}\nWaiting ..."))
+
+
+def _numbered(lines: list[str], first: int) -> str:
+    return "\n".join(f"{first + i:>5}  {ln}" for i, ln in enumerate(lines))
+
+
+CLIENT_ID = typer.Option(None, "--client-id", envvar="CODESEARCH_GITHUB_CLIENT_ID",
+                         help="Client ID of the GitHub App to sign in with.")
+USE_GH = typer.Option(False, "--gh", help="Development only: use the GitHub CLI's login instead.")
+
+
+@app.command("github-fetch")
+def github_fetch_cmd(
+    repo: str = typer.Argument(..., help="owner/name on GitHub."),
+    path: str = typer.Argument(..., help="File path inside the repo."),
+    lines: str = typer.Option("1-40", "--lines", help="Which lines to show, e.g. 10-60."),
+    ref: Optional[str] = typer.Option(None, "--ref", help="Commit, branch or tag (default: the default branch)."),
+    client_id: Optional[str] = CLIENT_ID,
+    use_gh: bool = USE_GH,
+):
+    """Sign in to GitHub and read part of a file straight from GitHub (nothing local is used)."""
+    try:
+        start, end = (int(x) for x in lines.split("-", 1))
+    except ValueError:
+        _fail("--lines must look like 10-60.")
+    try:
+        with github_access.GitHubClient(_github_token(client_id, use_gh)) as gh:
+            login = gh.login()
+            data = gh.fetch_file(repo, path, ref)
+    except github_auth.GitHubError as e:
+        _fail(str(e))
+    shown = github_access.file_lines(data, start, end)
+    typer.echo(f"\nSigned in as {login}. Fetched from GitHub: {repo}/{path} at {ref or 'the default branch'} "
+               f"({len(data):,} bytes, {len(github_access.file_lines(data))} lines)\n")
+    typer.echo(_numbered(shown, start))
+
+
+@app.command("github-search")
+def github_search_cmd(
+    query: str = typer.Argument(..., help="What you are looking for, in plain words."),
+    org: str = typer.Option(..., "--org", envvar="CODESEARCH_GITHUB_ORG", help="GitHub organization."),
+    repo: Optional[str] = typer.Option(None, "--repo", "-r", help="Only search this indexed repo."),
+    count: int = typer.Option(3, "--count", "-n", min=1, max=10, help="How many hits to fetch from GitHub."),
+    client_id: Optional[str] = CLIENT_ID,
+    use_gh: bool = USE_GH,
+):
+    """Proof of concept: search the index, keep only repos you can access, and read each hit's lines
+    from GitHub, checking them against what was indexed."""
+    registry = _registry()
+    try:
+        with github_access.GitHubClient(_github_token(client_id, use_gh)) as gh:
+            login = gh.login()
+            allowed = {r.full_name.lower() for r in gh.accessible_repos(org)}
+            names = github_access.registry_github_names(registry)
+            visible = {local: full for full, local in names.items() if full in allowed}
+            if repo is not None and repo not in visible:
+                _fail(f"No indexed repo called {repo!r} that you can access.")
+            results = search_mod.search(query, repo, None, 30, registry=registry)
+            hits = [r for r in results if r.repo in visible][:count]     # nothing else is ever shown
+            typer.echo(f"\nSigned in as {login}. You can access {len(visible)} indexed repo(s) in {org}.")
+            if not hits:
+                typer.echo("No results in the repos you can access.")
+                return
+            table = store.open_table()
+            for i, hit in enumerate(hits, 1):
+                commit = (store.read_repo_meta(hit.repo) or {}).get("commit_sha", "")
+                data = gh.fetch_file(visible[hit.repo], hit.path, commit or None)
+                same_file = github_access.matches_index(data, store.file_hash_of(table, hit.repo, hit.path))
+                fetched = github_access.file_lines(data, hit.start_line, hit.end_line)
+                same_chunk = [x.rstrip() for x in fetched] == [x.rstrip() for x in hit.code.rstrip("\n").split("\n")]
+                typer.echo(f"\n{i}. {visible[hit.repo]}  {hit.path}:{hit.start_line}-{hit.end_line}  {hit.symbol}")
+                typer.echo(f"   fetched from GitHub at {commit[:10]}: file identical to indexed: "
+                           f"{'YES' if same_file else 'NO'}, chunk lines identical: {'YES' if same_chunk else 'NO'}")
+                typer.echo(textwrap.indent(_numbered(fetched[:12], hit.start_line), "   "))
+                if len(fetched) > 12:
+                    typer.echo(f"        ... {len(fetched) - 12} more lines")
+    except (github_auth.GitHubError, UnknownRepoError, RuntimeError, OSError) as e:
+        _fail(str(e))
 
 
 @app.command("eval-import")
