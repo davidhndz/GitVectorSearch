@@ -137,9 +137,9 @@ GitHub runs also hit search rate limits.
 
 ### Against grep (agent reads and searches files itself)
 
-- 8 QMS questions in a continuous session: correct 13/16 vs 14/16 (code-search vs grep), 38% fewer tokens read,
+- 8 QMS questions in a continuous session: correct 14/16 vs 13/16 (code-search vs grep), 38% fewer tokens read,
   26% lower estimated cost, 51% fewer tool calls.
-- 19 human questions, fresh sessions: correct 16/19 vs 18/19, 12% fewer tokens, about equal cost.
+- 19 human questions, fresh sessions: correct 18/19 vs 16/19 (code-search vs grep), 12% fewer tokens, about equal cost.
 
 So against grep the gain is mainly **efficiency**, not accuracy.
 

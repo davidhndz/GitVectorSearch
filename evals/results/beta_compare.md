@@ -70,7 +70,7 @@ unaffected). Per-question telemetry: `evals/results/agent/mt21/summary.jsonl`.
 | Used rewrites on the first search | alternatives 21/21, identifiers 21/21, hypothetical code 0/21; repo named 19/21 |
 | Questions that searched more than once | 3 (27 searches in all); the other extra calls were `read_code` |
 
-Reference (different questions, so only indicative): earlier trials scored 16/19 (human2, mes+qms) and 14/16
+Reference (different questions, so only indicative): earlier trials scored 18/19 (human2, mes+qms) and 14/16
 (qms8) for the same tool set.
 
 ### Did the rewrites help? Replaying the agent's first search without any LLM
